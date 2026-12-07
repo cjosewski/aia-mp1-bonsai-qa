@@ -1,0 +1,15 @@
+{
+  "run_id": "baseline-001",
+  "step": "judge",
+  "judge_prompt_version": "judge_v13",
+  "prompt_sha256": "04eba5ba6754987c2c6da668815c4c7e5b387e378ef85a81ea9aff763fad479b",
+  "rubric_version": "rubric-v2",
+  "rubric_sha256": "865110241328337e0023b8f9019f16af9ef9a514a2e3d06e8adbd585e6dcb16f",
+  "model": "gpt-oss-120b",
+  "temperature": 0.0,
+  "mode": "json",
+  "max_tokens": 6000,
+  "max_attempts": 2,
+  "generator_temperature": 0.7,
+  "started": "2026-12-06T08:11:59+00:00"
+}

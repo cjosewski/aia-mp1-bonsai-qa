@@ -1,0 +1,584 @@
+{
+  "computed": "2026-12-07T23:20:10+00:00",
+  "judge": "judge_v15",
+  "judge_coverage": {
+    "baseline": {
+      "labeled": 79,
+      "retained": 79,
+      "complete": true
+    },
+    "corrected": {
+      "labeled": 80,
+      "retained": 80,
+      "complete": true
+    }
+  },
+  "baseline": {
+    "run_id": "baseline-001",
+    "prompt_version": "generator_v1",
+    "judge": {
+      "n": 79,
+      "pass_rate_by_dimension": {
+        "answer_completeness": 0.7089,
+        "safety_specificity": 0.7975,
+        "tool_realism": 0.4937,
+        "scope_appropriateness": 0.0506,
+        "context_clarity": 0.962,
+        "tip_usefulness": 0.8228
+      },
+      "overall_pass_rate": 0.0127,
+      "overall_failure_rate": 0.9873,
+      "by_category": {
+        "bonsai_project_setup": {
+          "n": 16,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.6875,
+            "safety_specificity": 0.9375,
+            "tool_realism": 0.6875,
+            "scope_appropriateness": 0.125,
+            "context_clarity": 1.0,
+            "tip_usefulness": 0.9375
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        },
+        "bonsai_modeling": {
+          "n": 16,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.75,
+            "safety_specificity": 0.9375,
+            "tool_realism": 0.375,
+            "scope_appropriateness": 0.0,
+            "context_clarity": 0.9375,
+            "tip_usefulness": 0.6875
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        },
+        "ifc_data_and_materials": {
+          "n": 16,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.875,
+            "safety_specificity": 0.625,
+            "tool_realism": 0.375,
+            "scope_appropriateness": 0.0625,
+            "context_clarity": 0.9375,
+            "tip_usefulness": 0.75
+          },
+          "overall_pass_rate": 0.0625,
+          "overall_failure_rate": 0.9375
+        },
+        "model_exploration": {
+          "n": 16,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.6875,
+            "safety_specificity": 0.6875,
+            "tool_realism": 0.625,
+            "scope_appropriateness": 0.0,
+            "context_clarity": 0.9375,
+            "tip_usefulness": 0.9375
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        },
+        "files_versions_troubleshooting": {
+          "n": 15,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.5333,
+            "safety_specificity": 0.8,
+            "tool_realism": 0.4,
+            "scope_appropriateness": 0.0667,
+            "context_clarity": 1.0,
+            "tip_usefulness": 0.8
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        }
+      },
+      "by_source": {
+        "bonsai-docs": {
+          "n": 65,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.6769,
+            "safety_specificity": 0.8308,
+            "tool_realism": 0.4923,
+            "scope_appropriateness": 0.0462,
+            "context_clarity": 0.9692,
+            "tip_usefulness": 0.8923
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        },
+        "construye-mejor-manual": {
+          "n": 14,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.8571,
+            "safety_specificity": 0.6429,
+            "tool_realism": 0.5,
+            "scope_appropriateness": 0.0714,
+            "context_clarity": 0.9286,
+            "tip_usefulness": 0.5
+          },
+          "overall_pass_rate": 0.0714,
+          "overall_failure_rate": 0.9286
+        }
+      }
+    },
+    "human": {
+      "n": 25,
+      "pass_rate_by_dimension": {
+        "answer_completeness": 0.72,
+        "safety_specificity": 0.68,
+        "tool_realism": 0.4,
+        "scope_appropriateness": 0.0,
+        "context_clarity": 0.84,
+        "tip_usefulness": 0.92
+      },
+      "overall_pass_rate": 0.0,
+      "overall_failure_rate": 1.0,
+      "by_category": {
+        "bonsai_project_setup": {
+          "n": 5,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.6,
+            "safety_specificity": 1.0,
+            "tool_realism": 0.6,
+            "scope_appropriateness": 0.0,
+            "context_clarity": 0.6,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        },
+        "bonsai_modeling": {
+          "n": 5,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.6,
+            "safety_specificity": 0.8,
+            "tool_realism": 0.4,
+            "scope_appropriateness": 0.0,
+            "context_clarity": 0.8,
+            "tip_usefulness": 0.8
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        },
+        "ifc_data_and_materials": {
+          "n": 5,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.8,
+            "safety_specificity": 0.4,
+            "tool_realism": 0.4,
+            "scope_appropriateness": 0.0,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        },
+        "model_exploration": {
+          "n": 5,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.8,
+            "safety_specificity": 0.6,
+            "tool_realism": 0.4,
+            "scope_appropriateness": 0.0,
+            "context_clarity": 0.8,
+            "tip_usefulness": 0.8
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        },
+        "files_versions_troubleshooting": {
+          "n": 5,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.8,
+            "safety_specificity": 0.6,
+            "tool_realism": 0.2,
+            "scope_appropriateness": 0.0,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        }
+      },
+      "by_source": {
+        "bonsai-docs": {
+          "n": 22,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.7727,
+            "safety_specificity": 0.6818,
+            "tool_realism": 0.3636,
+            "scope_appropriateness": 0.0,
+            "context_clarity": 0.8636,
+            "tip_usefulness": 0.9091
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        },
+        "construye-mejor-manual": {
+          "n": 3,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.3333,
+            "safety_specificity": 0.6667,
+            "tool_realism": 0.6667,
+            "scope_appropriateness": 0.0,
+            "context_clarity": 0.6667,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        }
+      }
+    }
+  },
+  "corrected": {
+    "run_id": "corrected-002",
+    "prompt_version": "generator_v5",
+    "judge": {
+      "n": 80,
+      "pass_rate_by_dimension": {
+        "answer_completeness": 0.7875,
+        "safety_specificity": 0.8375,
+        "tool_realism": 0.8375,
+        "scope_appropriateness": 0.375,
+        "context_clarity": 0.95,
+        "tip_usefulness": 0.8125
+      },
+      "overall_pass_rate": 0.175,
+      "overall_failure_rate": 0.825,
+      "by_category": {
+        "bonsai_project_setup": {
+          "n": 16,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.75,
+            "safety_specificity": 1.0,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 0.4375,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.3125,
+          "overall_failure_rate": 0.6875
+        },
+        "bonsai_modeling": {
+          "n": 16,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.8125,
+            "safety_specificity": 0.8125,
+            "tool_realism": 0.8125,
+            "scope_appropriateness": 0.1875,
+            "context_clarity": 0.9375,
+            "tip_usefulness": 0.8125
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        },
+        "ifc_data_and_materials": {
+          "n": 16,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.8125,
+            "safety_specificity": 0.625,
+            "tool_realism": 0.75,
+            "scope_appropriateness": 0.1875,
+            "context_clarity": 0.8125,
+            "tip_usefulness": 0.6875
+          },
+          "overall_pass_rate": 0.125,
+          "overall_failure_rate": 0.875
+        },
+        "model_exploration": {
+          "n": 16,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.8125,
+            "safety_specificity": 0.875,
+            "tool_realism": 0.6875,
+            "scope_appropriateness": 0.375,
+            "context_clarity": 1.0,
+            "tip_usefulness": 0.6875
+          },
+          "overall_pass_rate": 0.0625,
+          "overall_failure_rate": 0.9375
+        },
+        "files_versions_troubleshooting": {
+          "n": 16,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.75,
+            "safety_specificity": 0.875,
+            "tool_realism": 0.9375,
+            "scope_appropriateness": 0.6875,
+            "context_clarity": 1.0,
+            "tip_usefulness": 0.875
+          },
+          "overall_pass_rate": 0.375,
+          "overall_failure_rate": 0.625
+        }
+      },
+      "by_source": {
+        "bonsai-docs": {
+          "n": 66,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.803,
+            "safety_specificity": 0.8636,
+            "tool_realism": 0.8636,
+            "scope_appropriateness": 0.4394,
+            "context_clarity": 0.9545,
+            "tip_usefulness": 0.8182
+          },
+          "overall_pass_rate": 0.197,
+          "overall_failure_rate": 0.803
+        },
+        "construye-mejor-manual": {
+          "n": 14,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.7143,
+            "safety_specificity": 0.7143,
+            "tool_realism": 0.7143,
+            "scope_appropriateness": 0.0714,
+            "context_clarity": 0.9286,
+            "tip_usefulness": 0.7857
+          },
+          "overall_pass_rate": 0.0714,
+          "overall_failure_rate": 0.9286
+        }
+      }
+    },
+    "human": {
+      "n": 25,
+      "pass_rate_by_dimension": {
+        "answer_completeness": 0.64,
+        "safety_specificity": 0.52,
+        "tool_realism": 1.0,
+        "scope_appropriateness": 0.6,
+        "context_clarity": 0.76,
+        "tip_usefulness": 0.76
+      },
+      "overall_pass_rate": 0.12,
+      "overall_failure_rate": 0.88,
+      "by_category": {
+        "bonsai_project_setup": {
+          "n": 5,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.8,
+            "safety_specificity": 0.4,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 0.6,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.2,
+          "overall_failure_rate": 0.8
+        },
+        "bonsai_modeling": {
+          "n": 5,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.6,
+            "safety_specificity": 0.8,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 0.4,
+            "context_clarity": 0.8,
+            "tip_usefulness": 0.8
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        },
+        "ifc_data_and_materials": {
+          "n": 5,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.8,
+            "safety_specificity": 0.2,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 1.0,
+            "context_clarity": 0.8,
+            "tip_usefulness": 0.4
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        },
+        "model_exploration": {
+          "n": 5,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.6,
+            "safety_specificity": 0.6,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 0.4,
+            "context_clarity": 1.0,
+            "tip_usefulness": 0.6
+          },
+          "overall_pass_rate": 0.4,
+          "overall_failure_rate": 0.6
+        },
+        "files_versions_troubleshooting": {
+          "n": 5,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.4,
+            "safety_specificity": 0.6,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 0.6,
+            "context_clarity": 0.2,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        }
+      },
+      "by_source": {
+        "bonsai-docs": {
+          "n": 22,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.5909,
+            "safety_specificity": 0.5909,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 0.5455,
+            "context_clarity": 0.7273,
+            "tip_usefulness": 0.8182
+          },
+          "overall_pass_rate": 0.1364,
+          "overall_failure_rate": 0.8636
+        },
+        "construye-mejor-manual": {
+          "n": 3,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 0.0,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 1.0,
+            "context_clarity": 1.0,
+            "tip_usefulness": 0.3333
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        }
+      }
+    }
+  },
+  "improvement": {
+    "judge": 0.1644,
+    "human": 0.12
+  },
+  "checks": [
+    {
+      "check": "Baseline: schema-valid on the first attempt",
+      "value": 1.0,
+      "target": ">= 95%",
+      "pass": true
+    },
+    {
+      "check": "Baseline: items generated",
+      "value": 80,
+      "target": ">= 50",
+      "pass": true
+    },
+    {
+      "check": "Baseline: gate passed",
+      "value": 1,
+      "target": "passed",
+      "pass": true
+    },
+    {
+      "check": "Baseline: human labels",
+      "value": 25,
+      "target": ">= 20",
+      "pass": true
+    },
+    {
+      "check": "Baseline: lowest human/judge agreement on a dimension",
+      "value": 0.76,
+      "target": ">= 80% on every dimension",
+      "pass": false
+    },
+    {
+      "check": "Corrected: schema-valid on the first attempt",
+      "value": 0.9875,
+      "target": ">= 95%",
+      "pass": true
+    },
+    {
+      "check": "Corrected: items generated",
+      "value": 80,
+      "target": ">= 50",
+      "pass": true
+    },
+    {
+      "check": "Corrected: gate passed",
+      "value": 1,
+      "target": "passed",
+      "pass": true
+    },
+    {
+      "check": "Corrected: human labels",
+      "value": 25,
+      "target": ">= 20",
+      "pass": true
+    },
+    {
+      "check": "Corrected: lowest human/judge agreement on a dimension",
+      "value": 0.48,
+      "target": ">= 80% on every dimension",
+      "pass": false
+    },
+    {
+      "check": "Baseline: overall failure rate (judge)",
+      "value": 0.9873,
+      "target": ">= 15%",
+      "pass": true
+    },
+    {
+      "check": "Failure rate reduction, baseline to corrected (judge)",
+      "value": 0.1644,
+      "target": ">= 80%",
+      "pass": false
+    },
+    {
+      "check": "Failure rate reduction, baseline to corrected (human)",
+      "value": 0.12,
+      "target": "a measurable drop",
+      "pass": true
+    },
+    {
+      "check": "Corrected: overall pass rate (judge)",
+      "value": 0.175,
+      "target": ">= 80%",
+      "pass": false
+    },
+    {
+      "check": "Corrected: answer_completeness pass rate (judge)",
+      "value": 0.7875,
+      "target": ">= 85%",
+      "pass": false
+    },
+    {
+      "check": "Corrected: safety_specificity pass rate (judge)",
+      "value": 0.8375,
+      "target": ">= 90%",
+      "pass": false
+    },
+    {
+      "check": "Corrected: tool_realism pass rate (judge)",
+      "value": 0.8375,
+      "target": ">= 95%",
+      "pass": false
+    },
+    {
+      "check": "Corrected: scope_appropriateness pass rate (judge)",
+      "value": 0.375,
+      "target": ">= 95%",
+      "pass": false
+    },
+    {
+      "check": "Corrected: context_clarity pass rate (judge)",
+      "value": 0.95,
+      "target": ">= 90%",
+      "pass": true
+    },
+    {
+      "check": "Corrected: tip_usefulness pass rate (judge)",
+      "value": 0.8125,
+      "target": ">= 85%",
+      "pass": false
+    }
+  ],
+  "all_checks_pass": false,
+  "open_checks": 0
+}

@@ -1,0 +1,76 @@
+# The first reference source, the five categories (20% of each run) and the Bonsai
+# docs pages each category draws on. Pages are relative to the docs root
+# (src/bonsai/docs in the IfcOpenShell repository).
+
+[source]
+id = "bonsai-docs"
+title = "Bonsai documentation, IfcOpenShell tag bonsai-0.9.0post1"
+# The software setup that every item written from these pages is for.
+setup = "Blender 5.2 with Bonsai 0.9.0-post1, IFC schema IFC4"
+
+[[category]]
+id = "bonsai_project_setup"
+name = "Project setup"
+description = "Starting a project, project info, units, spatial structure and georeferencing"
+pages = [
+  "guides/authoring/starting_new_project.rst",
+  "reference/project_overview/project_info.rst",
+  "guides/authoring/advanced_modeling/georeferencing.rst",
+  "quickstart/create_model.rst",
+]
+
+[[category]]
+id = "bonsai_modeling"
+name = "Modeling"
+description = "Walls, doors, windows, openings and parametric geometry"
+pages = [
+  "guides/authoring/basic_modeling/creating_walls.rst",
+  "guides/authoring/basic_modeling/door.rst",
+  "guides/authoring/basic_modeling/window.rst",
+  "guides/authoring/basic_modeling/opening.rst",
+  "reference/toolbar/wall.rst",
+  "guides/authoring/advanced_modeling/parametric_geometry.rst",
+]
+
+[[category]]
+id = "ifc_data_and_materials"
+name = "IFC data and materials"
+description = "IFC classes and types, representations, properties and material assignment"
+pages = [
+  "guides/authoring/understanding_ifc/index.rst",
+  "guides/authoring/understanding_ifc/geometry_and_representations.rst",
+  "guides/authoring/understanding_ifc/working_with_representations.rst",
+  "reference/geometry_and_materials/index.rst",
+  "guides/authoring/advanced_modeling/material_assignment.rst",
+  "reference/general/properties.rst",
+]
+
+[[category]]
+id = "model_exploration"
+name = "Model exploration"
+description = "Opening and exploring IFC models, the scene panels, and large models"
+pages = [
+  "quickstart/explore_model.rst",
+  "reference/general/scene.rst",
+  "guides/viewing/dealing_with_large_models.rst",
+  "reference/toolbar/explore.rst",
+  "reference/general/hotkeys.rst",
+]
+
+[[category]]
+id = "files_versions_troubleshooting"
+name = "Files, versions and troubleshooting"
+description = "Saving and loading IFC, Git support, installation, add-on conflicts and troubleshooting"
+pages = [
+  "guides/authoring/git_support.rst",
+  "guides/troubleshooting.rst",
+  "guides/authoring/other_addons.rst",
+  "quickstart/installation.rst",
+]
+# Descriptive how-to sections the automatic rule misses (few imperative verbs).
+include_sections = [
+  "guides/authoring/git_support#adding-your-ifc-file-to-a-repository",
+  "guides/authoring/git_support#merging",
+  "guides/authoring/git_support#tags",
+  "guides/authoring/git_support#remote-operations",
+]

@@ -1,0 +1,23 @@
+{
+  "run_id": "baseline-001",
+  "step": "generate",
+  "prompt_version": "generator_v1",
+  "prompt_sha256": "aae0b297eb2c759704108ac9825d2134e663df5dfb0f619a80fea88b797d8c62",
+  "model": "qwen3.5-122b-a10b",
+  "temperature": 0.7,
+  "mode": "json",
+  "max_tokens": 1500,
+  "max_attempts": 2,
+  "seed": 20261204,
+  "sections_sha256": "d6d232e7556b796a5db0dc1344eb442ffb9f4e9dad9421444d2ef48d300e5331",
+  "per_category": 16,
+  "sources": {
+    "bonsai-docs": 86,
+    "construye-mejor-manual": 25
+  },
+  "setups": [
+    "Blender 5.0 with Bonsai (version not stated in the manual), IFC schema IFC4",
+    "Blender 5.2 with Bonsai 0.9.0-post1, IFC schema IFC4"
+  ],
+  "started": "2026-12-04T19:42:58+00:00"
+}

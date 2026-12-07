@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.remember/
+# Local settings, run outputs and fetched docs stay out of Git. results/ holds the
+# published copy of the run outputs (tools/export_results.py).
+config.toml
+config.toml.*
+runs/
+data/
+# Names of local machines and accounts, read by tools/export_results.py.
+tools/local_identifiers.txt

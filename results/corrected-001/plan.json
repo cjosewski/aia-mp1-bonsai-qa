@@ -1,0 +1,562 @@
+[
+  {
+    "slot": 0,
+    "category": "bonsai_project_setup",
+    "section_id": "reference/project_overview/project_info#buttons",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 1,
+    "category": "bonsai_modeling",
+    "section_id": "guides/authoring/basic_modeling/door#placing-a-door-and-changing-its-swing-direction",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 2,
+    "category": "ifc_data_and_materials",
+    "section_id": "manual/ch12#configure-the-ifcmateriallayerset",
+    "source": "construye-mejor-manual",
+    "variation": 0
+  },
+  {
+    "slot": 3,
+    "category": "model_exploration",
+    "section_id": "guides/viewing/dealing_with_large_models#linking-in-models",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 4,
+    "category": "files_versions_troubleshooting",
+    "section_id": "guides/authoring/git_support#branching",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 5,
+    "category": "bonsai_project_setup",
+    "section_id": "reference/project_overview/project_info#overview",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 6,
+    "category": "bonsai_modeling",
+    "section_id": "manual/ch11#model-the-slab-across-the-bay",
+    "source": "construye-mejor-manual",
+    "variation": 0
+  },
+  {
+    "slot": 7,
+    "category": "ifc_data_and_materials",
+    "section_id": "reference/geometry_and_materials/index#representation-list",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 8,
+    "category": "model_exploration",
+    "section_id": "reference/general/scene#ifc-classifications-panel",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 9,
+    "category": "files_versions_troubleshooting",
+    "section_id": "guides/authoring/git_support#tags",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 10,
+    "category": "bonsai_project_setup",
+    "section_id": "reference/project_overview/project_info#fields",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 11,
+    "category": "bonsai_modeling",
+    "section_id": "guides/authoring/basic_modeling/window#placing-a-window-and-changing-its-configuration",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 12,
+    "category": "ifc_data_and_materials",
+    "section_id": "guides/authoring/understanding_ifc/working_with_representations#adding-representations",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 13,
+    "category": "model_exploration",
+    "section_id": "reference/toolbar/explore#usage",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 14,
+    "category": "files_versions_troubleshooting",
+    "section_id": "guides/troubleshooting#saving-and-loading-blend-files",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 15,
+    "category": "bonsai_project_setup",
+    "section_id": "reference/project_overview/project_info#fields-5",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 16,
+    "category": "bonsai_modeling",
+    "section_id": "guides/authoring/basic_modeling/creating_walls#adding-openings",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 17,
+    "category": "ifc_data_and_materials",
+    "section_id": "reference/general/properties#tab-bar",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 18,
+    "category": "model_exploration",
+    "section_id": "quickstart/explore_model#viewing-attributes-and-properties",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 19,
+    "category": "files_versions_troubleshooting",
+    "section_id": "guides/troubleshooting#where-is-the-add-on-installed",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 20,
+    "category": "bonsai_project_setup",
+    "section_id": "quickstart/create_model#creating-a-single-object",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 21,
+    "category": "bonsai_modeling",
+    "section_id": "manual/ch08#create-walls-with-the-type-manager",
+    "source": "construye-mejor-manual",
+    "variation": 0
+  },
+  {
+    "slot": 22,
+    "category": "ifc_data_and_materials",
+    "section_id": "manual/ch10#create-a-cross-section-profile",
+    "source": "construye-mejor-manual",
+    "variation": 0
+  },
+  {
+    "slot": 23,
+    "category": "model_exploration",
+    "section_id": "quickstart/explore_model#navigating-a-model-in-3d",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 24,
+    "category": "files_versions_troubleshooting",
+    "section_id": "guides/authoring/git_support#adding-your-ifc-file-to-a-repository",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 25,
+    "category": "bonsai_project_setup",
+    "section_id": "reference/project_overview/project_info#buttons-3",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 26,
+    "category": "bonsai_modeling",
+    "section_id": "guides/authoring/basic_modeling/creating_walls#interactive-parametric-editing",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 27,
+    "category": "ifc_data_and_materials",
+    "section_id": "manual/ch10#assign-the-cross-section-and-material",
+    "source": "construye-mejor-manual",
+    "variation": 0
+  },
+  {
+    "slot": 28,
+    "category": "model_exploration",
+    "section_id": "reference/general/hotkeys#blender-hotkeys-overrides",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 29,
+    "category": "files_versions_troubleshooting",
+    "section_id": "guides/authoring/git_support#tracking-revisions-with-git",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 30,
+    "category": "bonsai_project_setup",
+    "section_id": "quickstart/create_model#creating-an-ifc-model",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 31,
+    "category": "bonsai_modeling",
+    "section_id": "guides/authoring/basic_modeling/creating_walls#creating-multiple-connected-walls",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 32,
+    "category": "ifc_data_and_materials",
+    "section_id": "guides/authoring/advanced_modeling/material_assignment#types-of-material-definitions",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 33,
+    "category": "model_exploration",
+    "section_id": "quickstart/explore_model#checking-construction-types",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 34,
+    "category": "files_versions_troubleshooting",
+    "section_id": "guides/troubleshooting#installation-issues",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 35,
+    "category": "bonsai_project_setup",
+    "section_id": "manual/ch07#the-outliner-and-the-spatial-tree",
+    "source": "construye-mejor-manual",
+    "variation": 0
+  },
+  {
+    "slot": 36,
+    "category": "bonsai_modeling",
+    "section_id": "guides/authoring/basic_modeling/window#window-properties",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 37,
+    "category": "ifc_data_and_materials",
+    "section_id": "manual/ch09#create-a-cross-section-profile",
+    "source": "construye-mejor-manual",
+    "variation": 0
+  },
+  {
+    "slot": 38,
+    "category": "model_exploration",
+    "section_id": "reference/general/scene#system-setup",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 39,
+    "category": "files_versions_troubleshooting",
+    "section_id": "guides/troubleshooting#incompatible-blender-features",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 40,
+    "category": "bonsai_project_setup",
+    "section_id": "guides/authoring/starting_new_project#cleaning-the-scene",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 41,
+    "category": "bonsai_modeling",
+    "section_id": "guides/authoring/basic_modeling/creating_walls#creating-a-standalone-wall",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 42,
+    "category": "ifc_data_and_materials",
+    "section_id": "manual/ch10#assign-a-surface-style",
+    "source": "construye-mejor-manual",
+    "variation": 0
+  },
+  {
+    "slot": 43,
+    "category": "model_exploration",
+    "section_id": "reference/general/scene#aggregates",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 44,
+    "category": "files_versions_troubleshooting",
+    "section_id": "guides/authoring/other_addons#other-add-ons",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 45,
+    "category": "bonsai_project_setup",
+    "section_id": "guides/authoring/starting_new_project#saving",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 46,
+    "category": "bonsai_modeling",
+    "section_id": "guides/authoring/basic_modeling/window#creating-multiple-windows",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 47,
+    "category": "ifc_data_and_materials",
+    "section_id": "manual/ch09#assign-the-cross-section-and-material",
+    "source": "construye-mejor-manual",
+    "variation": 0
+  },
+  {
+    "slot": 48,
+    "category": "model_exploration",
+    "section_id": "guides/viewing/dealing_with_large_models#dealing-with-large-models",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 49,
+    "category": "files_versions_troubleshooting",
+    "section_id": "guides/authoring/git_support#merging",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 50,
+    "category": "bonsai_project_setup",
+    "section_id": "guides/authoring/advanced_modeling/georeferencing#working-with-map-coordinates",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 51,
+    "category": "bonsai_modeling",
+    "section_id": "guides/authoring/basic_modeling/door#modifying-doors",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 52,
+    "category": "ifc_data_and_materials",
+    "section_id": "reference/geometry_and_materials/index#representation-utilities",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 53,
+    "category": "model_exploration",
+    "section_id": "reference/general/scene#ifc-categorisation",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 54,
+    "category": "files_versions_troubleshooting",
+    "section_id": "guides/authoring/git_support#committing-changes",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 55,
+    "category": "bonsai_project_setup",
+    "section_id": "guides/authoring/starting_new_project#using-file-menu-recommended",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 56,
+    "category": "bonsai_modeling",
+    "section_id": "manual/ch10#place-the-beam-in-the-model",
+    "source": "construye-mejor-manual",
+    "variation": 0
+  },
+  {
+    "slot": 57,
+    "category": "ifc_data_and_materials",
+    "section_id": "reference/geometry_and_materials/index#adding-representations",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 58,
+    "category": "model_exploration",
+    "section_id": "reference/general/scene#ifc-owner-history-panel",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 59,
+    "category": "files_versions_troubleshooting",
+    "section_id": "guides/authoring/git_support#retrieving-revisions",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 60,
+    "category": "bonsai_project_setup",
+    "section_id": "guides/authoring/advanced_modeling/georeferencing#map-conversions",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 61,
+    "category": "bonsai_modeling",
+    "section_id": "guides/authoring/basic_modeling/opening#creating-an-opening-without-filling",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 62,
+    "category": "ifc_data_and_materials",
+    "section_id": "guides/authoring/understanding_ifc/geometry_and_representations#working-with-representations-in-bonsai",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 63,
+    "category": "model_exploration",
+    "section_id": "quickstart/explore_model#taking-simple-measurements",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 64,
+    "category": "files_versions_troubleshooting",
+    "section_id": "guides/authoring/git_support#remote-operations",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 65,
+    "category": "bonsai_project_setup",
+    "section_id": "manual/ch07#set-up-grid-axes-ifcgrid",
+    "source": "construye-mejor-manual",
+    "variation": 0
+  },
+  {
+    "slot": 66,
+    "category": "bonsai_modeling",
+    "section_id": "guides/authoring/basic_modeling/opening#modifying-openings",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 67,
+    "category": "ifc_data_and_materials",
+    "section_id": "guides/authoring/advanced_modeling/material_assignment#profiles-for-structural-elements",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 68,
+    "category": "model_exploration",
+    "section_id": "reference/toolbar/explore#key-features",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 69,
+    "category": "files_versions_troubleshooting",
+    "section_id": "quickstart/installation#installation",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 70,
+    "category": "bonsai_project_setup",
+    "section_id": "manual/ch07#create-a-new-project",
+    "source": "construye-mejor-manual",
+    "variation": 0
+  },
+  {
+    "slot": 71,
+    "category": "bonsai_modeling",
+    "section_id": "guides/authoring/basic_modeling/window#modifying-windows",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 72,
+    "category": "ifc_data_and_materials",
+    "section_id": "manual/ch11#set-up-material-layers",
+    "source": "construye-mejor-manual",
+    "variation": 0
+  },
+  {
+    "slot": 73,
+    "category": "model_exploration",
+    "section_id": "quickstart/explore_model#loading-a-model",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 74,
+    "category": "files_versions_troubleshooting",
+    "section_id": "guides/authoring/other_addons#other-add-ons",
+    "source": "bonsai-docs",
+    "variation": 1
+  },
+  {
+    "slot": 75,
+    "category": "bonsai_project_setup",
+    "section_id": "reference/project_overview/project_info#project-info-editing-mode",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 76,
+    "category": "bonsai_modeling",
+    "section_id": "guides/authoring/basic_modeling/window#adding-a-window",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 77,
+    "category": "ifc_data_and_materials",
+    "section_id": "manual/ch12#assign-styles-to-materials",
+    "source": "construye-mejor-manual",
+    "variation": 0
+  },
+  {
+    "slot": 78,
+    "category": "model_exploration",
+    "section_id": "reference/general/scene#ifc-geometric-representation-contexts-panel",
+    "source": "bonsai-docs",
+    "variation": 0
+  },
+  {
+    "slot": 79,
+    "category": "files_versions_troubleshooting",
+    "section_id": "guides/troubleshooting#incompatible-blender-features",
+    "source": "bonsai-docs",
+    "variation": 1
+  }
+]

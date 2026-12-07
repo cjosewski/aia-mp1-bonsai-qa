@@ -1,0 +1,37 @@
+{
+  "run_id": "corrected-001",
+  "step": "generate",
+  "prompt_version": "generator_v4",
+  "prompt_sha256": "3b0cb12356cab33305567bc14e62ae7fc04e0fb8e9d2f7e21b5d485c0b5b06de",
+  "model": "qwen3.5-122b-a10b",
+  "temperature": 0.7,
+  "mode": "json",
+  "max_tokens": 1500,
+  "max_attempts": 2,
+  "seed": 20261204,
+  "sections_sha256": "d6d232e7556b796a5db0dc1344eb442ffb9f4e9dad9421444d2ef48d300e5331",
+  "critic_version": "critic_v1",
+  "critic_sha256": "5d7b640cdb47fe733682e4cbcbee332c42719e76e644872c25e732db64391694",
+  "critic_model": "qwen3.5-122b-a10b",
+  "critic_temperature": 0.0,
+  "refine_rounds": 2,
+  "gate_sha256": "8eec67926ea271ec82a55cdc5a2d7e7754232c44031b9ab22e87344487d12495",
+  "hazards": [
+    "losing unsaved IFC changes",
+    "editing IFC objects with plain Blender tools",
+    "the limits of undo",
+    "Git merges",
+    "moving a georeferenced model",
+    "very large models"
+  ],
+  "per_category": 16,
+  "sources": {
+    "bonsai-docs": 86,
+    "construye-mejor-manual": 25
+  },
+  "setups": [
+    "Blender 5.0 with Bonsai (version not stated in the manual), IFC schema IFC4",
+    "Blender 5.2 with Bonsai 0.9.0-post1, IFC schema IFC4"
+  ],
+  "started": "2026-12-06T18:28:33+00:00"
+}

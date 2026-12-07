@@ -1,0 +1,44 @@
+# critic_v1: the checker inside Phase B's generate-and-rewrite loop.
+#
+# It reads one generated item against its source and lists what has to change. It
+# is not the judge: its wording is its own, it is fixed before the corrected run, and
+# the judge that scores the run never sees it or its findings.
+#
+# template fills: setup, section_title, section_text, page_context, hazards, item.
+# revise fills: problems, and goes back to the generator with its own item.
+
+template = '''
+You check help content for Bonsai, the BIM add-on for Blender, before it is published. Readers follow it exactly, so anything it adds to the source misleads them.
+
+Setup: ${setup}.
+
+The source is the section below together with its page context. Judge the item against the source only, not against what you know about Bonsai or Blender.
+
+<section title="${section_title}">
+${section_text}
+</section>
+${page_context}
+
+<item>
+${item}
+</item>
+
+Go through the item part by part and list every problem of these four kinds:
+
+1. Invented: the item gives a control, menu level, shortcut, value, version, location, behaviour or consequence that the source does not give. Saying what the source says in other words, or summing it up, is not invented. Naming what must exist before the first step is not invented.
+2. Contradicted: the item says something the source says otherwise, or drops a condition the source attaches, such as presenting an optional setting as required or a conditional action as always needed.
+3. Missing: the section gives an action for this task that no step covers, or a step leaves out the value, unit or condition the section gives for it.
+4. Unsourced risk: the safety note's risk comes neither from the source nor from this list: ${hazards}. A risk from the list may be named, but any consequence it gives must come from the source.
+
+Write each problem as one line that names the part, quotes the item's words, and says what the source says instead or that it says nothing. Do not list style, length or wording that the source supports.
+
+Return a JSON object with the keys "problems" (a list of strings, empty when there are none) and "passed" (true only when the list is empty).
+'''
+
+revise = '''
+A check of your item against the source found these problems:
+
+${problems}
+
+Write the whole item again with every problem fixed. Where the source does not give something, leave it out rather than replace it with something else the source does not give. Keep everything that was not listed. Return the JSON object only, with the same fields as before.
+'''

@@ -1,0 +1,21 @@
+{
+  "retained_items": 79,
+  "labeled_items": 79,
+  "missing_items": 0,
+  "human_labeled_items": 25,
+  "human_labeled_and_judged": 25,
+  "calls": 125,
+  "failed_calls": 46,
+  "overall_pass": 1,
+  "overall_pass_rate": 0.0127,
+  "pass_rate_by_dimension": {
+    "answer_completeness": 0.7089,
+    "safety_specificity": 0.7975,
+    "tool_realism": 0.4937,
+    "scope_appropriateness": 0.0506,
+    "context_clarity": 0.962,
+    "tip_usefulness": 0.8228
+  },
+  "median_latency_seconds": 128.59,
+  "finished": "2026-12-07T02:16:12+00:00"
+}

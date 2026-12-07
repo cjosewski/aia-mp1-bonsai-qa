@@ -1,0 +1,31 @@
+# Copy to config.toml (git-ignored) and set the endpoints. Any OpenAI-compatible
+# server works: llama-server, Ollama, LM Studio or a hosted API.
+
+[generator]
+base_url = "http://127.0.0.1:8080/v1"
+model = "local-generator"
+api_key_env = "MP1_API_KEY"   # name of the environment variable; unset is fine for local servers
+temperature = 0.7
+max_tokens = 1500
+mode = "json"                 # json | json_schema | md_json | tools
+max_attempts = 2
+request_delay_seconds = 0.0
+
+# The judge runs at a lower temperature than the generator (Step 4). It may use the
+# same server and model as the generator, as this project did.
+[judge]
+base_url = "http://127.0.0.1:8080/v1"
+model = "local-judge"
+api_key_env = "MP1_API_KEY"
+temperature = 0.0
+max_tokens = 1500
+mode = "json"
+max_attempts = 2
+
+[run]
+per_category = 16
+seed = 20261204
+# Section packs, one per reference source. The docs pack is built by `mp1 sections`.
+# Add "data/sections_manual.jsonl" here if you have built the manual pack.
+sections_paths = ["data/sections.jsonl"]
+label_per_category = 5   # items per category the human reviewer labels (Step 3)

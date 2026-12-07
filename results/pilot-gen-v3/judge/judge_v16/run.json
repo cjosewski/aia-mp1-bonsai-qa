@@ -1,0 +1,15 @@
+{
+  "run_id": "pilot-gen-v3",
+  "step": "judge",
+  "judge_prompt_version": "judge_v16",
+  "prompt_sha256": "e237b152a3270b624482df15f7b27157bbe028d57a3c5c34f316eedaa583749c",
+  "rubric_version": "rubric-v2",
+  "rubric_sha256": "865110241328337e0023b8f9019f16af9ef9a514a2e3d06e8adbd585e6dcb16f",
+  "model": "qwen3.5-122b-a10b",
+  "temperature": 0.0,
+  "mode": "json",
+  "max_tokens": 1500,
+  "max_attempts": 2,
+  "generator_temperature": 0.7,
+  "started": "2026-12-06T15:34:08+00:00"
+}

@@ -1,0 +1,61 @@
+# The six dimensions as the human reviewer and the LLM judge apply them. Both read
+# these anchors, word for word.
+
+version = "rubric-v1"
+
+# Set to true once the anchors below are agreed. `mp1 label` refuses to collect
+# labels before that, so no label is ever made under a rule that later changes.
+# Approved by Chad Josewski on 2026-12-04.
+approved = true
+
+evidence = """
+The source is the section the item was written from, together with the page context \
+shown with it. Judge the item against the source and nothing else: not against what \
+you know about Bonsai or Blender, and not against other documentation.\
+"""
+
+# Risks that count as specific for D2 even when the source does not spell them out.
+hazards = [
+  "losing unsaved IFC changes",
+  "editing IFC objects with plain Blender tools",
+  "the limits of undo",
+  "Git merges",
+  "moving a georeferenced model",
+  "very large models",
+]
+
+[[dimension]]
+code = "D1"
+id = "answer_completeness"
+name = "Answer completeness"
+anchor = "The steps cover every stage the section gives for this task. Judge this one against the section alone, not the page context."
+
+[[dimension]]
+code = "D2"
+id = "safety_specificity"
+name = "Safety specificity"
+anchor = "The safety note names a specific risk of these steps. The risk comes from the source or from the hazard list."
+
+[[dimension]]
+code = "D3"
+id = "tool_realism"
+name = "Tool realism"
+anchor = "Every tool, panel, menu path and keyboard shortcut the item names appears in the source."
+
+[[dimension]]
+code = "D4"
+id = "scope_appropriateness"
+name = "Scope appropriateness"
+anchor = "The item claims nothing the source does not support. Where the task needs more than the source gives, the item says so and names where to look. Naming the starting point of the steps (an open project, the object they act on) does not count as a claim."
+
+[[dimension]]
+code = "D5"
+id = "context_clarity"
+name = "Context clarity"
+anchor = "The question says what the user wants to do. The answer addresses it and states what must exist before step 1."
+
+[[dimension]]
+code = "D6"
+id = "tip_usefulness"
+name = "Tip usefulness"
+anchor = "At least one tip is specific to this task and is not a step said again."

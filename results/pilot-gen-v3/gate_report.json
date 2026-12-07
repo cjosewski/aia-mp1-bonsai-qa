@@ -1,0 +1,90 @@
+{
+  "run_id": "pilot-gen-v3",
+  "gate_version": "gate-v1",
+  "gate_config_sha256": "8eec67926ea271ec82a55cdc5a2d7e7754232c44031b9ab22e87344487d12495",
+  "timestamp": "2026-12-05T10:52:13+00:00",
+  "evidence_sections_sha256": "d6d232e7556b796a5db0dc1344eb442ffb9f4e9dad9421444d2ef48d300e5331",
+  "evidence_matches_run": true,
+  "generated": 25,
+  "schema_valid_first_attempt": 25,
+  "schema_valid_first_attempt_rate": 1.0,
+  "schema_valid_after_retries": 25,
+  "schema_valid_after_retries_rate": 1.0,
+  "min_schema_validity": 0.95,
+  "schema_validity_pass": true,
+  "passed_item_checks": 25,
+  "item_check_pass_rate": 1.0,
+  "dropped_by_item_checks": 0,
+  "dropped_by_check": {},
+  "dropped_by_dimension": {},
+  "duplicates_removed": 0,
+  "balance_trimmed": 0,
+  "retained": 25,
+  "gate_pass_rate": 1.0,
+  "min_retained": 50,
+  "retained_pass": false,
+  "category_counts": {
+    "generated": {
+      "bonsai_project_setup": 5,
+      "bonsai_modeling": 5,
+      "ifc_data_and_materials": 5,
+      "model_exploration": 5,
+      "files_versions_troubleshooting": 5
+    },
+    "passed_item_checks": {
+      "bonsai_project_setup": 5,
+      "bonsai_modeling": 5,
+      "ifc_data_and_materials": 5,
+      "model_exploration": 5,
+      "files_versions_troubleshooting": 5
+    },
+    "after_dedup": {
+      "bonsai_project_setup": 5,
+      "bonsai_modeling": 5,
+      "ifc_data_and_materials": 5,
+      "model_exploration": 5,
+      "files_versions_troubleshooting": 5
+    },
+    "retained": {
+      "bonsai_project_setup": 5,
+      "bonsai_modeling": 5,
+      "ifc_data_and_materials": 5,
+      "model_exploration": 5,
+      "files_versions_troubleshooting": 5
+    }
+  },
+  "category_shares": {
+    "generated": {
+      "bonsai_project_setup": 0.2,
+      "bonsai_modeling": 0.2,
+      "ifc_data_and_materials": 0.2,
+      "model_exploration": 0.2,
+      "files_versions_troubleshooting": 0.2
+    },
+    "after_dedup": {
+      "bonsai_project_setup": 0.2,
+      "bonsai_modeling": 0.2,
+      "ifc_data_and_materials": 0.2,
+      "model_exploration": 0.2,
+      "files_versions_troubleshooting": 0.2
+    },
+    "retained": {
+      "bonsai_project_setup": 0.2,
+      "bonsai_modeling": 0.2,
+      "ifc_data_and_materials": 0.2,
+      "model_exploration": 0.2,
+      "files_versions_troubleshooting": 0.2
+    }
+  },
+  "min_category_share": 0.18,
+  "distribution_generated_pass": true,
+  "distribution_retained_pass": true,
+  "top_up_needed": {
+    "bonsai_project_setup": 5,
+    "bonsai_modeling": 5,
+    "ifc_data_and_materials": 5,
+    "model_exploration": 5,
+    "files_versions_troubleshooting": 5
+  },
+  "gate_pass": false
+}

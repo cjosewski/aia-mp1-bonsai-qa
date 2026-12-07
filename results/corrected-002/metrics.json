@@ -1,0 +1,597 @@
+{
+  "run_id": "corrected-002",
+  "prompt_version": "generator_v5",
+  "model": "qwen3.5-122b-a10b",
+  "computed": "2026-12-07T23:20:10+00:00",
+  "gate": {
+    "gate_version": "gate-v1",
+    "generated": 80,
+    "schema_valid_first_attempt_rate": 0.9875,
+    "schema_valid_after_retries_rate": 1.0,
+    "item_check_pass_rate": 1.0,
+    "dropped_by_check": {},
+    "dropped_by_dimension": {},
+    "duplicates_removed": 0,
+    "balance_trimmed": 0,
+    "retained": 80,
+    "gate_pass_rate": 1.0,
+    "gate_pass": true
+  },
+  "category_distribution": {
+    "generated": {
+      "bonsai_project_setup": 16,
+      "bonsai_modeling": 16,
+      "ifc_data_and_materials": 16,
+      "model_exploration": 16,
+      "files_versions_troubleshooting": 16
+    },
+    "retained": {
+      "bonsai_project_setup": 16,
+      "bonsai_modeling": 16,
+      "ifc_data_and_materials": 16,
+      "model_exploration": 16,
+      "files_versions_troubleshooting": 16
+    },
+    "generated_share": {
+      "bonsai_project_setup": 0.2,
+      "bonsai_modeling": 0.2,
+      "ifc_data_and_materials": 0.2,
+      "model_exploration": 0.2,
+      "files_versions_troubleshooting": 0.2
+    },
+    "retained_share": {
+      "bonsai_project_setup": 0.2,
+      "bonsai_modeling": 0.2,
+      "ifc_data_and_materials": 0.2,
+      "model_exploration": 0.2,
+      "files_versions_troubleshooting": 0.2
+    },
+    "benchmark_share": 0.2,
+    "benchmark_count": 16.0
+  },
+  "category_names": {
+    "bonsai_project_setup": "Project setup",
+    "bonsai_modeling": "Modeling",
+    "ifc_data_and_materials": "IFC data and materials",
+    "model_exploration": "Model exploration",
+    "files_versions_troubleshooting": "Files, versions and troubleshooting"
+  },
+  "labelers": {
+    "human": {
+      "n": 25,
+      "pass_rate_by_dimension": {
+        "answer_completeness": 0.64,
+        "safety_specificity": 0.52,
+        "tool_realism": 1.0,
+        "scope_appropriateness": 0.6,
+        "context_clarity": 0.76,
+        "tip_usefulness": 0.76
+      },
+      "overall_pass_rate": 0.12,
+      "overall_failure_rate": 0.88,
+      "by_category": {
+        "bonsai_project_setup": {
+          "n": 5,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.8,
+            "safety_specificity": 0.4,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 0.6,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.2,
+          "overall_failure_rate": 0.8
+        },
+        "bonsai_modeling": {
+          "n": 5,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.6,
+            "safety_specificity": 0.8,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 0.4,
+            "context_clarity": 0.8,
+            "tip_usefulness": 0.8
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        },
+        "ifc_data_and_materials": {
+          "n": 5,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.8,
+            "safety_specificity": 0.2,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 1.0,
+            "context_clarity": 0.8,
+            "tip_usefulness": 0.4
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        },
+        "model_exploration": {
+          "n": 5,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.6,
+            "safety_specificity": 0.6,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 0.4,
+            "context_clarity": 1.0,
+            "tip_usefulness": 0.6
+          },
+          "overall_pass_rate": 0.4,
+          "overall_failure_rate": 0.6
+        },
+        "files_versions_troubleshooting": {
+          "n": 5,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.4,
+            "safety_specificity": 0.6,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 0.6,
+            "context_clarity": 0.2,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        }
+      },
+      "by_source": {
+        "bonsai-docs": {
+          "n": 22,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.5909,
+            "safety_specificity": 0.5909,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 0.5455,
+            "context_clarity": 0.7273,
+            "tip_usefulness": 0.8182
+          },
+          "overall_pass_rate": 0.1364,
+          "overall_failure_rate": 0.8636
+        },
+        "construye-mejor-manual": {
+          "n": 3,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 0.0,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 1.0,
+            "context_clarity": 1.0,
+            "tip_usefulness": 0.3333
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        }
+      }
+    },
+    "judge_v15": {
+      "n": 80,
+      "pass_rate_by_dimension": {
+        "answer_completeness": 0.7875,
+        "safety_specificity": 0.8375,
+        "tool_realism": 0.8375,
+        "scope_appropriateness": 0.375,
+        "context_clarity": 0.95,
+        "tip_usefulness": 0.8125
+      },
+      "overall_pass_rate": 0.175,
+      "overall_failure_rate": 0.825,
+      "by_category": {
+        "bonsai_project_setup": {
+          "n": 16,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.75,
+            "safety_specificity": 1.0,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 0.4375,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.3125,
+          "overall_failure_rate": 0.6875
+        },
+        "bonsai_modeling": {
+          "n": 16,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.8125,
+            "safety_specificity": 0.8125,
+            "tool_realism": 0.8125,
+            "scope_appropriateness": 0.1875,
+            "context_clarity": 0.9375,
+            "tip_usefulness": 0.8125
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        },
+        "ifc_data_and_materials": {
+          "n": 16,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.8125,
+            "safety_specificity": 0.625,
+            "tool_realism": 0.75,
+            "scope_appropriateness": 0.1875,
+            "context_clarity": 0.8125,
+            "tip_usefulness": 0.6875
+          },
+          "overall_pass_rate": 0.125,
+          "overall_failure_rate": 0.875
+        },
+        "model_exploration": {
+          "n": 16,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.8125,
+            "safety_specificity": 0.875,
+            "tool_realism": 0.6875,
+            "scope_appropriateness": 0.375,
+            "context_clarity": 1.0,
+            "tip_usefulness": 0.6875
+          },
+          "overall_pass_rate": 0.0625,
+          "overall_failure_rate": 0.9375
+        },
+        "files_versions_troubleshooting": {
+          "n": 16,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.75,
+            "safety_specificity": 0.875,
+            "tool_realism": 0.9375,
+            "scope_appropriateness": 0.6875,
+            "context_clarity": 1.0,
+            "tip_usefulness": 0.875
+          },
+          "overall_pass_rate": 0.375,
+          "overall_failure_rate": 0.625
+        }
+      },
+      "by_source": {
+        "bonsai-docs": {
+          "n": 66,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.803,
+            "safety_specificity": 0.8636,
+            "tool_realism": 0.8636,
+            "scope_appropriateness": 0.4394,
+            "context_clarity": 0.9545,
+            "tip_usefulness": 0.8182
+          },
+          "overall_pass_rate": 0.197,
+          "overall_failure_rate": 0.803
+        },
+        "construye-mejor-manual": {
+          "n": 14,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.7143,
+            "safety_specificity": 0.7143,
+            "tool_realism": 0.7143,
+            "scope_appropriateness": 0.0714,
+            "context_clarity": 0.9286,
+            "tip_usefulness": 0.7857
+          },
+          "overall_pass_rate": 0.0714,
+          "overall_failure_rate": 0.9286
+        }
+      }
+    }
+  },
+  "agreement": {
+    "judge_v15": {
+      "n": 25,
+      "by_dimension": {
+        "answer_completeness": {
+          "agreement": 0.6,
+          "both_pass": 14,
+          "both_fail": 1,
+          "human_pass_judge_fail": 2,
+          "human_fail_judge_pass": 8
+        },
+        "safety_specificity": {
+          "agreement": 0.64,
+          "both_pass": 13,
+          "both_fail": 3,
+          "human_pass_judge_fail": 0,
+          "human_fail_judge_pass": 9
+        },
+        "tool_realism": {
+          "agreement": 0.76,
+          "both_pass": 19,
+          "both_fail": 0,
+          "human_pass_judge_fail": 6,
+          "human_fail_judge_pass": 0
+        },
+        "scope_appropriateness": {
+          "agreement": 0.48,
+          "both_pass": 7,
+          "both_fail": 5,
+          "human_pass_judge_fail": 8,
+          "human_fail_judge_pass": 5
+        },
+        "context_clarity": {
+          "agreement": 0.76,
+          "both_pass": 18,
+          "both_fail": 1,
+          "human_pass_judge_fail": 1,
+          "human_fail_judge_pass": 5
+        },
+        "tip_usefulness": {
+          "agreement": 0.76,
+          "both_pass": 17,
+          "both_fail": 2,
+          "human_pass_judge_fail": 2,
+          "human_fail_judge_pass": 4
+        }
+      },
+      "overall_label_agreement": 0.8,
+      "min_agreement": 0.48,
+      "worst_dimension": "scope_appropriateness",
+      "meets_target": false,
+      "by_category": {
+        "bonsai_project_setup": {
+          "n": 5,
+          "by_dimension": {
+            "answer_completeness": {
+              "agreement": 0.8,
+              "both_pass": 4,
+              "both_fail": 0,
+              "human_pass_judge_fail": 0,
+              "human_fail_judge_pass": 1
+            },
+            "safety_specificity": {
+              "agreement": 0.4,
+              "both_pass": 2,
+              "both_fail": 0,
+              "human_pass_judge_fail": 0,
+              "human_fail_judge_pass": 3
+            },
+            "tool_realism": {
+              "agreement": 1.0,
+              "both_pass": 5,
+              "both_fail": 0,
+              "human_pass_judge_fail": 0,
+              "human_fail_judge_pass": 0
+            },
+            "scope_appropriateness": {
+              "agreement": 0.4,
+              "both_pass": 1,
+              "both_fail": 1,
+              "human_pass_judge_fail": 2,
+              "human_fail_judge_pass": 1
+            },
+            "context_clarity": {
+              "agreement": 1.0,
+              "both_pass": 5,
+              "both_fail": 0,
+              "human_pass_judge_fail": 0,
+              "human_fail_judge_pass": 0
+            },
+            "tip_usefulness": {
+              "agreement": 1.0,
+              "both_pass": 5,
+              "both_fail": 0,
+              "human_pass_judge_fail": 0,
+              "human_fail_judge_pass": 0
+            }
+          },
+          "overall_label_agreement": 0.8,
+          "min_agreement": 0.4,
+          "worst_dimension": "safety_specificity",
+          "meets_target": false
+        },
+        "bonsai_modeling": {
+          "n": 5,
+          "by_dimension": {
+            "answer_completeness": {
+              "agreement": 0.8,
+              "both_pass": 3,
+              "both_fail": 1,
+              "human_pass_judge_fail": 0,
+              "human_fail_judge_pass": 1
+            },
+            "safety_specificity": {
+              "agreement": 0.8,
+              "both_pass": 4,
+              "both_fail": 0,
+              "human_pass_judge_fail": 0,
+              "human_fail_judge_pass": 1
+            },
+            "tool_realism": {
+              "agreement": 0.6,
+              "both_pass": 3,
+              "both_fail": 0,
+              "human_pass_judge_fail": 2,
+              "human_fail_judge_pass": 0
+            },
+            "scope_appropriateness": {
+              "agreement": 0.6,
+              "both_pass": 1,
+              "both_fail": 2,
+              "human_pass_judge_fail": 1,
+              "human_fail_judge_pass": 1
+            },
+            "context_clarity": {
+              "agreement": 0.8,
+              "both_pass": 4,
+              "both_fail": 0,
+              "human_pass_judge_fail": 0,
+              "human_fail_judge_pass": 1
+            },
+            "tip_usefulness": {
+              "agreement": 0.8,
+              "both_pass": 3,
+              "both_fail": 1,
+              "human_pass_judge_fail": 1,
+              "human_fail_judge_pass": 0
+            }
+          },
+          "overall_label_agreement": 1.0,
+          "min_agreement": 0.6,
+          "worst_dimension": "tool_realism",
+          "meets_target": false
+        },
+        "ifc_data_and_materials": {
+          "n": 5,
+          "by_dimension": {
+            "answer_completeness": {
+              "agreement": 0.6,
+              "both_pass": 3,
+              "both_fail": 0,
+              "human_pass_judge_fail": 1,
+              "human_fail_judge_pass": 1
+            },
+            "safety_specificity": {
+              "agreement": 0.8,
+              "both_pass": 1,
+              "both_fail": 3,
+              "human_pass_judge_fail": 0,
+              "human_fail_judge_pass": 1
+            },
+            "tool_realism": {
+              "agreement": 0.6,
+              "both_pass": 3,
+              "both_fail": 0,
+              "human_pass_judge_fail": 2,
+              "human_fail_judge_pass": 0
+            },
+            "scope_appropriateness": {
+              "agreement": 0.4,
+              "both_pass": 2,
+              "both_fail": 0,
+              "human_pass_judge_fail": 3,
+              "human_fail_judge_pass": 0
+            },
+            "context_clarity": {
+              "agreement": 0.8,
+              "both_pass": 3,
+              "both_fail": 1,
+              "human_pass_judge_fail": 1,
+              "human_fail_judge_pass": 0
+            },
+            "tip_usefulness": {
+              "agreement": 0.6,
+              "both_pass": 2,
+              "both_fail": 1,
+              "human_pass_judge_fail": 0,
+              "human_fail_judge_pass": 2
+            }
+          },
+          "overall_label_agreement": 0.8,
+          "min_agreement": 0.4,
+          "worst_dimension": "scope_appropriateness",
+          "meets_target": false
+        },
+        "model_exploration": {
+          "n": 5,
+          "by_dimension": {
+            "answer_completeness": {
+              "agreement": 0.4,
+              "both_pass": 2,
+              "both_fail": 0,
+              "human_pass_judge_fail": 1,
+              "human_fail_judge_pass": 2
+            },
+            "safety_specificity": {
+              "agreement": 0.6,
+              "both_pass": 3,
+              "both_fail": 0,
+              "human_pass_judge_fail": 0,
+              "human_fail_judge_pass": 2
+            },
+            "tool_realism": {
+              "agreement": 0.8,
+              "both_pass": 4,
+              "both_fail": 0,
+              "human_pass_judge_fail": 1,
+              "human_fail_judge_pass": 0
+            },
+            "scope_appropriateness": {
+              "agreement": 0.8,
+              "both_pass": 2,
+              "both_fail": 2,
+              "human_pass_judge_fail": 0,
+              "human_fail_judge_pass": 1
+            },
+            "context_clarity": {
+              "agreement": 1.0,
+              "both_pass": 5,
+              "both_fail": 0,
+              "human_pass_judge_fail": 0,
+              "human_fail_judge_pass": 0
+            },
+            "tip_usefulness": {
+              "agreement": 0.4,
+              "both_pass": 2,
+              "both_fail": 0,
+              "human_pass_judge_fail": 1,
+              "human_fail_judge_pass": 2
+            }
+          },
+          "overall_label_agreement": 0.8,
+          "min_agreement": 0.4,
+          "worst_dimension": "answer_completeness",
+          "meets_target": false
+        },
+        "files_versions_troubleshooting": {
+          "n": 5,
+          "by_dimension": {
+            "answer_completeness": {
+              "agreement": 0.4,
+              "both_pass": 2,
+              "both_fail": 0,
+              "human_pass_judge_fail": 0,
+              "human_fail_judge_pass": 3
+            },
+            "safety_specificity": {
+              "agreement": 0.6,
+              "both_pass": 3,
+              "both_fail": 0,
+              "human_pass_judge_fail": 0,
+              "human_fail_judge_pass": 2
+            },
+            "tool_realism": {
+              "agreement": 0.8,
+              "both_pass": 4,
+              "both_fail": 0,
+              "human_pass_judge_fail": 1,
+              "human_fail_judge_pass": 0
+            },
+            "scope_appropriateness": {
+              "agreement": 0.2,
+              "both_pass": 1,
+              "both_fail": 0,
+              "human_pass_judge_fail": 2,
+              "human_fail_judge_pass": 2
+            },
+            "context_clarity": {
+              "agreement": 0.2,
+              "both_pass": 1,
+              "both_fail": 0,
+              "human_pass_judge_fail": 0,
+              "human_fail_judge_pass": 4
+            },
+            "tip_usefulness": {
+              "agreement": 1.0,
+              "both_pass": 5,
+              "both_fail": 0,
+              "human_pass_judge_fail": 0,
+              "human_fail_judge_pass": 0
+            }
+          },
+          "overall_label_agreement": 0.6,
+          "min_agreement": 0.2,
+          "worst_dimension": "scope_appropriateness",
+          "meets_target": false
+        }
+      }
+    }
+  },
+  "judge_versions": [
+    "judge_v15"
+  ],
+  "judge_coverage": {
+    "judge_v15": {
+      "labeled": 80,
+      "retained": 80,
+      "complete": true
+    }
+  }
+}

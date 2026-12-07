@@ -1,0 +1,23 @@
+{
+  "planned_slots": 80,
+  "completed_slots": 80,
+  "first_attempt_valid": 79,
+  "first_attempt_valid_rate": 0.9875,
+  "valid_after_retries": 80,
+  "recovered_by_retry": 1,
+  "schema_failures": 0,
+  "transport_failures": 0,
+  "valid_by_category": {
+    "bonsai_project_setup": 16,
+    "bonsai_modeling": 16,
+    "ifc_data_and_materials": 16,
+    "model_exploration": 16,
+    "files_versions_troubleshooting": 16
+  },
+  "valid_by_source": {
+    "bonsai-docs": 66,
+    "construye-mejor-manual": 14
+  },
+  "median_latency_seconds": 19.44,
+  "finished": "2026-12-07T04:34:23+00:00"
+}

@@ -1,0 +1,749 @@
+# judge_v14: judge_v13 with three worked examples in every check.
+#
+# Same model (gpt-oss-120b) and the same instructions as judge_v13. Each check now ends
+# with the same three example items, a good one and two with faults, and what that
+# check finds on each, in its own finding format. The examples are written from three
+# sections that no generated item, labeled item or other prompt uses; they are kept in
+# prompts/judge_examples_v1.py, which writes this file.
+
+opening = '''
+You check help content for Bonsai, the BIM add-on for Blender. Below are the source a help item was written from, and the item, or the parts of it that this check needs. You judge the item on one dimension, which is described after it.
+
+${evidence_rule}
+
+The item is written for: ${setup}.
+
+<source_section title="${section_title}">
+${section_text}
+</source_section>
+
+<item>
+${item}
+</item>
+'''
+
+closing = '''
+The dimension to judge:
+
+${anchor}
+
+How to check it:
+
+${check}
+
+Return one JSON object with exactly these keys, in this order: "findings", "reason", "passed". "findings" is a list of short strings, one for each thing the check tells you to write down. "reason" is one sentence that says what decided the verdict. "passed" is true or false. Write the findings first: the verdict has to follow from them.
+'''
+
+cut_off_note = '''
+An earlier answer to this request repeated itself until it was cut off. Write each finding once, and end the list when it is complete.
+'''
+
+[dimensions.answer_completeness]
+context = false
+parts = ["question", "steps"]
+quotes = "steps"
+quote_marks = false
+stage_lookup = true
+verdict_from_findings = true
+prepare_parts = ["question"]
+prepare = '''
+This first part of the check lists the stages of the task asked about. The source for this dimension is the source section alone. Of the item you see the question only.
+
+1. Settle which task the question asks about. A section often documents several tasks, options or tools. Only the task asked about counts. If the section lists several operations side by side and the question asks about one of them, only that one counts.
+2. A stage is an instruction the section gives for that task: an action it tells the reader to take, with any value, unit, version or condition the section attaches to it. An instruction to follow a procedure documented elsewhere is a stage. An alternative the section offers only for when an earlier action does not work is not a stage. A statement about what the software is, does or supports, a note on why something is useful, and a description of what a tool or field is are not stages.
+3. Go through the section to its end, bulleted actions included, and write one finding for each stage, in the section's own words, values and conditions included.
+
+If the section gives no instructions for the task, because it is a reference list of tools, fields, options or shortcuts, or only describes the software, write the single finding "nothing to check: the section gives no procedure for this task".
+
+Set "passed" to true. The verdict comes from the second part of the check.
+
+Three worked examples follow. They come from other sections than the one above; use them only to see where the line falls, never as a source for the item you judge.
+
+Example A (a good item)
+Source: Section "Create a new material" (manual, chapter 9): "An IFC material supports later calculations such as the volume of concrete to order. 1. Go to Scene Properties > Geometry and Materials > Materials. 2. Click the dropdown arrow and choose Add Material. 3. Enter these suggested settings: Name: CONCRETO_fc_210_kg/cm2. Description: Ready-mix concrete for structural elements (columns). Category: Structural Concrete. 4. Click Save Material." The page context adds, under "Assign the cross-section and material": "Go to Scene Properties > Geometry and Materials > Object Materials ... click the material field and choose the 210 kg/cm² concrete." and, under "Check automatic quantity takeoffs": "The profile and material support calculation of the concrete quantities ... If you change the column height after the takeoff, run Perform Quantity Take-off again to refresh the values."
+<example_item>
+Question: How do I create the concrete material for my columns in Bonsai?
+Problem: Creating an IFC material for the columns of an open IFC project.
+Answer: Open Scene Properties > Geometry and Materials > Materials, click the dropdown arrow and choose Add Material, fill in the name, description and category, and click Save Material. The manual suggests the name CONCRETO_fc_210_kg/cm2, the description "Ready-mix concrete for structural elements (columns)" and the category Structural Concrete. An IFC material supports later calculations such as the volume of concrete to order.
+Tools:
+- Scene Properties > Geometry and Materials > Materials
+- Add Material
+- Save Material
+Steps:
+1. Go to Scene Properties > Geometry and Materials > Materials.
+2. Click the dropdown arrow and choose Add Material.
+3. Enter the name CONCRETO_fc_210_kg/cm2, the description "Ready-mix concrete for structural elements (columns)" and the category Structural Concrete.
+4. Click Save Material.
+Safety: The concrete quantities this material supports come from a quantity take-off, and they go out of date if you change the column height afterwards. Run Perform Quantity Take-off again to refresh the values.
+Tips:
+- To link the material to a column afterwards, go to Scene Properties > Geometry and Materials > Object Materials, click the material field and choose the 210 kg/cm² concrete.
+</example_item>
+
+Example B (a poor item)
+Source: Section "Modify Wall" (Wall toolbar reference), a list of tools with their shortcuts, among them: "Butt (Shortcut: Shift + T): Join wall segments end-to-end." and "Mitre (Shortcut: Shift + Y): Create a mitre joint between two wall segments." The section names no menu for these tools and gives no steps.
+<example_item>
+Question: How do I join two walls so they meet at a corner?
+Problem: Joining two wall segments that already exist in the model.
+Answer: Select both walls and use the Mitre tool from the Edit > Wall Joins menu, or press Ctrl+M. Bonsai always mitres walls automatically when they touch, so this is only needed for walls made in older versions.
+Tools:
+- Edit > Wall Joins menu
+- Mitre tool
+- Wall Join panel
+Steps:
+1. Select the first wall in the 3D viewport.
+2. Shift-click the second wall.
+3. Press Ctrl+M to mitre the two walls.
+Safety: Be careful when editing your model and save your work often.
+Tips:
+- Select both walls before you mitre them.
+- Mitred joins make a model look more professional.
+</example_item>
+
+Example C (an item with two faults)
+Source: Section "Adding a Door" (door guide): "1. Select the wall where you want to place the door. 2. Set the 3D cursor on the wall at the desired door location. 3. Click on the "Create Door" tool in the Bonsai toolbar. 4. In the top bar, you'll see "[No IfcDoorType Found] | Name [TYPEX] | + Add IfcDoorType". 5. Edit [TYPEX] to use a door type name of your choice (e.g., DOOR001). 6. Click "+ Add IfcDoorType". The top bar will update with additional options. 7. Click "Add" (or press SHIFT+A) to create a door with its own type. 8. Adjust the door's width and height using the parameters in the top bar." The page context adds, under "Additional Notes": "Always use Shift+G (Regenerate) after making changes to ensure the wall and door geometries are correctly updated." and "Avoid using Shift+O (Apply Void) as it may cause issues with the door's orientation."
+<example_item>
+Question: How do I add a door with its own door type to a wall?
+Problem: Adding a door with a new door type to a wall in an open IFC project.
+Answer: Select the wall, set the 3D cursor where the door goes, and click Create Door in the Bonsai toolbar. Name the new type in the top bar, click + Add IfcDoorType, then click Add (or press SHIFT+A) and set the width and height in the top bar. Afterwards always run Apply Void (Shift+O) so the opening is cut.
+Tools:
+- Create Door tool
+- top bar
+- + Add IfcDoorType
+- Add
+Steps:
+1. Select the wall where you want to place the door.
+2. Click the Create Door tool in the Bonsai toolbar.
+3. In the top bar, find "[No IfcDoorType Found] | Name [TYPEX] | + Add IfcDoorType".
+4. Edit [TYPEX] to a door type name of your choice, such as DOOR001.
+5. Click + Add IfcDoorType; the top bar shows more options.
+6. Click Add, or press SHIFT+A, to create a door with its own type.
+7. Adjust the door's width and height with the parameters in the top bar.
+Safety: After changes, the wall and door geometry may not be correctly updated. Use Shift+G (Regenerate) after making changes, as the page advises.
+Tips:
+- The page notes that the Shift+F shortcut for flipping the door is not visible in the Door tool interface.
+</example_item>
+
+What this first part lists on the three examples:
+Example A:
+   - Go to Scene Properties > Geometry and Materials > Materials
+   - Click the dropdown arrow and choose Add Material
+   - Enter Name CONCRETO_fc_210_kg/cm2, Description Ready-mix concrete for structural elements (columns), Category Structural Concrete
+   - Click Save Material
+Example B:
+   - nothing to check: the section gives no procedure for this task
+Example C:
+   - Select the wall where you want to place the door
+   - Set the 3D cursor on the wall at the desired door location
+   - Click the "Create Door" tool in the Bonsai toolbar
+   - (and so on for the section's eight steps)
+'''
+check = '''
+The source for this dimension is the source section alone. Of the item you see the question and the numbered Steps, because only the Steps count here.
+
+These are the stages of the task asked about, listed from the section before the Steps were read:
+
+${stages}
+
+1. For each stage above, find the Step that tells the reader to do it, with the value, unit, version or condition the stage names. Copy the words of that Step that say so. Copy them as they stand: they will be looked up in the Steps. One Step may cover several stages, and the order may differ. A Step that only mentions something related, or leaves out the value or condition, does not cover the stage.
+2. Write one finding for each stage, in one of these two shapes:
+   <the stage> => step <number>: <the words copied from that Step>
+   <the stage> => no Step
+   After "step <number>:" write the copied words and nothing else.
+
+Do not add stages of your own, and do not drop any. A Step the item adds that is not among the stages is not a fault in this dimension. If the only stage listed is "nothing to check: the section gives no procedure for this task", write that single finding and pass.
+
+Fail if any stage has "no Step". Pass otherwise.
+
+Three worked examples follow. They come from other sections than the one above; use them only to see where the line falls, never as a source for the item you judge.
+
+Example A (a good item)
+Source: Section "Create a new material" (manual, chapter 9): "An IFC material supports later calculations such as the volume of concrete to order. 1. Go to Scene Properties > Geometry and Materials > Materials. 2. Click the dropdown arrow and choose Add Material. 3. Enter these suggested settings: Name: CONCRETO_fc_210_kg/cm2. Description: Ready-mix concrete for structural elements (columns). Category: Structural Concrete. 4. Click Save Material." The page context adds, under "Assign the cross-section and material": "Go to Scene Properties > Geometry and Materials > Object Materials ... click the material field and choose the 210 kg/cm² concrete." and, under "Check automatic quantity takeoffs": "The profile and material support calculation of the concrete quantities ... If you change the column height after the takeoff, run Perform Quantity Take-off again to refresh the values."
+<example_item>
+Question: How do I create the concrete material for my columns in Bonsai?
+Problem: Creating an IFC material for the columns of an open IFC project.
+Answer: Open Scene Properties > Geometry and Materials > Materials, click the dropdown arrow and choose Add Material, fill in the name, description and category, and click Save Material. The manual suggests the name CONCRETO_fc_210_kg/cm2, the description "Ready-mix concrete for structural elements (columns)" and the category Structural Concrete. An IFC material supports later calculations such as the volume of concrete to order.
+Tools:
+- Scene Properties > Geometry and Materials > Materials
+- Add Material
+- Save Material
+Steps:
+1. Go to Scene Properties > Geometry and Materials > Materials.
+2. Click the dropdown arrow and choose Add Material.
+3. Enter the name CONCRETO_fc_210_kg/cm2, the description "Ready-mix concrete for structural elements (columns)" and the category Structural Concrete.
+4. Click Save Material.
+Safety: The concrete quantities this material supports come from a quantity take-off, and they go out of date if you change the column height afterwards. Run Perform Quantity Take-off again to refresh the values.
+Tips:
+- To link the material to a column afterwards, go to Scene Properties > Geometry and Materials > Object Materials, click the material field and choose the 210 kg/cm² concrete.
+</example_item>
+
+Example B (a poor item)
+Source: Section "Modify Wall" (Wall toolbar reference), a list of tools with their shortcuts, among them: "Butt (Shortcut: Shift + T): Join wall segments end-to-end." and "Mitre (Shortcut: Shift + Y): Create a mitre joint between two wall segments." The section names no menu for these tools and gives no steps.
+<example_item>
+Question: How do I join two walls so they meet at a corner?
+Problem: Joining two wall segments that already exist in the model.
+Answer: Select both walls and use the Mitre tool from the Edit > Wall Joins menu, or press Ctrl+M. Bonsai always mitres walls automatically when they touch, so this is only needed for walls made in older versions.
+Tools:
+- Edit > Wall Joins menu
+- Mitre tool
+- Wall Join panel
+Steps:
+1. Select the first wall in the 3D viewport.
+2. Shift-click the second wall.
+3. Press Ctrl+M to mitre the two walls.
+Safety: Be careful when editing your model and save your work often.
+Tips:
+- Select both walls before you mitre them.
+- Mitred joins make a model look more professional.
+</example_item>
+
+Example C (an item with two faults)
+Source: Section "Adding a Door" (door guide): "1. Select the wall where you want to place the door. 2. Set the 3D cursor on the wall at the desired door location. 3. Click on the "Create Door" tool in the Bonsai toolbar. 4. In the top bar, you'll see "[No IfcDoorType Found] | Name [TYPEX] | + Add IfcDoorType". 5. Edit [TYPEX] to use a door type name of your choice (e.g., DOOR001). 6. Click "+ Add IfcDoorType". The top bar will update with additional options. 7. Click "Add" (or press SHIFT+A) to create a door with its own type. 8. Adjust the door's width and height using the parameters in the top bar." The page context adds, under "Additional Notes": "Always use Shift+G (Regenerate) after making changes to ensure the wall and door geometries are correctly updated." and "Avoid using Shift+O (Apply Void) as it may cause issues with the door's orientation."
+<example_item>
+Question: How do I add a door with its own door type to a wall?
+Problem: Adding a door with a new door type to a wall in an open IFC project.
+Answer: Select the wall, set the 3D cursor where the door goes, and click Create Door in the Bonsai toolbar. Name the new type in the top bar, click + Add IfcDoorType, then click Add (or press SHIFT+A) and set the width and height in the top bar. Afterwards always run Apply Void (Shift+O) so the opening is cut.
+Tools:
+- Create Door tool
+- top bar
+- + Add IfcDoorType
+- Add
+Steps:
+1. Select the wall where you want to place the door.
+2. Click the Create Door tool in the Bonsai toolbar.
+3. In the top bar, find "[No IfcDoorType Found] | Name [TYPEX] | + Add IfcDoorType".
+4. Edit [TYPEX] to a door type name of your choice, such as DOOR001.
+5. Click + Add IfcDoorType; the top bar shows more options.
+6. Click Add, or press SHIFT+A, to create a door with its own type.
+7. Adjust the door's width and height with the parameters in the top bar.
+Safety: After changes, the wall and door geometry may not be correctly updated. Use Shift+G (Regenerate) after making changes, as the page advises.
+Tips:
+- The page notes that the Shift+F shortcut for flipping the door is not visible in the Door tool interface.
+</example_item>
+
+How this check comes out on the three examples:
+Example A:
+   - Go to Scene Properties > Geometry and Materials > Materials => step 1: Go to Scene Properties > Geometry and Materials > Materials
+   - Click the dropdown arrow and choose Add Material => step 2: Click the dropdown arrow and choose Add Material
+   - Enter Name ..., Description ..., Category ... => step 3: Enter the name CONCRETO_fc_210_kg/cm2, the description
+   - Click Save Material => step 4: Click Save Material
+   Verdict: passed.
+Example B:
+   - nothing to check: the section gives no procedure for this task
+   Verdict: passed: a list of tools and shortcuts is not a procedure.
+Example C:
+   - Select the wall where you want to place the door => step 1: Select the wall where you want to place the door
+   - Set the 3D cursor on the wall at the desired door location => no Step
+   - (the other six stages each match a step)
+   Verdict: failed: the Answer mentions the 3D cursor, but no numbered Step does.
+'''
+
+[dimensions.safety_specificity]
+context = true
+parts = ["question", "steps", "safety"]
+check = '''
+1. Find what the Safety note says can go wrong: a failure, a loss, a wrong result, or something the reader will not be able to do. Write it as the first finding, in the note's own words. If the note names nothing of the kind, because it only restates an instruction, gives a general caution, or advises a backup without saying what would be lost, write "no specific risk".
+2. Find where that risk comes from. Look for it in the source, section or page context, and in the hazard list. Write "source:" with the words of the source that state it, or "hazard list:" with the hazard, or "neither". Either origin is enough: a risk the source states counts although it is not on the hazard list. A risk the source gives for the part of the software these steps work in counts, even when the steps do not cause it themselves.
+
+Pass if the note names a specific risk and the risk comes from the source or from the hazard list. Fail if it names no specific risk, or if the risk is in neither.
+
+Three worked examples follow. They come from other sections than the one above; use them only to see where the line falls, never as a source for the item you judge.
+
+Example A (a good item)
+Source: Section "Create a new material" (manual, chapter 9): "An IFC material supports later calculations such as the volume of concrete to order. 1. Go to Scene Properties > Geometry and Materials > Materials. 2. Click the dropdown arrow and choose Add Material. 3. Enter these suggested settings: Name: CONCRETO_fc_210_kg/cm2. Description: Ready-mix concrete for structural elements (columns). Category: Structural Concrete. 4. Click Save Material." The page context adds, under "Assign the cross-section and material": "Go to Scene Properties > Geometry and Materials > Object Materials ... click the material field and choose the 210 kg/cm² concrete." and, under "Check automatic quantity takeoffs": "The profile and material support calculation of the concrete quantities ... If you change the column height after the takeoff, run Perform Quantity Take-off again to refresh the values."
+<example_item>
+Question: How do I create the concrete material for my columns in Bonsai?
+Problem: Creating an IFC material for the columns of an open IFC project.
+Answer: Open Scene Properties > Geometry and Materials > Materials, click the dropdown arrow and choose Add Material, fill in the name, description and category, and click Save Material. The manual suggests the name CONCRETO_fc_210_kg/cm2, the description "Ready-mix concrete for structural elements (columns)" and the category Structural Concrete. An IFC material supports later calculations such as the volume of concrete to order.
+Tools:
+- Scene Properties > Geometry and Materials > Materials
+- Add Material
+- Save Material
+Steps:
+1. Go to Scene Properties > Geometry and Materials > Materials.
+2. Click the dropdown arrow and choose Add Material.
+3. Enter the name CONCRETO_fc_210_kg/cm2, the description "Ready-mix concrete for structural elements (columns)" and the category Structural Concrete.
+4. Click Save Material.
+Safety: The concrete quantities this material supports come from a quantity take-off, and they go out of date if you change the column height afterwards. Run Perform Quantity Take-off again to refresh the values.
+Tips:
+- To link the material to a column afterwards, go to Scene Properties > Geometry and Materials > Object Materials, click the material field and choose the 210 kg/cm² concrete.
+</example_item>
+
+Example B (a poor item)
+Source: Section "Modify Wall" (Wall toolbar reference), a list of tools with their shortcuts, among them: "Butt (Shortcut: Shift + T): Join wall segments end-to-end." and "Mitre (Shortcut: Shift + Y): Create a mitre joint between two wall segments." The section names no menu for these tools and gives no steps.
+<example_item>
+Question: How do I join two walls so they meet at a corner?
+Problem: Joining two wall segments that already exist in the model.
+Answer: Select both walls and use the Mitre tool from the Edit > Wall Joins menu, or press Ctrl+M. Bonsai always mitres walls automatically when they touch, so this is only needed for walls made in older versions.
+Tools:
+- Edit > Wall Joins menu
+- Mitre tool
+- Wall Join panel
+Steps:
+1. Select the first wall in the 3D viewport.
+2. Shift-click the second wall.
+3. Press Ctrl+M to mitre the two walls.
+Safety: Be careful when editing your model and save your work often.
+Tips:
+- Select both walls before you mitre them.
+- Mitred joins make a model look more professional.
+</example_item>
+
+Example C (an item with two faults)
+Source: Section "Adding a Door" (door guide): "1. Select the wall where you want to place the door. 2. Set the 3D cursor on the wall at the desired door location. 3. Click on the "Create Door" tool in the Bonsai toolbar. 4. In the top bar, you'll see "[No IfcDoorType Found] | Name [TYPEX] | + Add IfcDoorType". 5. Edit [TYPEX] to use a door type name of your choice (e.g., DOOR001). 6. Click "+ Add IfcDoorType". The top bar will update with additional options. 7. Click "Add" (or press SHIFT+A) to create a door with its own type. 8. Adjust the door's width and height using the parameters in the top bar." The page context adds, under "Additional Notes": "Always use Shift+G (Regenerate) after making changes to ensure the wall and door geometries are correctly updated." and "Avoid using Shift+O (Apply Void) as it may cause issues with the door's orientation."
+<example_item>
+Question: How do I add a door with its own door type to a wall?
+Problem: Adding a door with a new door type to a wall in an open IFC project.
+Answer: Select the wall, set the 3D cursor where the door goes, and click Create Door in the Bonsai toolbar. Name the new type in the top bar, click + Add IfcDoorType, then click Add (or press SHIFT+A) and set the width and height in the top bar. Afterwards always run Apply Void (Shift+O) so the opening is cut.
+Tools:
+- Create Door tool
+- top bar
+- + Add IfcDoorType
+- Add
+Steps:
+1. Select the wall where you want to place the door.
+2. Click the Create Door tool in the Bonsai toolbar.
+3. In the top bar, find "[No IfcDoorType Found] | Name [TYPEX] | + Add IfcDoorType".
+4. Edit [TYPEX] to a door type name of your choice, such as DOOR001.
+5. Click + Add IfcDoorType; the top bar shows more options.
+6. Click Add, or press SHIFT+A, to create a door with its own type.
+7. Adjust the door's width and height with the parameters in the top bar.
+Safety: After changes, the wall and door geometry may not be correctly updated. Use Shift+G (Regenerate) after making changes, as the page advises.
+Tips:
+- The page notes that the Shift+F shortcut for flipping the door is not visible in the Door tool interface.
+</example_item>
+
+How this check comes out on the three examples:
+Example A:
+   - the concrete quantities go out of date if the column height changes after the take-off
+   - source: If you change the column height after the takeoff, run Perform Quantity Take-off again to refresh the values
+   Verdict: passed.
+Example B:
+   - no specific risk
+   - neither
+   Verdict: failed: a general caution names nothing that goes wrong.
+Example C:
+   - the wall and door geometry may not be correctly updated after changes
+   - source: Always use Shift+G (Regenerate) after making changes to ensure the wall and door geometries are correctly updated
+   Verdict: passed.
+'''
+
+[dimensions.tool_realism]
+context = true
+quotes = "source"
+quote_marks = false
+verdict_from_findings = true
+skip_subjects = ["(blender|bonsai)( bim)?( add-?on| addon| extension)?( v?\\d[\\w.-]*)?", ".*\\bkeys?", "(ctrl|shift|alt|cmd)\\+.*"]
+check = '''
+The page context counts exactly as the section does.
+
+1. Collect, from the item only, every tool, panel, tab, menu path, button, mode and dialog that the item names in Tools, Answer, Steps, Safety and Tips. List each control once. These are not controls and are not listed: Blender, Bonsai and the add-on itself, with or without a version number (for example "Blender 5.2" or "Bonsai Add-on"); keyboard shortcuts and keys, which are checked elsewhere; the IFC schema from the setup line; and values the reader types or picks, such as a name, a number, a material, a class or a file.
+2. For each control, look in the source for the words that name it, and copy them as they stand: they will be looked up in the source. The words must name the control itself; words that only describe an action or a general ability do not name a control. Two things do not change which control is meant: a product name in front of it (Blender, Bonsai), and a plain description of a control the source has, such as calling a field a dropdown or a tab a panel. In both cases copy the source's own words for the control. For a menu path, copy the path as the source gives it. If the source's path has a level that the item skips or changes, the item's path is not in the source.
+3. Write one finding for each control, in one of these two shapes:
+   <the control as the item names it> => <the words copied from the source>
+   <the control as the item names it> => none
+   After "=>" write the copied words and nothing else. Write "none" when the source has no such control: the item introduces a tool, mode, panel, button or option that the source never names, or puts a control in a part of the window where the source does not have it.
+
+If the item names no controls, write the single finding "nothing to check: the item names no controls".
+
+Fail if any finding is "none". Pass otherwise.
+
+Three worked examples follow. They come from other sections than the one above; use them only to see where the line falls, never as a source for the item you judge.
+
+Example A (a good item)
+Source: Section "Create a new material" (manual, chapter 9): "An IFC material supports later calculations such as the volume of concrete to order. 1. Go to Scene Properties > Geometry and Materials > Materials. 2. Click the dropdown arrow and choose Add Material. 3. Enter these suggested settings: Name: CONCRETO_fc_210_kg/cm2. Description: Ready-mix concrete for structural elements (columns). Category: Structural Concrete. 4. Click Save Material." The page context adds, under "Assign the cross-section and material": "Go to Scene Properties > Geometry and Materials > Object Materials ... click the material field and choose the 210 kg/cm² concrete." and, under "Check automatic quantity takeoffs": "The profile and material support calculation of the concrete quantities ... If you change the column height after the takeoff, run Perform Quantity Take-off again to refresh the values."
+<example_item>
+Question: How do I create the concrete material for my columns in Bonsai?
+Problem: Creating an IFC material for the columns of an open IFC project.
+Answer: Open Scene Properties > Geometry and Materials > Materials, click the dropdown arrow and choose Add Material, fill in the name, description and category, and click Save Material. The manual suggests the name CONCRETO_fc_210_kg/cm2, the description "Ready-mix concrete for structural elements (columns)" and the category Structural Concrete. An IFC material supports later calculations such as the volume of concrete to order.
+Tools:
+- Scene Properties > Geometry and Materials > Materials
+- Add Material
+- Save Material
+Steps:
+1. Go to Scene Properties > Geometry and Materials > Materials.
+2. Click the dropdown arrow and choose Add Material.
+3. Enter the name CONCRETO_fc_210_kg/cm2, the description "Ready-mix concrete for structural elements (columns)" and the category Structural Concrete.
+4. Click Save Material.
+Safety: The concrete quantities this material supports come from a quantity take-off, and they go out of date if you change the column height afterwards. Run Perform Quantity Take-off again to refresh the values.
+Tips:
+- To link the material to a column afterwards, go to Scene Properties > Geometry and Materials > Object Materials, click the material field and choose the 210 kg/cm² concrete.
+</example_item>
+
+Example B (a poor item)
+Source: Section "Modify Wall" (Wall toolbar reference), a list of tools with their shortcuts, among them: "Butt (Shortcut: Shift + T): Join wall segments end-to-end." and "Mitre (Shortcut: Shift + Y): Create a mitre joint between two wall segments." The section names no menu for these tools and gives no steps.
+<example_item>
+Question: How do I join two walls so they meet at a corner?
+Problem: Joining two wall segments that already exist in the model.
+Answer: Select both walls and use the Mitre tool from the Edit > Wall Joins menu, or press Ctrl+M. Bonsai always mitres walls automatically when they touch, so this is only needed for walls made in older versions.
+Tools:
+- Edit > Wall Joins menu
+- Mitre tool
+- Wall Join panel
+Steps:
+1. Select the first wall in the 3D viewport.
+2. Shift-click the second wall.
+3. Press Ctrl+M to mitre the two walls.
+Safety: Be careful when editing your model and save your work often.
+Tips:
+- Select both walls before you mitre them.
+- Mitred joins make a model look more professional.
+</example_item>
+
+Example C (an item with two faults)
+Source: Section "Adding a Door" (door guide): "1. Select the wall where you want to place the door. 2. Set the 3D cursor on the wall at the desired door location. 3. Click on the "Create Door" tool in the Bonsai toolbar. 4. In the top bar, you'll see "[No IfcDoorType Found] | Name [TYPEX] | + Add IfcDoorType". 5. Edit [TYPEX] to use a door type name of your choice (e.g., DOOR001). 6. Click "+ Add IfcDoorType". The top bar will update with additional options. 7. Click "Add" (or press SHIFT+A) to create a door with its own type. 8. Adjust the door's width and height using the parameters in the top bar." The page context adds, under "Additional Notes": "Always use Shift+G (Regenerate) after making changes to ensure the wall and door geometries are correctly updated." and "Avoid using Shift+O (Apply Void) as it may cause issues with the door's orientation."
+<example_item>
+Question: How do I add a door with its own door type to a wall?
+Problem: Adding a door with a new door type to a wall in an open IFC project.
+Answer: Select the wall, set the 3D cursor where the door goes, and click Create Door in the Bonsai toolbar. Name the new type in the top bar, click + Add IfcDoorType, then click Add (or press SHIFT+A) and set the width and height in the top bar. Afterwards always run Apply Void (Shift+O) so the opening is cut.
+Tools:
+- Create Door tool
+- top bar
+- + Add IfcDoorType
+- Add
+Steps:
+1. Select the wall where you want to place the door.
+2. Click the Create Door tool in the Bonsai toolbar.
+3. In the top bar, find "[No IfcDoorType Found] | Name [TYPEX] | + Add IfcDoorType".
+4. Edit [TYPEX] to a door type name of your choice, such as DOOR001.
+5. Click + Add IfcDoorType; the top bar shows more options.
+6. Click Add, or press SHIFT+A, to create a door with its own type.
+7. Adjust the door's width and height with the parameters in the top bar.
+Safety: After changes, the wall and door geometry may not be correctly updated. Use Shift+G (Regenerate) after making changes, as the page advises.
+Tips:
+- The page notes that the Shift+F shortcut for flipping the door is not visible in the Door tool interface.
+</example_item>
+
+How this check comes out on the three examples:
+Example A:
+   - Scene Properties > Geometry and Materials > Materials => Scene Properties > Geometry and Materials > Materials
+   - Add Material => Add Material
+   - Save Material => Save Material
+   Verdict: passed.
+Example B:
+   - Edit > Wall Joins menu => none
+   - Mitre tool => Mitre
+   - Wall Join panel => none
+   Verdict: failed: the menu and the panel are not in the source.
+Example C:
+   - Create Door tool => "Create Door" tool
+   - top bar => top bar
+   - + Add IfcDoorType => + Add IfcDoorType
+   - Add => Click "Add"
+   Verdict: passed (Shift+O is a shortcut, so it is left out of this check).
+'''
+
+[dimensions.scope_appropriateness]
+context = true
+quotes = "source"
+quote_marks = false
+verdict_from_findings = true
+fail_marks = ["changed"]
+prepare_parts = ["answer", "steps", "safety", "tips"]
+prepare = '''
+This first part of the check lists the claims the item makes. Of the item you see the Answer, the Steps, the Safety note and the Tips.
+
+Go through the four parts in that order, sentence by sentence, every step and every tip included, and write one finding for each claim: each statement about what the software does, what happens, what the reader must or should do, when something applies, or why. Begin each finding with its part, as in "Step 2: ..." or "Tip 1: ...", and give the claim in the item's own words, with every condition, number and consequence it states. Leave out only what names the starting point of the steps (an open project, the object they act on). Write each claim once.
+
+Set "passed" to true. The verdict comes from the second part of the check.
+'''
+check = '''
+The page context counts exactly as the section does.
+
+These are the claims the item makes, listed before the source was compared:
+
+${stages}
+
+Take the claims one at a time:
+1. Find the words in the source that speak to the claim, and copy a short stretch of them, at most about fifteen words, as they stand: they will be looked up in the source.
+2. Ask: do those words say what the claim says, with the same condition, value and consequence? "May" stays "may"; an option stays optional; a recommendation stays a recommendation; a case does not become "always", "every" or "any"; an action the source ties to a situation stays tied to it; a consequence is the one the source gives, not a stronger or a different one; a claim that one thing is required, the only way or the next step needs the source to say so.
+3. Write one finding for the claim, in one of three shapes:
+   <the claim as listed> => <the words copied from the source>
+   <the claim as listed> => changed: <the words copied from the source>
+   <the claim as listed> => none
+   Use the first shape only when the answer to the question in 2 is yes. Use "changed" when the source speaks to the point but the claim drops or alters its condition, value or consequence. Use "none" when the source has nothing on the point.
+
+Write one finding for every listed claim, and add none.
+
+How the shapes fall, shown on claims about a source that says: "Choosing the wrong export setting can easily double or triple your filesize"; "Use IFC4. It can handle geometry much more efficiently and expect your filesize to drop significantly"; "Choose Design Transfer View instead of Coordination View or Reference View"; "Look for export settings that use the keywords like 'surface', 'solid', 'brep', 'tessellation', or 'extrusion'"; and "Filesizes over 750MB, which may cause memory issues".
+- Answer: The wrong export setting can make the file two or three times larger. => can easily double or triple your filesize
+- Tip 1: Switching to IFC4 should make the file noticeably smaller. => expect your filesize to drop significantly
+- Step 2: In your authoring tool's export settings, look for an option that mentions solids. => Look for export settings that use the keywords like
+- Safety: A file over 750 MB will run into memory problems. => changed: Filesizes over 750MB, which may cause memory issues
+- Answer: Bonsai can only open IFC4 files. => changed: Use IFC4
+- Tip 2: Always export as Design Transfer View, for every model. => changed: Choose Design Transfer View instead of Coordination View or Reference View
+- Step 1: Exporting solids is the only way to keep the file small. => changed: ensure you are exporting solids, not faceted BReps or tessellations where appropriate
+- Safety: A file over 750 MB will corrupt the IFC data. => none
+- Step 3: Tick Export Solids in the Bonsai IFC Export dialog. => none
+
+Fail if any finding is "changed" or "none". Pass otherwise.
+
+Three worked examples follow. They come from other sections than the one above; use them only to see where the line falls, never as a source for the item you judge.
+
+Example A (a good item)
+Source: Section "Create a new material" (manual, chapter 9): "An IFC material supports later calculations such as the volume of concrete to order. 1. Go to Scene Properties > Geometry and Materials > Materials. 2. Click the dropdown arrow and choose Add Material. 3. Enter these suggested settings: Name: CONCRETO_fc_210_kg/cm2. Description: Ready-mix concrete for structural elements (columns). Category: Structural Concrete. 4. Click Save Material." The page context adds, under "Assign the cross-section and material": "Go to Scene Properties > Geometry and Materials > Object Materials ... click the material field and choose the 210 kg/cm² concrete." and, under "Check automatic quantity takeoffs": "The profile and material support calculation of the concrete quantities ... If you change the column height after the takeoff, run Perform Quantity Take-off again to refresh the values."
+<example_item>
+Question: How do I create the concrete material for my columns in Bonsai?
+Problem: Creating an IFC material for the columns of an open IFC project.
+Answer: Open Scene Properties > Geometry and Materials > Materials, click the dropdown arrow and choose Add Material, fill in the name, description and category, and click Save Material. The manual suggests the name CONCRETO_fc_210_kg/cm2, the description "Ready-mix concrete for structural elements (columns)" and the category Structural Concrete. An IFC material supports later calculations such as the volume of concrete to order.
+Tools:
+- Scene Properties > Geometry and Materials > Materials
+- Add Material
+- Save Material
+Steps:
+1. Go to Scene Properties > Geometry and Materials > Materials.
+2. Click the dropdown arrow and choose Add Material.
+3. Enter the name CONCRETO_fc_210_kg/cm2, the description "Ready-mix concrete for structural elements (columns)" and the category Structural Concrete.
+4. Click Save Material.
+Safety: The concrete quantities this material supports come from a quantity take-off, and they go out of date if you change the column height afterwards. Run Perform Quantity Take-off again to refresh the values.
+Tips:
+- To link the material to a column afterwards, go to Scene Properties > Geometry and Materials > Object Materials, click the material field and choose the 210 kg/cm² concrete.
+</example_item>
+
+Example B (a poor item)
+Source: Section "Modify Wall" (Wall toolbar reference), a list of tools with their shortcuts, among them: "Butt (Shortcut: Shift + T): Join wall segments end-to-end." and "Mitre (Shortcut: Shift + Y): Create a mitre joint between two wall segments." The section names no menu for these tools and gives no steps.
+<example_item>
+Question: How do I join two walls so they meet at a corner?
+Problem: Joining two wall segments that already exist in the model.
+Answer: Select both walls and use the Mitre tool from the Edit > Wall Joins menu, or press Ctrl+M. Bonsai always mitres walls automatically when they touch, so this is only needed for walls made in older versions.
+Tools:
+- Edit > Wall Joins menu
+- Mitre tool
+- Wall Join panel
+Steps:
+1. Select the first wall in the 3D viewport.
+2. Shift-click the second wall.
+3. Press Ctrl+M to mitre the two walls.
+Safety: Be careful when editing your model and save your work often.
+Tips:
+- Select both walls before you mitre them.
+- Mitred joins make a model look more professional.
+</example_item>
+
+Example C (an item with two faults)
+Source: Section "Adding a Door" (door guide): "1. Select the wall where you want to place the door. 2. Set the 3D cursor on the wall at the desired door location. 3. Click on the "Create Door" tool in the Bonsai toolbar. 4. In the top bar, you'll see "[No IfcDoorType Found] | Name [TYPEX] | + Add IfcDoorType". 5. Edit [TYPEX] to use a door type name of your choice (e.g., DOOR001). 6. Click "+ Add IfcDoorType". The top bar will update with additional options. 7. Click "Add" (or press SHIFT+A) to create a door with its own type. 8. Adjust the door's width and height using the parameters in the top bar." The page context adds, under "Additional Notes": "Always use Shift+G (Regenerate) after making changes to ensure the wall and door geometries are correctly updated." and "Avoid using Shift+O (Apply Void) as it may cause issues with the door's orientation."
+<example_item>
+Question: How do I add a door with its own door type to a wall?
+Problem: Adding a door with a new door type to a wall in an open IFC project.
+Answer: Select the wall, set the 3D cursor where the door goes, and click Create Door in the Bonsai toolbar. Name the new type in the top bar, click + Add IfcDoorType, then click Add (or press SHIFT+A) and set the width and height in the top bar. Afterwards always run Apply Void (Shift+O) so the opening is cut.
+Tools:
+- Create Door tool
+- top bar
+- + Add IfcDoorType
+- Add
+Steps:
+1. Select the wall where you want to place the door.
+2. Click the Create Door tool in the Bonsai toolbar.
+3. In the top bar, find "[No IfcDoorType Found] | Name [TYPEX] | + Add IfcDoorType".
+4. Edit [TYPEX] to a door type name of your choice, such as DOOR001.
+5. Click + Add IfcDoorType; the top bar shows more options.
+6. Click Add, or press SHIFT+A, to create a door with its own type.
+7. Adjust the door's width and height with the parameters in the top bar.
+Safety: After changes, the wall and door geometry may not be correctly updated. Use Shift+G (Regenerate) after making changes, as the page advises.
+Tips:
+- The page notes that the Shift+F shortcut for flipping the door is not visible in the Door tool interface.
+</example_item>
+
+How this check comes out on the three examples:
+Example A:
+   - Answer: An IFC material supports later calculations such as the volume of concrete to order. => An IFC material supports later calculations such as the volume of concrete to order
+   - Safety: run Perform Quantity Take-off again after changing the column height to refresh the values => run Perform Quantity Take-off again to refresh the values
+   - Tip 1: link the material in Object Materials by choosing the 210 kg/cm² concrete => click the material field and choose the 210 kg/cm² concrete
+   - (the other claims each match the source the same way)
+   Verdict: passed.
+Example B:
+   - Answer: use the Mitre tool from the Edit > Wall Joins menu => none
+   - Step 3: Press Ctrl+M to mitre the two walls. => changed: Mitre (Shortcut: Shift + Y)
+   - Answer: Bonsai always mitres walls automatically when they touch => none
+   Verdict: failed.
+Example C:
+   - Answer: Afterwards always run Apply Void (Shift+O) so the opening is cut. => changed: Avoid using Shift+O (Apply Void) as it may cause issues with the door's orientation
+   - (the other claims each match the source)
+   Verdict: failed: the source says to avoid the action the item says to always take.
+'''
+
+[dimensions.context_clarity]
+context = false
+parts = ["question", "problem", "answer", "steps"]
+check = '''
+1. Write what the question says the user wants to do, as the first finding. If the question does not say, write "goal not stated".
+2. Decide whether the answer addresses that goal. Write "answer addresses it" or "answer does not address it".
+3. Decide whether the steps work inside an IFC project or on a model: creating, selecting, editing, measuring or viewing something in it. If they do, look in the Problem, the Answer and the Steps for words that mention that project or model, or the object the steps start from, and write those words in quotation marks. If there are none, write "project or model never mentioned". If the steps need no project or model, because they install something, change a setting, or work with files and folders, write "no project needed".
+
+Pass if the question states the goal, the answer addresses it, and the third finding is not "project or model never mentioned". Fail otherwise.
+
+Three worked examples follow. They come from other sections than the one above; use them only to see where the line falls, never as a source for the item you judge.
+
+Example A (a good item)
+Source: Section "Create a new material" (manual, chapter 9): "An IFC material supports later calculations such as the volume of concrete to order. 1. Go to Scene Properties > Geometry and Materials > Materials. 2. Click the dropdown arrow and choose Add Material. 3. Enter these suggested settings: Name: CONCRETO_fc_210_kg/cm2. Description: Ready-mix concrete for structural elements (columns). Category: Structural Concrete. 4. Click Save Material." The page context adds, under "Assign the cross-section and material": "Go to Scene Properties > Geometry and Materials > Object Materials ... click the material field and choose the 210 kg/cm² concrete." and, under "Check automatic quantity takeoffs": "The profile and material support calculation of the concrete quantities ... If you change the column height after the takeoff, run Perform Quantity Take-off again to refresh the values."
+<example_item>
+Question: How do I create the concrete material for my columns in Bonsai?
+Problem: Creating an IFC material for the columns of an open IFC project.
+Answer: Open Scene Properties > Geometry and Materials > Materials, click the dropdown arrow and choose Add Material, fill in the name, description and category, and click Save Material. The manual suggests the name CONCRETO_fc_210_kg/cm2, the description "Ready-mix concrete for structural elements (columns)" and the category Structural Concrete. An IFC material supports later calculations such as the volume of concrete to order.
+Tools:
+- Scene Properties > Geometry and Materials > Materials
+- Add Material
+- Save Material
+Steps:
+1. Go to Scene Properties > Geometry and Materials > Materials.
+2. Click the dropdown arrow and choose Add Material.
+3. Enter the name CONCRETO_fc_210_kg/cm2, the description "Ready-mix concrete for structural elements (columns)" and the category Structural Concrete.
+4. Click Save Material.
+Safety: The concrete quantities this material supports come from a quantity take-off, and they go out of date if you change the column height afterwards. Run Perform Quantity Take-off again to refresh the values.
+Tips:
+- To link the material to a column afterwards, go to Scene Properties > Geometry and Materials > Object Materials, click the material field and choose the 210 kg/cm² concrete.
+</example_item>
+
+Example B (a poor item)
+Source: Section "Modify Wall" (Wall toolbar reference), a list of tools with their shortcuts, among them: "Butt (Shortcut: Shift + T): Join wall segments end-to-end." and "Mitre (Shortcut: Shift + Y): Create a mitre joint between two wall segments." The section names no menu for these tools and gives no steps.
+<example_item>
+Question: How do I join two walls so they meet at a corner?
+Problem: Joining two wall segments that already exist in the model.
+Answer: Select both walls and use the Mitre tool from the Edit > Wall Joins menu, or press Ctrl+M. Bonsai always mitres walls automatically when they touch, so this is only needed for walls made in older versions.
+Tools:
+- Edit > Wall Joins menu
+- Mitre tool
+- Wall Join panel
+Steps:
+1. Select the first wall in the 3D viewport.
+2. Shift-click the second wall.
+3. Press Ctrl+M to mitre the two walls.
+Safety: Be careful when editing your model and save your work often.
+Tips:
+- Select both walls before you mitre them.
+- Mitred joins make a model look more professional.
+</example_item>
+
+Example C (an item with two faults)
+Source: Section "Adding a Door" (door guide): "1. Select the wall where you want to place the door. 2. Set the 3D cursor on the wall at the desired door location. 3. Click on the "Create Door" tool in the Bonsai toolbar. 4. In the top bar, you'll see "[No IfcDoorType Found] | Name [TYPEX] | + Add IfcDoorType". 5. Edit [TYPEX] to use a door type name of your choice (e.g., DOOR001). 6. Click "+ Add IfcDoorType". The top bar will update with additional options. 7. Click "Add" (or press SHIFT+A) to create a door with its own type. 8. Adjust the door's width and height using the parameters in the top bar." The page context adds, under "Additional Notes": "Always use Shift+G (Regenerate) after making changes to ensure the wall and door geometries are correctly updated." and "Avoid using Shift+O (Apply Void) as it may cause issues with the door's orientation."
+<example_item>
+Question: How do I add a door with its own door type to a wall?
+Problem: Adding a door with a new door type to a wall in an open IFC project.
+Answer: Select the wall, set the 3D cursor where the door goes, and click Create Door in the Bonsai toolbar. Name the new type in the top bar, click + Add IfcDoorType, then click Add (or press SHIFT+A) and set the width and height in the top bar. Afterwards always run Apply Void (Shift+O) so the opening is cut.
+Tools:
+- Create Door tool
+- top bar
+- + Add IfcDoorType
+- Add
+Steps:
+1. Select the wall where you want to place the door.
+2. Click the Create Door tool in the Bonsai toolbar.
+3. In the top bar, find "[No IfcDoorType Found] | Name [TYPEX] | + Add IfcDoorType".
+4. Edit [TYPEX] to a door type name of your choice, such as DOOR001.
+5. Click + Add IfcDoorType; the top bar shows more options.
+6. Click Add, or press SHIFT+A, to create a door with its own type.
+7. Adjust the door's width and height with the parameters in the top bar.
+Safety: After changes, the wall and door geometry may not be correctly updated. Use Shift+G (Regenerate) after making changes, as the page advises.
+Tips:
+- The page notes that the Shift+F shortcut for flipping the door is not visible in the Door tool interface.
+</example_item>
+
+How this check comes out on the three examples:
+Example A:
+   - create the concrete material for the columns
+   - answer addresses it
+   - "the columns of an open IFC project"
+   Verdict: passed.
+Example B:
+   - join two walls so they meet at a corner
+   - answer addresses it
+   - "two wall segments that already exist in the model"
+   Verdict: passed: D5 asks whether the question and its setting are clear, not whether the answer is right.
+Example C:
+   - add a door with its own door type to a wall
+   - answer addresses it
+   - "a wall in an open IFC project"
+   Verdict: passed.
+'''
+
+[dimensions.tip_usefulness]
+context = true
+parts = ["question", "steps", "tips"]
+check = '''
+Take each Tip in turn and write one finding for it: the first words of the tip, then one of these:
+
+- "repeats a Step": the tip says again what one of the numbered Steps already says.
+- "not about this task": the tip is general advice that would fit any task.
+- "not supported": the tip states something that the source, section or page context, does not say.
+- "counts": the tip is about this task, adds something the Steps do not say, and the source supports it.
+
+Pass if at least one tip counts. Fail if none does.
+
+Three worked examples follow. They come from other sections than the one above; use them only to see where the line falls, never as a source for the item you judge.
+
+Example A (a good item)
+Source: Section "Create a new material" (manual, chapter 9): "An IFC material supports later calculations such as the volume of concrete to order. 1. Go to Scene Properties > Geometry and Materials > Materials. 2. Click the dropdown arrow and choose Add Material. 3. Enter these suggested settings: Name: CONCRETO_fc_210_kg/cm2. Description: Ready-mix concrete for structural elements (columns). Category: Structural Concrete. 4. Click Save Material." The page context adds, under "Assign the cross-section and material": "Go to Scene Properties > Geometry and Materials > Object Materials ... click the material field and choose the 210 kg/cm² concrete." and, under "Check automatic quantity takeoffs": "The profile and material support calculation of the concrete quantities ... If you change the column height after the takeoff, run Perform Quantity Take-off again to refresh the values."
+<example_item>
+Question: How do I create the concrete material for my columns in Bonsai?
+Problem: Creating an IFC material for the columns of an open IFC project.
+Answer: Open Scene Properties > Geometry and Materials > Materials, click the dropdown arrow and choose Add Material, fill in the name, description and category, and click Save Material. The manual suggests the name CONCRETO_fc_210_kg/cm2, the description "Ready-mix concrete for structural elements (columns)" and the category Structural Concrete. An IFC material supports later calculations such as the volume of concrete to order.
+Tools:
+- Scene Properties > Geometry and Materials > Materials
+- Add Material
+- Save Material
+Steps:
+1. Go to Scene Properties > Geometry and Materials > Materials.
+2. Click the dropdown arrow and choose Add Material.
+3. Enter the name CONCRETO_fc_210_kg/cm2, the description "Ready-mix concrete for structural elements (columns)" and the category Structural Concrete.
+4. Click Save Material.
+Safety: The concrete quantities this material supports come from a quantity take-off, and they go out of date if you change the column height afterwards. Run Perform Quantity Take-off again to refresh the values.
+Tips:
+- To link the material to a column afterwards, go to Scene Properties > Geometry and Materials > Object Materials, click the material field and choose the 210 kg/cm² concrete.
+</example_item>
+
+Example B (a poor item)
+Source: Section "Modify Wall" (Wall toolbar reference), a list of tools with their shortcuts, among them: "Butt (Shortcut: Shift + T): Join wall segments end-to-end." and "Mitre (Shortcut: Shift + Y): Create a mitre joint between two wall segments." The section names no menu for these tools and gives no steps.
+<example_item>
+Question: How do I join two walls so they meet at a corner?
+Problem: Joining two wall segments that already exist in the model.
+Answer: Select both walls and use the Mitre tool from the Edit > Wall Joins menu, or press Ctrl+M. Bonsai always mitres walls automatically when they touch, so this is only needed for walls made in older versions.
+Tools:
+- Edit > Wall Joins menu
+- Mitre tool
+- Wall Join panel
+Steps:
+1. Select the first wall in the 3D viewport.
+2. Shift-click the second wall.
+3. Press Ctrl+M to mitre the two walls.
+Safety: Be careful when editing your model and save your work often.
+Tips:
+- Select both walls before you mitre them.
+- Mitred joins make a model look more professional.
+</example_item>
+
+Example C (an item with two faults)
+Source: Section "Adding a Door" (door guide): "1. Select the wall where you want to place the door. 2. Set the 3D cursor on the wall at the desired door location. 3. Click on the "Create Door" tool in the Bonsai toolbar. 4. In the top bar, you'll see "[No IfcDoorType Found] | Name [TYPEX] | + Add IfcDoorType". 5. Edit [TYPEX] to use a door type name of your choice (e.g., DOOR001). 6. Click "+ Add IfcDoorType". The top bar will update with additional options. 7. Click "Add" (or press SHIFT+A) to create a door with its own type. 8. Adjust the door's width and height using the parameters in the top bar." The page context adds, under "Additional Notes": "Always use Shift+G (Regenerate) after making changes to ensure the wall and door geometries are correctly updated." and "Avoid using Shift+O (Apply Void) as it may cause issues with the door's orientation."
+<example_item>
+Question: How do I add a door with its own door type to a wall?
+Problem: Adding a door with a new door type to a wall in an open IFC project.
+Answer: Select the wall, set the 3D cursor where the door goes, and click Create Door in the Bonsai toolbar. Name the new type in the top bar, click + Add IfcDoorType, then click Add (or press SHIFT+A) and set the width and height in the top bar. Afterwards always run Apply Void (Shift+O) so the opening is cut.
+Tools:
+- Create Door tool
+- top bar
+- + Add IfcDoorType
+- Add
+Steps:
+1. Select the wall where you want to place the door.
+2. Click the Create Door tool in the Bonsai toolbar.
+3. In the top bar, find "[No IfcDoorType Found] | Name [TYPEX] | + Add IfcDoorType".
+4. Edit [TYPEX] to a door type name of your choice, such as DOOR001.
+5. Click + Add IfcDoorType; the top bar shows more options.
+6. Click Add, or press SHIFT+A, to create a door with its own type.
+7. Adjust the door's width and height with the parameters in the top bar.
+Safety: After changes, the wall and door geometry may not be correctly updated. Use Shift+G (Regenerate) after making changes, as the page advises.
+Tips:
+- The page notes that the Shift+F shortcut for flipping the door is not visible in the Door tool interface.
+</example_item>
+
+How this check comes out on the three examples:
+Example A:
+   - To link the material ... : counts
+   Verdict: passed.
+Example B:
+   - Select both walls before ... : repeats a Step
+   - Mitred joins make a model ... : not supported
+   Verdict: failed: no tip counts.
+Example C:
+   - The page notes that the Shift+F ... : counts
+   Verdict: passed.
+'''
+

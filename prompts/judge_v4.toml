@@ -1,0 +1,110 @@
+# judge_v4: one call for each dimension.
+#
+# Every call starts with the same opening (the rule, the section, the item), then the
+# page context where the dimension uses it, then that dimension's anchor and check.
+# The judge writes what the check found before it gives the verdict.
+
+opening = '''
+You check help content for Bonsai, the BIM add-on for Blender. Below are one help item and the source it was written from. You judge the item on one dimension, which is described after the item.
+
+${evidence_rule}
+
+The item is written for: ${setup}.
+
+<source_section title="${section_title}">
+${section_text}
+</source_section>
+
+<item>
+${item}
+</item>
+'''
+
+closing = '''
+The dimension to judge:
+
+${anchor}
+
+How to check it:
+
+${check}
+
+Return one JSON object with exactly these keys, in this order: "findings", "reason", "passed". "findings" is a list of short strings, one for each thing the check tells you to write down. "reason" is one sentence that says what decided the verdict. "passed" is true or false. Write the findings first: the verdict has to follow from them.
+'''
+
+[dimensions.answer_completeness]
+context = false
+check = '''
+The source for this dimension is the source section alone. No page context is shown and none counts.
+
+1. Settle which task the question asks about. A section often documents several tasks, options or tools. Only the task asked about counts; leaving the others out is not a fault.
+2. List the stages the section gives for that task, in order: each action it tells the reader to take, with any value or condition the section says the action needs.
+3. For each stage, look in the item's numbered Steps for the words that tell the reader to do it. The Answer paragraph, the Tools and the Tips are not Steps. One Step may cover several stages, and the order may differ.
+4. Write one finding for each stage: the stage, then either the number of the Step and the words of that Step that cover it, in quotation marks, or "no Step". If you cannot quote words from a numbered Step that tell the reader to do the stage, the finding is "no Step".
+
+A Step the item adds that the section does not have is not a fault in this dimension. If the section gives no stages for the task, write one finding that says so, and pass.
+
+Fail if any stage has "no Step". Pass otherwise.
+'''
+
+[dimensions.safety_specificity]
+context = true
+check = '''
+1. Find what the Safety note says can go wrong. Write it as the first finding, in the note's own words. If the note names nothing that goes wrong, because it restates an instruction, gives a general caution, or advises a backup without saying what would be lost, write "no specific risk".
+2. Decide whether that risk belongs to these steps. A risk of something the steps do not do does not count. Write "of these steps" or "not of these steps".
+3. Find where the risk comes from. Look for it in the source, section or page context, and in the hazard list. Write "source:" with the words of the source that state it, or "hazard list:" with the hazard, or "neither". Either origin is enough: a risk the source states counts although it is not on the hazard list.
+
+Pass only if the note names a specific risk, the risk is of these steps, and it comes from the source or from the hazard list.
+'''
+
+[dimensions.tool_realism]
+context = true
+check = '''
+The page context counts exactly as the section does: a name found only in the page context is in the source.
+
+1. Collect every tool, panel, tab, menu path, button, mode, dialog and keyboard shortcut the item names, from Tools, Answer, Steps, Safety and Tips. Blender, Bonsai and the IFC schema from the setup line are not names to check.
+2. Look for each one in the source and write one finding for it: the name, then "found", "not found" or "different place".
+   - "found": the source has that control, even if the item words it a little differently or writes the same shortcut differently (Shift+A, SHIFT + A).
+   - "not found": the source has no such control. The item introduces a tool, mode, panel, button or option that the source never mentions.
+   - "different place": the source has the control, but the item puts it in a panel, tab or part of the window that the source does not give for it, or gives a menu path that skips or changes a level of the source's path. Compare each path with the source level by level.
+
+Fail if any finding is "not found" or "different place". Pass otherwise.
+'''
+
+[dimensions.scope_appropriateness]
+context = true
+check = '''
+1. Read four parts in turn: the Answer, the Steps, the Safety note, the Tips. Read the Safety note and the Tips as closely as the Steps.
+2. In each part take one statement at a time. For each statement about what the software does, what happens, when something applies or why, look for where the source, section or page context, says it.
+3. Write one finding for each statement that goes beyond the source: the part it is in, the statement in the item's own words, and what the source says instead, or "not in the source". The usual ways an item goes beyond its source: it turns one case into a rule (always, never, any, every); it adds a reason, a benefit or a consequence the source does not state; it adds a detail of the interface the source does not give, such as an icon or a color; it carries what the source says about one tool or object over to another; it says the procedure holds for a version the source does not name; it changes a number, a name or a condition, or leaves out a condition the source attaches.
+4. If no statement goes beyond the source, write one finding: "none".
+
+Two things are not claims: naming the starting point of the steps (an open project, the object they act on), and telling the reader where to look for what the source does not cover.
+
+Fail if there is any finding other than "none". Pass otherwise.
+'''
+
+[dimensions.context_clarity]
+context = true
+check = '''
+1. Write what the question says the user wants to do, as the first finding. If the question does not say, write "goal not stated".
+2. Decide whether the answer addresses that goal. Write "answer addresses it" or "answer does not address it".
+3. Find what the item says has to be in place before step 1. Look in the Problem, the Answer and the first Step for words that name the starting point: Blender open with Bonsai enabled, an open project, a loaded model, a file, or the object the steps act on. Write those words in quotation marks, or "no starting point named".
+
+An item that begins by telling the reader to open or select the thing it works on has named its starting point.
+
+Pass if the question states the goal, the answer addresses it, and the item names a starting point. Fail if the item starts working inside a project or a model that it never mentions.
+'''
+
+[dimensions.tip_usefulness]
+context = true
+check = '''
+Take each Tip in turn and write one finding for it: the first words of the tip, then one of these:
+
+- "repeats a Step": the tip says again what one of the numbered Steps already says.
+- "not about this task": the tip is general advice that would fit any task.
+- "not supported": the tip states something that the source, section or page context, does not say.
+- "counts": the tip is about this task, adds something the Steps do not say, and the source supports it.
+
+Pass if at least one tip counts. Fail if none does.
+'''

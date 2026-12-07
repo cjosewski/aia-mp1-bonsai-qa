@@ -1,0 +1,21 @@
+# Second reference source: the Construye Mejor "Blender & Bonsai" manual, in its
+# English translation (a PDF kept outside Git). Chapters 1 to 6 are Blender basics
+# and are left out; chapters 7 to 12 are Bonsai procedures.
+
+id = "construye-mejor-manual"
+title = "Blender & Bonsai manual (Construye Mejor), English translation"
+setup = "Blender 5.0 with Bonsai (version not stated in the manual), IFC schema IFC4"
+chapters = [7, 8, 9, 10, 11, 12]
+
+[chapter_category]
+7 = "bonsai_project_setup"
+8 = "bonsai_modeling"
+9 = "bonsai_modeling"
+10 = "bonsai_modeling"
+11 = "bonsai_modeling"
+12 = "bonsai_modeling"
+
+# A section whose title matches goes to this category instead (first match wins).
+[[title_category]]
+pattern = "material|profile|layer|propert|pset|quantit|take-?off|style|cross-section"
+category = "ifc_data_and_materials"
