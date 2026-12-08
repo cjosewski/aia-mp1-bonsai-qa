@@ -112,9 +112,12 @@ is stored anywhere in `results/`; the only source words there are the short phra
 judge and the critic copied as evidence in their findings, a few of them from the
 manual.
 
-The section packs under `data/` are not in the repository: the manual is a purchased
-book, and the licence of the Bonsai documentation text has not been confirmed. The
-documentation pack can be rebuilt from the pinned tag (see Section packs).
+The Bonsai documentation pages and their section pack are in the repository
+(`data/docs/` and `data/sections.jsonl`), so every item can be checked against the text
+it was written from. The pages are an unmodified copy from the pinned IfcOpenShell tag,
+distributed under the GNU GPL v3 or later; `data/docs/NOTICE.md` gives the source and
+`data/docs/COPYING` the licence. The manual is a purchased book: its text and its
+section pack are not in the repository.
 
 ## Reference sources
 
@@ -126,9 +129,9 @@ documentation pack can be rebuilt from the pinned tag (see Section packs).
 The documentation is the main source. The manual adds worked procedures, mostly for
 IFC data and materials, where the documentation has the fewest task sections.
 
-Both section packs live under `data/`, which Git ignores. The manual is a purchased
-book, so its pack stays local; without it the pipeline runs on the documentation
-alone. How the documentation pack is published with the repository is still open.
+The documentation pack is in the repository. The manual is a purchased book, so its
+pack (`data/sections_manual.jsonl`) stays local and Git ignores it; without it the
+pipeline runs on the documentation alone.
 
 ## Setup
 
@@ -145,11 +148,11 @@ Any OpenAI-compatible endpoint works (llama-server, Ollama, LM Studio or a hoste
 ## Section packs
 
 ```bash
-# Fetch the docs pages at the pinned tag into data/docs.
+# data/docs already holds the pages at the pinned tag. To fetch them again:
 git clone --depth 1 --branch bonsai-0.9.0post1 --filter=blob:none --sparse \
     https://github.com/IfcOpenShell/IfcOpenShell.git ifcopenshell-docs
 git -C ifcopenshell-docs sparse-checkout set src/bonsai/docs
-mkdir -p data && cp -r ifcopenshell-docs/src/bonsai/docs data/docs
+mkdir -p data/docs && cp -r ifcopenshell-docs/src/bonsai/docs/. data/docs/
 
 # Cut the docs pages under data/docs into sections and pick the task-like ones.
 uv run mp1 sections --list
