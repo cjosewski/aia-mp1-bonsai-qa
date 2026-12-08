@@ -95,6 +95,14 @@ it. They are the first requirements for the retrieval work that follows this pro
 6. **The same model at every stage.** Generator, critic and judge are all Qwen3.5-122B,
    so agreement between them may be the model agreeing with itself; the reviewer's
    labels are the independent measure.
+7. **Too little source text for some categories.** The pinned documentation has 86
+   task-like sections across 25 pages, unevenly spread: 13 for IFC data and materials,
+   14 for files, versions and troubleshooting, 16 for project setup, 20 for modeling
+   and 23 for model exploration. The owner's assessment is that this may be too sparse
+   to answer every category correctly; it has not been measured item by item. A fuller
+   reference, such as the owner's open-source
+   [Bonsai book](https://github.com/cjosewski/bonsai-book), is a candidate source for
+   the retrieval work.
 
 ## What is in this repository
 
