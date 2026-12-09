@@ -1,0 +1,34 @@
+# The MP1 categories for the redo on the curated Bonsai book: the five categories of the
+# taxonomy's mp1-v1 projection (config/taxonomy.toml). Sections come from the curated
+# pack, curation/bonsai-book-v1/sections.jsonl, built by `mp1 curate`; they carry their
+# category already, so no pages are listed here.
+
+[source]
+id = "bonsai-book-v1"
+title = "Bonsai BIM for Blender, v1 (cjosewski/bonsai-book, commit bbc6d4c), curated"
+setup = "Bonsai 0.9.0post1, Blender 5.2, IFC4"
+
+[[category]]
+id = "setup_interface"
+name = "Setup and interface"
+description = "Installing, the interface and navigation, creating a project, schemas and units, spatial structure, grids and levels, georeferencing, libraries"
+
+[[category]]
+id = "modeling"
+name = "Modeling"
+description = "Building elements and their tools: walls, slabs and roofs, columns and beams, openings, stairs, coverings, spaces, custom elements, service runs"
+
+[[category]]
+id = "ifc_data_materials"
+name = "IFC data and materials"
+description = "IFC concepts, types and occurrences, materials, property sets, classification and bSDD, bulk editing, IDS validation"
+
+[[category]]
+id = "documentation_visualization"
+name = "Documentation, analysis and visualization"
+description = "Drawings, annotation, sheets, schedules, quantity take-off, costs, 4D, structural analysis, facility management, rendering"
+
+[[category]]
+id = "coordination_files"
+name = "Coordination, files and extending"
+description = "Exploring received models, federation, merging and patching, clashes, BCF, interoperability, large models, scripting, revisions"

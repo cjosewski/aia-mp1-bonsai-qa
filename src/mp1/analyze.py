@@ -13,7 +13,7 @@ from pathlib import Path
 from .label import LABELS_FILE
 from .runs import read_json, read_jsonl, write_json, write_jsonl
 from .schemas import DIMENSIONS, utc_now
-from .sections import Category
+from .sections import Category, Section
 
 # The course brief's thresholds.
 TARGETS: dict[str, object] = {
@@ -199,7 +199,33 @@ def build_traces(run_dir: Path) -> list[dict]:
     return traces
 
 
-def run_metrics(run_dir: Path, categories: list[Category]) -> dict[str, object]:
+TAXONOMY_SEGMENTS = ("aspect", "content_type", "difficulty", "subject_branch")
+
+
+def taxonomy_segments(retained: list[dict], sections: list[Section] | None) -> dict[str, dict]:
+    """trace_id -> segment, for each taxonomy segment, from the sections' labels.
+
+    Empty when the sections carry no taxonomy labels (the first run's docs pack). A
+    passage's subject branch is that of its first subject.
+    """
+    if not sections:
+        return {}
+    by_id = {s.id: s for s in sections}
+    found: dict[str, dict] = {name: {} for name in TAXONOMY_SEGMENTS}
+    for row in retained:
+        section = by_id.get(row.get("section_id", ""))
+        if section is None or not section.aspect:
+            return {}
+        branch = section.subjects[0].split(".")[1] if section.subjects else ""
+        values = (section.aspect, section.content_type, section.difficulty, branch)
+        for name, value in zip(TAXONOMY_SEGMENTS, values):
+            found[name][row["trace_id"]] = value
+    return found
+
+
+def run_metrics(
+    run_dir: Path, categories: list[Category], sections: list[Section] | None = None
+) -> dict[str, object]:
     """Segment-level metrics for one run: pass rates per labeler and human/judge agreement."""
     manifest = read_json(run_dir / "run.json")
     report = read_json(run_dir / "gate_report.json")
@@ -209,13 +235,18 @@ def run_metrics(run_dir: Path, categories: list[Category]) -> dict[str, object]:
     category_ids = [c.id for c in categories]
     sources = sorted(set(source_of.values()))
     human = read_jsonl(run_dir / LABELS_FILE)
+    segments = taxonomy_segments(retained, sections)
 
     def describe(labels: list[dict]) -> dict[str, object]:
-        return {
+        described = {
             **rates(labels),
             "by_category": segment_rates(labels, category_of, category_ids),
             "by_source": segment_rates(labels, source_of, sources),
         }
+        for name, segment_of in segments.items():
+            order = sorted(set(segment_of.values()))
+            described[f"by_{name}"] = segment_rates(labels, segment_of, order)
+        return described
 
     labelers: dict[str, object] = {}
     agreements: dict[str, object] = {}
@@ -427,6 +458,21 @@ def compare(
     }
 
 
+def by_prompt_version(metrics: dict[str, dict], judge: str | None) -> dict[str, dict]:
+    """Pass rates by generator prompt version across the runs analysed (the prompt-variant
+    segment): the reviewer's and the trusted judge's rates for each version."""
+    table: dict[str, dict] = {}
+    for run_id, found in metrics.items():
+        version = found.get("prompt_version") or run_id
+        row = table.setdefault(version, {"runs": []})
+        row["runs"].append(run_id)
+        for labeler in ("human", judge):
+            if labeler and labeler in found["labelers"]:
+                rates_found = found["labelers"][labeler]
+                row[labeler] = {k: v for k, v in rates_found.items() if not k.startswith("by_")}
+    return table
+
+
 def analyze(
     runs_dir: Path,
     categories: list[Category],
@@ -434,6 +480,7 @@ def analyze(
     corrected_id: str | None = None,
     judge: str | None = None,
     out_dir: Path = Path("analysis"),
+    sections: list[Section] | None = None,
 ) -> dict[str, object]:
     """Write traces and metrics for each run and the comparison between them.
 
@@ -449,7 +496,7 @@ def analyze(
             raise ValueError(f"run {run_id} has not been through the gate; run `mp1 gate` first")
         write_jsonl(run_dir / "traces.jsonl", build_traces(run_dir))
         write_jsonl(run_dir / "disagreements.jsonl", disagreements(run_dir))
-        metrics[run_id] = run_metrics(run_dir, categories)
+        metrics[run_id] = run_metrics(run_dir, categories, sections)
         write_json(run_dir / "metrics.json", metrics[run_id])
     versions = metrics[baseline_id]["judge_versions"]
     if judge is not None and judge not in versions:
@@ -458,6 +505,7 @@ def analyze(
         covered = metrics[baseline_id]["judge_coverage"]
         judge = ([v for v in versions if covered[v]["complete"]] or versions)[-1]
     comparison = compare(metrics[baseline_id], metrics.get(corrected_id or ""), judge)
+    comparison["by_prompt_version"] = by_prompt_version(metrics, judge)
     out_dir.mkdir(parents=True, exist_ok=True)
     write_json(out_dir / "comparison.json", comparison)
     return {"metrics": metrics, "comparison": comparison}

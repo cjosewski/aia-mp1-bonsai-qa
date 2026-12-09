@@ -257,6 +257,7 @@ def _cmd_analyze(args: argparse.Namespace) -> int:
             args.corrected,
             args.judge,
             args.out,
+            read_packs(config.run.sections_paths),
         )
     except ValueError as error:
         raise SystemExit(f"cannot analyze: {error}") from error
@@ -291,7 +292,8 @@ def _cmd_analyze(args: argparse.Namespace) -> int:
 
 
 def _cmd_curate(args: argparse.Namespace) -> int:
-    from .curate import curate_source, load_overrides, summarize, write_curation
+    from .curate import book_sections, curate_source, load_overrides, summarize, write_curation
+    from .sections import write_pack
     from .taxonomy import load_taxonomy
 
     taxonomy = load_taxonomy(args.taxonomy)
@@ -301,12 +303,15 @@ def _cmd_curate(args: argparse.Namespace) -> int:
     passages = curate_source(args.book, taxonomy, args.source, overrides)
     summary = summarize(passages, taxonomy, args.projection)
     write_curation(passages, summary, source, out)
+    pack = book_sections(passages, taxonomy, args.projection)
+    write_pack(pack, out / "sections.jsonl")
     print(json.dumps({k: summary[k] for k in ("passages", "curated", "excluded", "words")}))
     for aspect, counts in summary["by_aspect"].items():
         print(f"{aspect}\t" + "  ".join(f"{k.split('.', 1)[1]}={v}" for k, v in sorted(counts.items())))
     print(f"procedures by {args.projection} category: "
           + json.dumps(summary[f"procedures_by_{args.projection}_category"]))
-    print(f"wrote {len(passages)} passages to {out}")
+    print(f"wrote {len(passages)} passages and a pack of {len(pack)} sections "
+          f"({sum(s.task_like for s in pack)} task-like) to {out}")
     return 0
 
 

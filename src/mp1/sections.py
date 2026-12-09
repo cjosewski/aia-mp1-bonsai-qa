@@ -90,6 +90,11 @@ class Section(BaseModel):
     kind: str = Field(description="procedure, list, prose or reference")
     task_like: bool
     rich: bool
+    # Taxonomy labels (docs/TAXONOMY.md), set for curated sources and empty otherwise.
+    aspect: str = ""
+    subjects: list[str] = Field(default_factory=list)
+    content_type: str = ""
+    difficulty: str = ""
 
     @property
     def evidence(self) -> str:
@@ -378,6 +383,9 @@ def pack_digest(sections: list[Section]) -> str:
             s.context,
             s.task_like,
             s.rich,
+            # Taxonomy labels count only where they are set, so the digest of a pack
+            # without them (the first run's) is unchanged.
+            *((s.aspect, s.subjects, s.content_type, s.difficulty) if s.aspect else ()),
         )
         for s in sections
     )

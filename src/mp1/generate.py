@@ -132,10 +132,13 @@ def render_prompt(
     """
     context = ""
     if section.context:
-        context = (
-            "Other sections of the same page, for context:\n\n"
-            f"<page_context>\n{section.context}\n</page_context>\n"
+        lead = (
+            "Curation notes for this passage (its starting state, the risks the source names "
+            "for it, and the chapter's panel references):"
+            if section.aspect
+            else "Other sections of the same page, for context:"
         )
+        context = f"{lead}\n\n<page_context>\n{section.context}\n</page_context>\n"
     earlier = ""
     if earlier_questions:
         listed = "\n".join(f"- {q}" for q in earlier_questions)

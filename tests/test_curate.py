@@ -207,3 +207,55 @@ def test_starting_states_follow_the_rule_and_the_written_exceptions():
     apply_starting_states([base, rule, written], overrides)
     assert rule.starting_state["file"] == "19-custom-elements.ifc"
     assert written.starting_state["description"] == "A fresh Blender session."
+
+
+def test_book_sections_build_a_pack_the_pipeline_reads(book, tmp_path):
+    from mp1.curate import book_sections
+    from mp1.sections import pack_digest
+
+    repo, commit = book
+    text = (ROOT / "config" / "taxonomy.toml").read_text(encoding="utf-8")
+    pinned = tmp_path / "taxonomy.toml"
+    pinned.write_text(text.replace('commit = "bbc6d4c"', f'commit = "{commit}"'), encoding="utf-8")
+    taxonomy = load_taxonomy(pinned)
+    pack = book_sections(curate_source(repo, taxonomy, "bonsai-book"), taxonomy, "mp1-v1")
+    by_title = {s.title: s for s in pack}
+    assert "Checkpoint" not in by_title
+    draw = by_title["Draw the walls"]
+    assert (draw.category, draw.kind, draw.task_like) == ("modeling", "procedure", True)
+    assert draw.source == "bonsai-book-v1"
+    assert "Starting state: Open `11-libraries.ifc`." in draw.context
+    assert "- The walls are outside the grid." in draw.context
+    assert "The Wall Tool in full (panel reference)" in draw.context
+    assert by_title["Common problems"].task_like
+    assert not by_title["Concepts"].task_like and not by_title["Concepts"].context
+    assert draw.aspect == "aspect.modeling" and draw.content_type == "type.procedure"
+    plain = draw.model_copy(update={"aspect": "", "subjects": [], "content_type": "", "difficulty": ""})
+    assert pack_digest([draw]) != pack_digest([plain])
+
+
+def test_analysis_segments_by_taxonomy_and_prompt_version():
+    from mp1.analyze import by_prompt_version, taxonomy_segments
+    from mp1.sections import Section
+
+    section = Section(
+        id="s1", page="p", title="t", heading_path=["c", "t"], category="modeling", text="x",
+        words=1, numbered_steps=1, bullets=0, admonitions=0, imperatives=0, ui_refs=0,
+        kind="procedure", task_like=True, rich=False, aspect="aspect.modeling",
+        subjects=["subject.elements.walls"], content_type="type.procedure",
+        difficulty="level.intermediate",
+    )
+    segments = taxonomy_segments([{"trace_id": "a", "section_id": "s1"}], [section])
+    assert segments["aspect"] == {"a": "aspect.modeling"}
+    assert segments["subject_branch"] == {"a": "elements"}
+    assert taxonomy_segments([{"trace_id": "a", "section_id": "other"}], [section]) == {}
+
+    metrics = {
+        "base": {"prompt_version": "generator_v1",
+                 "labelers": {"human": {"overall_pass_rate": 0.0, "by_category": {}}}},
+        "fixed": {"prompt_version": "generator_v6",
+                  "labelers": {"human": {"overall_pass_rate": 0.8}, "judge_v20": {"n": 3}}},
+    }
+    table = by_prompt_version(metrics, "judge_v20")
+    assert table["generator_v1"]["human"] == {"overall_pass_rate": 0.0}
+    assert table["generator_v6"]["judge_v20"] == {"n": 3}

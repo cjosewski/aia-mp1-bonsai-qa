@@ -21,6 +21,7 @@ from collections import Counter
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
+from .sections import Section
 from .taxonomy import Source, Taxonomy
 
 PART_DIR = re.compile(r"^docs/part-(\d+)-[^/]+/(\d\d)-[^/]+\.md$")
@@ -488,3 +489,95 @@ def write_curation(passages: list[Passage], summary: dict, source: Source, out: 
                       commit=source.commit, licence=source.licence),
         encoding="utf-8",
     )
+
+
+CONTEXT_WORDS = 600
+GENERATION_TYPES = ("type.procedure", "type.troubleshooting")
+
+
+def _starting_state_text(state: dict) -> str:
+    lines = []
+    if state.get("file"):
+        lines.append(f"Open `{state['file']}`.")
+    if state.get("description"):
+        lines.append(state["description"])
+    for note in state.get("notes", []):
+        lines.append(re.sub(r"\s+", " ", note["note"]).strip())
+    if state.get("after_sections"):
+        lines.append("Earlier in this chapter: " + "; ".join(state["after_sections"]) + ".")
+    return " ".join(lines)
+
+
+def _clip(text: str, words: int) -> str:
+    found = text.split()
+    return text if len(found) <= words else " ".join(found[:words]) + " …"
+
+
+def passage_context(passage: Passage, chapter_references: list[Passage]) -> str:
+    """What the curation adds to a passage, written out as its evidence context.
+
+    The starting state, the risks named for it and, while the word budget lasts, the
+    chapter's panel references (exact control names for D3).
+    """
+    parts = []
+    state = _starting_state_text(passage.starting_state)
+    if state:
+        parts.append(f"Starting state: {state}")
+    if passage.risks:
+        seen: list[str] = []
+        for risk in passage.risks:
+            if risk["problem"] not in seen:
+                seen.append(risk["problem"])
+        parts.append("Risks named in the book for this task:\n" + "\n".join(f"- {r}" for r in seen))
+    budget = CONTEXT_WORDS - sum(len(part.split()) for part in parts)
+    for reference in chapter_references:
+        if budget <= 40:
+            break
+        block = f"{reference.section} (panel reference):\n{_clip(reference.text, budget)}"
+        parts.append(block)
+        budget -= len(block.split())
+    return "\n\n".join(parts)
+
+
+def book_sections(passages: list[Passage], taxonomy: Taxonomy, projection: str) -> list[Section]:
+    """The curated passages as a section pack the pipeline reads.
+
+    Every passage that isn't excluded becomes a section; only procedures and
+    troubleshooting passages are task-like, so only they are drawn for generation.
+    The category is the passage's Aspect under the projection.
+    """
+    references: dict[int, list[Passage]] = {}
+    for p in passages:
+        if p.content_type == "type.reference":
+            references.setdefault(p.chapter, []).append(p)
+    sections = []
+    for p in passages:
+        if p.content_type == "type.excluded":
+            continue
+        task_like = p.content_type in GENERATION_TYPES
+        text = p.text
+        sections.append(Section(
+            id=p.id,
+            source=f"{p.source}-{p.edition}",
+            setup=p.setup,
+            page=p.path,
+            title=p.section,
+            heading_path=[p.chapter_title, p.section],
+            category=taxonomy.project(projection, p.aspect),
+            text=text,
+            context=passage_context(p, references.get(p.chapter, [])) if task_like else "",
+            words=p.words,
+            numbered_steps=p.steps,
+            bullets=len(re.findall(r"(?m)^\s*[-*]\s+\S", text)),
+            admonitions=len(re.findall(r"(?m)^!!!", text)),
+            imperatives=0,
+            ui_refs=len(p.controls),
+            kind=p.content_type.split(".", 1)[1],
+            task_like=task_like,
+            rich=task_like and (bool(p.risks) or p.words >= 150),
+            aspect=p.aspect,
+            subjects=list(p.subjects),
+            content_type=p.content_type,
+            difficulty=p.difficulty,
+        ))
+    return sections

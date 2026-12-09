@@ -28,4 +28,8 @@ seed = 20261204
 # Section packs, one per reference source. The docs pack is built by `mp1 sections`.
 # Add "data/sections_manual.jsonl" here if you have built the manual pack.
 sections_paths = ["data/sections.jsonl"]
+# For the redo on the curated Bonsai book (D-PLAN.76), use the book's pack and its
+# five categories instead:
+# sections_paths = ["curation/bonsai-book-v1/sections.jsonl"]
+# categories_path = "config/categories_book.toml"
 label_per_category = 5   # items per category the human reviewer labels (Step 3)
