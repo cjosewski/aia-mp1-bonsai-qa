@@ -183,3 +183,27 @@ def test_overrides_change_types_and_attach_notes(book, tmp_path):
                          encoding="utf-8")
     with pytest.raises(ValueError):
         curate_source(repo, taxonomy, "bonsai-book", load_overrides(overrides))
+
+
+def test_starting_states_follow_the_rule_and_the_written_exceptions():
+    from dataclasses import replace
+
+    from mp1.curate import Overrides, Passage, apply_starting_states
+
+    base = Passage(
+        id="x", source="b", edition="v1", commit="c", part=4, part_title="", chapter=19,
+        chapter_slug="19-c", chapter_title="", section="Checkpoint", section_slug="checkpoint",
+        path="", aspect="aspect.modeling", subjects=[], content_type="type.excluded",
+        difficulty="level.intermediate", software=[], taxonomy_version="t", setup="",
+        text="[`19-custom-elements.ifc`](https://x/19-custom-elements.ifc): done.", words=3,
+        steps=0, starting_state={"file": None, "after_sections": [], "source": None},
+    )
+    rule = replace(base, id="y", chapter=20, section_slug="names", content_type="type.procedure",
+                   starting_state={"file": None, "after_sections": [], "source": None})
+    written = replace(base, id="z", chapter=7, section_slug="wizard", content_type="type.procedure",
+                      starting_state={"file": None, "after_sections": [], "source": None})
+    overrides = Overrides(date="2026-12-09", start_fallback="previous_checkpoint",
+                          start_by_chapter={7: "A fresh Blender session."})
+    apply_starting_states([base, rule, written], overrides)
+    assert rule.starting_state["file"] == "19-custom-elements.ifc"
+    assert written.starting_state["description"] == "A fresh Blender session."

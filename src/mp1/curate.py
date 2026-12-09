@@ -187,6 +187,8 @@ class Overrides:
     date: str = ""
     content_type: dict[str, str] = field(default_factory=dict)
     attach: list[dict] = field(default_factory=list)
+    start_fallback: str = ""
+    start_by_chapter: dict[int, str] = field(default_factory=dict)
 
 
 def load_overrides(path: Path | None) -> Overrides:
@@ -198,6 +200,9 @@ def load_overrides(path: Path | None) -> Overrides:
         date=data.get("date", ""),
         content_type=dict(data.get("content_type", {})),
         attach=list(data.get("attach", [])),
+        start_fallback=data.get("starting_state", {}).get("fallback", ""),
+        start_by_chapter={int(k): v for k, v in
+                          data.get("starting_state", {}).get("chapters", {}).items()},
     )
 
 
@@ -259,7 +264,8 @@ def curate_chapter(
             text=text,
             words=len(re.findall(r"\w+", text)),
             steps=count_steps(lines),
-            starting_state={"file": start_file, "after_sections": list(earlier), "status": "draft"},
+            starting_state={"file": start_file, "after_sections": list(earlier),
+                            "source": "book" if start_file else None},
             risks=own_warnings + (risks if kind in ("type.procedure", "type.reference") else []),
             controls=extract_controls(text) if kind != "type.excluded" else [],
             review=_review(f"{source.id}/{source.edition}/{chapter_slug}/{section_slug}", overrides),
@@ -287,6 +293,29 @@ def _bullets(text: str) -> list[str]:
             item = match.group(1).replace("**", "").strip()
             items.append(re.split(r"(?<=[.:])\s", item, maxsplit=1)[0])
     return items
+
+
+CHECKPOINT_FILE = re.compile(r"`([^`/]+\.ifc)`")
+
+
+def apply_starting_states(passages: list[Passage], overrides: Overrides) -> None:
+    """Fill in procedures that name no starting file: a written state, or the rule."""
+    checkpoint = {}
+    for p in passages:
+        if p.section_slug == "checkpoint":
+            found = CHECKPOINT_FILE.search(p.text)
+            if found:
+                checkpoint[p.chapter] = found.group(1)
+    for p in passages:
+        state = p.starting_state
+        if p.content_type != "type.procedure" or state.get("file"):
+            continue
+        if p.chapter in overrides.start_by_chapter:
+            state["description"] = overrides.start_by_chapter[p.chapter]
+            state["source"] = f"written, reviewed {overrides.date}"
+        elif overrides.start_fallback == "previous_checkpoint" and (p.chapter - 1) in checkpoint:
+            state["file"] = checkpoint[p.chapter - 1]
+            state["source"] = f"previous chapter's checkpoint (rule reviewed {overrides.date})"
 
 
 def apply_attachments(passages: list[Passage], overrides: Overrides) -> None:
@@ -336,6 +365,7 @@ def curate_source(
     if unknown:
         raise ValueError(f"overrides refer to unknown passages: {sorted(unknown)[:5]}")
     apply_attachments(passages, overrides)
+    apply_starting_states(passages, overrides)
     ids = Counter(p.id for p in passages)
     duplicates = [i for i, n in ids.items() if n > 1]
     if duplicates:
