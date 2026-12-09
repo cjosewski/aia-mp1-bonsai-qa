@@ -1,7 +1,8 @@
-# Curation taxonomy for the MP1 redo: draft for approval
+# Curation taxonomy for the MP1 redo
 
-Draft for Chad's approval, December 9, 2026 (D-PLAN.76). Version `taxonomy-v1-draft`.
-Nothing is curated until it is approved.
+Approved by Chad on December 9, 2026 (D-PLAN.76). Version `taxonomy-v1`. The
+machine-readable form is [`config/taxonomy.toml`](../config/taxonomy.toml); this page
+explains it.
 
 Agreed with Chad on December 9:
 - Aspect is the top tier.
@@ -28,7 +29,7 @@ Agreed with Chad on December 9:
 | **Aspect** (top tier) | The task area | one | Rarely changes. MP1's five categories are a fixed view of it |
 | **Subject** | What the passage acts on, as a tree | one or more | New topics are new branches and leaves |
 | **Content type** | What kind of text it is | one | Stable |
-| **Difficulty** | How advanced the passage is | one | Stable set of three values |
+| **Difficulty** | How advanced the passage is | one | Core, intermediate, advanced |
 | **Software** (later) | Which product it is about | one or more | One value per platform component |
 
 A passage is one `##` section of a chapter. The book already cuts its chapters the same
@@ -153,17 +154,22 @@ the result.
 
 | ID | Meaning |
 | --- | --- |
-| `level.beginner` | Needs only the foundations: the interface, a first project, basic navigation |
+| `level.core` | Needs only the foundations: the interface, a first project, basic navigation |
 | `level.intermediate` | Assumes a working project and the core tools |
 | `level.advanced` | Assumes earlier parts, scripting or specialist tools, or is filed as advanced in the source |
 
 **Defaults by provenance, overridden per passage:**
-- In v1, Part 1 (Foundations) is beginner; Parts 2 to 7 are intermediate; Part 8
+- **v1:** Part 1 (Foundations) is core; Parts 2 to 7 are intermediate; Part 8
   (Extending) and chapter 46 are advanced.
-- In v2, the Advanced section is advanced.
+- **v2** is three books, and v1 is its Book 1:
+  - Book 1 (Core) keeps the v1 defaults.
+  - Book 2 (Intermediate) defaults to intermediate.
+  - Book 3 (Advanced) defaults to advanced.
+
+The level names follow the v2 books.
 
 Difficulty becomes a segment in the analysis and a balance check in generation, so a run
-isn't all beginner material. It doesn't replace Aspect.
+isn't all core material. It doesn't replace Aspect.
 
 ## Software (later)
 
@@ -200,10 +206,12 @@ IDs and labels, the Subject tree, each source's default map from part to Aspect,
 per-chapter overrides, the difficulty defaults, and the projections. The gate and the analysis read it, and its
 SHA-256 goes into every run record.
 
-## Questions for approval
+## Approval record (December 9, 2026)
 
-1. Should any Subject branch or leaf be added or renamed? The v2 outline is the best
-   check.
-2. Is it acceptable for a script to assign content types first, with Chad checking them?
-3. Are the difficulty defaults right: Part 1 beginner, Parts 2 to 7 intermediate,
-   Part 8 and chapter 46 advanced?
+- **Aspect:** six Aspects, with Aspect as the top tier and the book's sections as
+  provenance.
+- **Subjects:** the list stands. The visualization branch comes from v2; everything
+  else is in v1.
+- **Content types:** a script assigns them first, and Chad checks the result.
+- **Difficulty:** the defaults are as above. v1 is Book 1 (Core) of v2, Book 2 is
+  Intermediate and Book 3 is Advanced.

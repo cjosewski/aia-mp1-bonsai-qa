@@ -1,0 +1,193 @@
+# Curation taxonomy (D-PLAN.76). Approved by Chad on 2026-12-09.
+# The rules are in docs/TAXONOMY.md. IDs never change; labels may. Adding a value is
+# free. Renaming, merging or splitting a value bumps `version` and adds an entry to
+# [renames]. Every run records this file's SHA-256.
+
+version = "taxonomy-v1"
+
+# ---------------------------------------------------------------------------
+# Aspect: the top tier, one per passage.
+
+[[aspect]]
+id = "aspect.setup_interface"
+label = "Setup and interface"
+
+[[aspect]]
+id = "aspect.modeling"
+label = "Modeling"
+
+[[aspect]]
+id = "aspect.ifc_data_materials"
+label = "IFC data and materials"
+
+[[aspect]]
+id = "aspect.documentation_analysis"
+label = "Documentation and analysis"
+
+[[aspect]]
+id = "aspect.coordination_files"
+label = "Coordination, files and extending"
+
+[[aspect]]
+id = "aspect.visualization"
+label = "Visualization"
+
+# ---------------------------------------------------------------------------
+# Subject: a tree, one or more per passage. A passage takes the deepest node that fits.
+# The full ID is "subject." followed by the branch and leaf, e.g. subject.elements.walls.
+
+[subject]
+elements = ["walls", "slabs", "roofs", "columns_beams", "openings", "stairs_railings",
+            "coverings", "spaces_zones", "furniture_custom"]
+systems = ["services", "structural"]          # systems.electrical: add when a source covers it
+project_frame = ["project_file", "spatial_structure", "grids_levels", "site_georef"]
+data = ["types", "materials", "properties", "classification", "validation"]
+outputs = ["drawings", "annotation", "sheets", "schedules", "quantities", "costs",
+           "work_schedules"]
+exchange = ["links_federation", "clashes_bcf", "scripting", "revisions"]
+visualization = ["render_styles", "appearance", "render_scene", "output"]
+interface = []                                # panels, tools, menus, hotkeys
+whole_model = []                              # acts on no single thing
+
+# ---------------------------------------------------------------------------
+# Content type: one per passage. A script assigns it from the section heading; Chad
+# checks the result.
+
+[[content_type]]
+id = "type.procedure"
+rule = "section has numbered steps"
+
+[[content_type]]
+id = "type.concept"
+rule = "heading starts with 'Concepts', or chapter 1, or explanation without steps"
+
+[[content_type]]
+id = "type.reference"
+rule = "heading contains 'in full'"
+
+[[content_type]]
+id = "type.troubleshooting"
+rule = "heading starts with 'Common problems', 'What can go wrong', 'When installation goes wrong' or 'When Bonsai shows'"
+
+[[content_type]]
+id = "type.excluded"
+rule = "heading starts with 'Checkpoint', 'Next', 'Summary' or 'Part 1 complete'; part index pages"
+
+# ---------------------------------------------------------------------------
+# Difficulty: one per passage. Level names follow the books of v2.
+
+[[difficulty]]
+id = "level.core"
+label = "Core"
+
+[[difficulty]]
+id = "level.intermediate"
+label = "Intermediate"
+
+[[difficulty]]
+id = "level.advanced"
+label = "Advanced"
+
+# ---------------------------------------------------------------------------
+# Software: one or more per passage. Placeholder for other platform components.
+
+[[software]]
+id = "software.bonsai"
+label = "Bonsai (host: Blender)"
+
+# ---------------------------------------------------------------------------
+# Sources. Provenance is source / edition / part / chapter / section. Defaults apply
+# unless a passage overrides them.
+
+[[source]]
+id = "bonsai-book"
+edition = "v1"                 # v1 is Book 1 (Core) of v2
+repository = "https://github.com/cjosewski/bonsai-book"
+commit = "bbc6d4c"
+licence = "CC BY-SA 4.0 (text); GPL-3.0 (code samples)"
+setup = "Bonsai 0.9.0post1, Blender 5.2, IFC4"
+excluded_chapters = [47]
+reference_pages = ["appendices/hotkeys.md", "appendices/glossary.md"]
+excluded_pages = ["appendices/upstream-errata.md", "appendices/further-resources.md"]
+
+[source.aspect_by_chapter]     # chapter number = aspect suffix
+1 = "ifc_data_materials"
+2 = "setup_interface"
+3 = "setup_interface"
+4 = "setup_interface"
+5 = "coordination_files"
+6 = "setup_interface"
+7 = "setup_interface"
+8 = "setup_interface"
+9 = "setup_interface"
+10 = "setup_interface"
+11 = "setup_interface"
+12 = "modeling"
+13 = "modeling"
+14 = "modeling"
+15 = "modeling"
+16 = "modeling"
+17 = "modeling"
+18 = "modeling"
+19 = "modeling"
+20 = "ifc_data_materials"
+21 = "ifc_data_materials"
+22 = "ifc_data_materials"
+23 = "ifc_data_materials"
+24 = "ifc_data_materials"
+25 = "ifc_data_materials"
+26 = "documentation_analysis"
+27 = "documentation_analysis"
+28 = "documentation_analysis"
+29 = "documentation_analysis"
+30 = "documentation_analysis"
+31 = "documentation_analysis"
+32 = "documentation_analysis"
+33 = "documentation_analysis"
+34 = "documentation_analysis"
+35 = "modeling"
+36 = "documentation_analysis"
+37 = "coordination_files"
+38 = "coordination_files"
+39 = "coordination_files"
+40 = "coordination_files"
+41 = "coordination_files"
+42 = "coordination_files"
+43 = "coordination_files"
+44 = "coordination_files"
+45 = "coordination_files"
+46 = "visualization"
+
+[source.difficulty_by_part]    # part number = level suffix
+1 = "core"
+2 = "intermediate"
+3 = "intermediate"
+4 = "intermediate"
+5 = "intermediate"
+6 = "intermediate"
+7 = "intermediate"
+8 = "advanced"
+
+[source.difficulty_by_chapter] # overrides of the part default
+46 = "advanced"
+
+# v2 (not yet a source): Book 1 (Core) keeps the v1 defaults above, Book 2 defaults to
+# intermediate and Book 3 to advanced.
+
+# ---------------------------------------------------------------------------
+# Projections: fixed maps from Aspect to the categories a project needs.
+
+[projection."mp1-v1"]
+description = "Mini Project 1: the brief's five categories, each at least 20% of a run"
+categories = [
+  { id = "setup_interface", aspects = ["aspect.setup_interface"] },
+  { id = "modeling", aspects = ["aspect.modeling"] },
+  { id = "ifc_data_materials", aspects = ["aspect.ifc_data_materials"] },
+  { id = "documentation_visualization", aspects = ["aspect.documentation_analysis", "aspect.visualization"] },
+  { id = "coordination_files", aspects = ["aspect.coordination_files"] },
+]
+
+# ---------------------------------------------------------------------------
+# Renames: old ID = [new IDs]. Empty in taxonomy-v1.
+
+[renames]
