@@ -149,9 +149,30 @@ def extract_controls(text: str) -> list[str]:
     return found
 
 
-def extract_problems(lines: list[str]) -> list[str]:
-    """The problem titles of a Common problems section: its bold definition terms."""
-    return [m.group(1).strip() for line in lines if (m := DEFINITION_TERM.match(line))]
+LEAD_BOLD = re.compile(r"^\s*(?:\d+\.|[-*])\s+\*\*(.+?)\*\*")
+PROBLEM_COLUMNS = ("symptom", "problem", "warning", "error")
+
+
+def extract_problems(lines: list[str], heading: str = "") -> list[str]:
+    """The problems a troubleshooting section names.
+
+    Bold definition terms, the bold lead of list items, or the first column of a table
+    whose first header is a symptom, problem, warning or error. A section that names
+    none is one problem in itself, its heading.
+    """
+    problems = [m.group(1).strip() for line in lines if (m := DEFINITION_TERM.match(line))]
+    problems += [m.group(1).strip().rstrip(".") for line in lines if (m := LEAD_BOLD.match(line))]
+    rows = [line for line in lines if line.lstrip().startswith("|")]
+    if len(rows) > 2:
+        header = rows[0].strip("| ").split("|")[0].strip().lower()
+        if header.startswith(PROBLEM_COLUMNS):
+            for row in rows[2:]:
+                cell = row.strip().strip("|").split("|")[0].strip().replace("**", "")
+                if cell:
+                    problems.append(cell)
+    if not problems and heading:
+        problems.append(re.sub(r"\{[^}]*\}", "", heading).strip())
+    return problems
 
 
 def extract_warnings(lines: list[str]) -> list[str]:
@@ -233,7 +254,8 @@ def curate_chapter(
     for heading, lines, _, kind in typed:
         if kind == "type.troubleshooting":
             ref = f"{source.id}/{source.edition}/{chapter_slug}/{slug(heading)}"
-            risks += [{"problem": clean_line(p), "from": ref} for p in extract_problems(lines)]
+            risks += [{"problem": clean_line(p), "from": ref}
+                      for p in extract_problems(lines, heading)]
 
     passages = []
     earlier: list[str] = []
