@@ -10,38 +10,38 @@
   "words": 82537,
   "by_aspect": {
     "aspect.setup_interface": {
-      "type.concept": 50,
-      "type.procedure": 22,
-      "type.troubleshooting": 8,
-      "type.reference": 2
+      "type.concept": 24,
+      "type.procedure": 32,
+      "type.reference": 17,
+      "type.troubleshooting": 9
     },
     "aspect.modeling": {
-      "type.concept": 35,
-      "type.procedure": 32,
-      "type.reference": 3,
+      "type.concept": 21,
+      "type.procedure": 36,
+      "type.reference": 13,
       "type.troubleshooting": 9
     },
     "aspect.ifc_data_materials": {
-      "type.concept": 27,
-      "type.procedure": 20,
-      "type.troubleshooting": 6,
-      "type.reference": 6
+      "type.concept": 20,
+      "type.reference": 8,
+      "type.procedure": 25,
+      "type.troubleshooting": 6
     },
     "aspect.documentation_analysis": {
-      "type.concept": 37,
-      "type.procedure": 31,
-      "type.reference": 10,
+      "type.concept": 26,
+      "type.procedure": 40,
+      "type.reference": 12,
       "type.troubleshooting": 10
     },
     "aspect.coordination_files": {
-      "type.concept": 42,
-      "type.procedure": 20,
-      "type.reference": 5,
+      "type.concept": 23,
+      "type.procedure": 35,
+      "type.reference": 9,
       "type.troubleshooting": 9
     },
     "aspect.visualization": {
-      "type.concept": 4,
-      "type.procedure": 3,
+      "type.concept": 2,
+      "type.procedure": 5,
       "type.troubleshooting": 1
     }
   },
@@ -51,13 +51,14 @@
     "level.advanced": 31
   },
   "procedures_by_mp1-v1_category": {
-    "setup_interface": 22,
-    "coordination_files": 20,
-    "modeling": 32,
-    "ifc_data_materials": 20,
-    "documentation_visualization": 34
+    "setup_interface": 32,
+    "coordination_files": 35,
+    "modeling": 36,
+    "ifc_data_materials": 25,
+    "documentation_visualization": 45
   },
   "review": {
-    "auto": 476
+    "auto": 397,
+    "partly reviewed": 79
   }
 }

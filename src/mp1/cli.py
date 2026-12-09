@@ -291,13 +291,14 @@ def _cmd_analyze(args: argparse.Namespace) -> int:
 
 
 def _cmd_curate(args: argparse.Namespace) -> int:
-    from .curate import curate_source, summarize, write_curation
+    from .curate import curate_source, load_overrides, summarize, write_curation
     from .taxonomy import load_taxonomy
 
     taxonomy = load_taxonomy(args.taxonomy)
     source = taxonomy.sources[args.source]
-    passages = curate_source(args.book, taxonomy, args.source)
     out = args.out or Path("curation") / f"{source.id}-{source.edition}"
+    overrides = load_overrides(args.overrides or out / "overrides.toml")
+    passages = curate_source(args.book, taxonomy, args.source, overrides)
     summary = summarize(passages, taxonomy, args.projection)
     write_curation(passages, summary, source, out)
     print(json.dumps({k: summary[k] for k in ("passages", "curated", "excluded", "words")}))
@@ -340,6 +341,7 @@ def build_parser() -> argparse.ArgumentParser:
     curate.add_argument("--source", default="bonsai-book")
     curate.add_argument("--projection", default="mp1-v1")
     curate.add_argument("--out", type=Path, help="default: curation/<source>-<edition>")
+    curate.add_argument("--overrides", type=Path, help="default: <out>/overrides.toml")
     curate.set_defaults(handler=_cmd_curate)
 
     generate = commands.add_parser("generate", help="Step 1: generate items")

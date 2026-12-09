@@ -16,6 +16,7 @@ import csv
 import json
 import re
 import subprocess
+import tomllib
 from collections import Counter
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -178,9 +179,33 @@ def chapter_files(book: Path, commit: str) -> list[str]:
     return sorted(path for path in listing if PART_DIR.match(path) or PART_INDEX.match(path))
 
 
+@dataclass
+class Overrides:
+    """Chad's review, applied on top of the defaults (curation/<source>/overrides.toml)."""
+
+    reviewed_by: str = ""
+    date: str = ""
+    content_type: dict[str, str] = field(default_factory=dict)
+    attach: list[dict] = field(default_factory=list)
+
+
+def load_overrides(path: Path | None) -> Overrides:
+    if not path or not path.exists():
+        return Overrides()
+    data = tomllib.loads(path.read_text(encoding="utf-8"))
+    return Overrides(
+        reviewed_by=data.get("reviewed_by", ""),
+        date=data.get("date", ""),
+        content_type=dict(data.get("content_type", {})),
+        attach=list(data.get("attach", [])),
+    )
+
+
 def curate_chapter(
-    source: Source, taxonomy: Taxonomy, path: str, markdown: str, part_title: str
+    source: Source, taxonomy: Taxonomy, path: str, markdown: str, part_title: str,
+    overrides: Overrides | None = None,
 ) -> list[Passage]:
+    overrides = overrides or Overrides()
     match = PART_DIR.match(path)
     part, chapter = int(match.group(1)), int(match.group(2))
     chapter_slug = Path(path).stem
@@ -190,8 +215,13 @@ def curate_chapter(
 
     raw = [("Introduction", intro.splitlines(), True)] if intro else []
     raw += [(heading, lines, False) for heading, lines in sections]
-    typed = [(heading, lines, is_intro,
-              "type.concept" if is_intro else content_type(heading, count_steps(lines), chapter))
+    def kind_of(heading: str, lines: list[str], is_intro: bool) -> str:
+        pid = f"{source.id}/{source.edition}/{chapter_slug}/{'intro' if is_intro else slug(heading)}"
+        if pid in overrides.content_type:
+            return overrides.content_type[pid]
+        return "type.concept" if is_intro else content_type(heading, count_steps(lines), chapter)
+
+    typed = [(heading, lines, is_intro, kind_of(heading, lines, is_intro))
              for heading, lines, is_intro in raw]
 
     risks = []
@@ -232,15 +262,58 @@ def curate_chapter(
             starting_state={"file": start_file, "after_sections": list(earlier), "status": "draft"},
             risks=own_warnings + (risks if kind in ("type.procedure", "type.reference") else []),
             controls=extract_controls(text) if kind != "type.excluded" else [],
-            review={"status": "auto", "check": ["aspect", "subjects", "content_type",
-                                                 "difficulty", "starting_state", "controls"]},
+            review=_review(f"{source.id}/{source.edition}/{chapter_slug}/{section_slug}", overrides),
         ))
         if kind == "type.procedure":
             earlier.append(passages[-1].section)
     return passages
 
 
-def curate_source(book: Path, taxonomy: Taxonomy, source_id: str) -> list[Passage]:
+CHECKS = ["aspect", "subjects", "content_type", "difficulty", "starting_state", "controls"]
+
+
+def _review(passage_id: str, overrides: Overrides) -> dict:
+    if passage_id in overrides.content_type:
+        return {"status": "partly reviewed", "reviewed": {"content_type": overrides.date},
+                "check": [c for c in CHECKS if c != "content_type"]}
+    return {"status": "auto", "check": list(CHECKS)}
+
+
+def _bullets(text: str) -> list[str]:
+    items = []
+    for line in text.splitlines():
+        match = re.match(r"^\s*[-*]\s+(.*)$", line)
+        if match:
+            item = match.group(1).replace("**", "").strip()
+            items.append(re.split(r"(?<=[.:])\s", item, maxsplit=1)[0])
+    return items
+
+
+def apply_attachments(passages: list[Passage], overrides: Overrides) -> None:
+    """Attach a reviewed passage's text, as starting state or risks, to the passages it governs."""
+    by_id = {p.id: p for p in passages}
+    for rule in overrides.attach:
+        origin = by_id.get(rule["from"])
+        if origin is None:
+            raise ValueError(f"override refers to an unknown passage: {rule['from']}")
+        targets = [p for p in passages if p.id != origin.id
+                   and p.content_type == rule.get("content_type", p.content_type)
+                   and p.chapter == rule.get("chapter", p.chapter)
+                   and p.aspect == rule.get("aspect", p.aspect)]
+        for target in targets:
+            if rule["field"] == "starting_state":
+                notes = target.starting_state.setdefault("notes", [])
+                notes.append({"note": origin.text, "from": origin.id})
+            elif rule["field"] == "risks":
+                target.risks += [{"problem": item, "from": origin.id} for item in _bullets(origin.text)]
+            else:
+                raise ValueError(f"unknown attach field: {rule['field']}")
+
+
+def curate_source(
+    book: Path, taxonomy: Taxonomy, source_id: str, overrides: Overrides | None = None
+) -> list[Passage]:
+    overrides = overrides or Overrides()
     source = taxonomy.sources[source_id]
     files = chapter_files(book, source.commit)
     part_titles = {}
@@ -256,8 +329,13 @@ def curate_source(book: Path, taxonomy: Taxonomy, source_id: str) -> list[Passag
             continue
         part = int(match.group(1))
         passages += curate_chapter(
-            source, taxonomy, path, git_show(book, source.commit, path), part_titles.get(part, "")
+            source, taxonomy, path, git_show(book, source.commit, path), part_titles.get(part, ""),
+            overrides,
         )
+    unknown = set(overrides.content_type) - {p.id for p in passages}
+    if unknown:
+        raise ValueError(f"overrides refer to unknown passages: {sorted(unknown)[:5]}")
+    apply_attachments(passages, overrides)
     ids = Counter(p.id for p in passages)
     duplicates = [i for i, n in ids.items() if n > 1]
     if duplicates:

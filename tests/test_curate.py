@@ -152,3 +152,34 @@ def test_curate_source_labels_a_chapter(book, tmp_path):
     rows = [json.loads(line) for line in (out / "passages.jsonl").read_text(encoding="utf-8").splitlines()]
     assert len(rows) == len(passages)
     assert (out / "review.csv").exists() and (out / "NOTICE.md").exists()
+
+
+def test_overrides_change_types_and_attach_notes(book, tmp_path):
+    from mp1.curate import load_overrides
+
+    repo, commit = book
+    text = (ROOT / "config" / "taxonomy.toml").read_text(encoding="utf-8")
+    pinned = tmp_path / "taxonomy.toml"
+    pinned.write_text(text.replace('commit = "bbc6d4c"', f'commit = "{commit}"'), encoding="utf-8")
+    taxonomy = load_taxonomy(pinned)
+    overrides = tmp_path / "overrides.toml"
+    overrides.write_text(
+        'reviewed_by = "Chad"\ndate = "2026-12-09"\n'
+        '[content_type]\n"bonsai-book/v1/12-walls/the-wall-tool-in-full" = "type.procedure"\n'
+        '[[attach]]\nfrom = "bonsai-book/v1/12-walls/intro"\nfield = "starting_state"\n'
+        'chapter = 12\ncontent_type = "type.procedure"\n',
+        encoding="utf-8",
+    )
+    passages = curate_source(repo, taxonomy, "bonsai-book", load_overrides(overrides))
+    by_slug = {p.section_slug: p for p in passages}
+    tool = by_slug["the-wall-tool-in-full"]
+    assert tool.content_type == "type.procedure"
+    assert tool.review["status"] == "partly reviewed"
+    assert tool.starting_state["after_sections"] == ["Draw the walls"]
+    notes = by_slug["draw-the-walls"].starting_state["notes"]
+    assert notes[0]["from"] == "bonsai-book/v1/12-walls/intro"
+
+    overrides.write_text('[content_type]\n"bonsai-book/v1/12-walls/nope" = "type.procedure"\n',
+                         encoding="utf-8")
+    with pytest.raises(ValueError):
+        curate_source(repo, taxonomy, "bonsai-book", load_overrides(overrides))

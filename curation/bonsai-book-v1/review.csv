@@ -9,49 +9,49 @@ bonsai-book/v1/01-bim-and-ifc/summary,1,Summary,type.excluded,aspect.ifc_data_ma
 bonsai-book/v1/02-installation/intro,2,Introduction,type.concept,aspect.setup_interface,subject.interface,level.core,0,29,,0
 bonsai-book/v1/02-installation/install-blender,2,Install Blender,type.procedure,aspect.setup_interface,subject.interface,level.core,2,103,,2
 bonsai-book/v1/02-installation/install-bonsai,2,Install Bonsai,type.procedure,aspect.setup_interface,subject.interface,level.core,10,228,,10
-bonsai-book/v1/02-installation/check-your-versions,2,Check your versions,type.concept,aspect.setup_interface,subject.interface,level.core,0,175,,5
-bonsai-book/v1/02-installation/recommended-preferences,2,Recommended preferences,type.concept,aspect.setup_interface,subject.interface,level.core,0,233,,4
-bonsai-book/v1/02-installation/bonsai-s-own-preferences,2,Bonsai's own preferences,type.concept,aspect.setup_interface,subject.interface,level.core,0,1318,,61
+bonsai-book/v1/02-installation/check-your-versions,2,Check your versions,type.procedure,aspect.setup_interface,subject.interface,level.core,0,175,,5
+bonsai-book/v1/02-installation/recommended-preferences,2,Recommended preferences,type.reference,aspect.setup_interface,subject.interface,level.core,0,233,,4
+bonsai-book/v1/02-installation/bonsai-s-own-preferences,2,Bonsai's own preferences,type.reference,aspect.setup_interface,subject.interface,level.core,0,1318,,61
 bonsai-book/v1/02-installation/updating,2,Updating,type.procedure,aspect.setup_interface,subject.interface,level.core,3,124,,2
 bonsai-book/v1/02-installation/when-installation-goes-wrong,2,When installation goes wrong,type.troubleshooting,aspect.setup_interface,subject.interface,level.core,5,176,,5
 bonsai-book/v1/02-installation/when-bonsai-shows-an-error,2,When Bonsai shows an error,type.troubleshooting,aspect.setup_interface,subject.interface,level.core,3,146,,4
 bonsai-book/v1/03-interface/intro,3,Introduction,type.concept,aspect.setup_interface,subject.interface,level.core,0,71,,0
-bonsai-book/v1/03-interface/five-areas,3,Five areas,type.concept,aspect.setup_interface,subject.interface,level.core,0,117,,5
+bonsai-book/v1/03-interface/five-areas,3,Five areas,type.reference,aspect.setup_interface,subject.interface,level.core,0,117,,5
 bonsai-book/v1/03-interface/workspaces,3,Workspaces,type.concept,aspect.setup_interface,subject.interface,level.core,0,97,,2
-bonsai-book/v1/03-interface/the-topbar-s-file-menu,3,The Topbar's File menu,type.concept,aspect.setup_interface,subject.interface,level.core,0,884,,42
+bonsai-book/v1/03-interface/the-topbar-s-file-menu,3,The Topbar's File menu,type.reference,aspect.setup_interface,subject.interface,level.core,0,884,,42
 bonsai-book/v1/03-interface/the-properties-panel,3,The Properties panel,type.procedure,aspect.setup_interface,subject.interface,level.core,3,1473,,55
-bonsai-book/v1/03-interface/the-outliner,3,The Outliner,type.concept,aspect.setup_interface,subject.interface,level.core,0,238,,4
-bonsai-book/v1/03-interface/the-3d-viewport,3,The 3D Viewport,type.concept,aspect.setup_interface,subject.interface,level.core,0,1460,,98
-bonsai-book/v1/03-interface/the-status-bar,3,The Status Bar,type.concept,aspect.setup_interface,subject.interface,level.core,0,108,,5
-bonsai-book/v1/03-interface/right-clicking-a-field,3,Right-clicking a field,type.concept,aspect.setup_interface,subject.interface,level.core,0,173,,7
-bonsai-book/v1/03-interface/warnings-at-the-top-of-properties,3,Warnings at the top of Properties,type.concept,aspect.setup_interface,subject.interface,level.core,0,286,,15
-bonsai-book/v1/03-interface/choosing-which-panels-you-see,3,Choosing which panels you see,type.concept,aspect.setup_interface,subject.interface,level.core,0,189,,3
-bonsai-book/v1/03-interface/customising-the-layout,3,Customising the layout,type.concept,aspect.setup_interface,subject.interface,level.core,0,101,,0
+bonsai-book/v1/03-interface/the-outliner,3,The Outliner,type.reference,aspect.setup_interface,subject.interface,level.core,0,238,,4
+bonsai-book/v1/03-interface/the-3d-viewport,3,The 3D Viewport,type.reference,aspect.setup_interface,subject.interface,level.core,0,1460,,98
+bonsai-book/v1/03-interface/the-status-bar,3,The Status Bar,type.reference,aspect.setup_interface,subject.interface,level.core,0,108,,5
+bonsai-book/v1/03-interface/right-clicking-a-field,3,Right-clicking a field,type.reference,aspect.setup_interface,subject.interface,level.core,0,173,,7
+bonsai-book/v1/03-interface/warnings-at-the-top-of-properties,3,Warnings at the top of Properties,type.troubleshooting,aspect.setup_interface,subject.interface,level.core,0,286,,15
+bonsai-book/v1/03-interface/choosing-which-panels-you-see,3,Choosing which panels you see,type.procedure,aspect.setup_interface,subject.interface,level.core,0,189,,3
+bonsai-book/v1/03-interface/customising-the-layout,3,Customising the layout,type.procedure,aspect.setup_interface,subject.interface,level.core,0,101,,0
 bonsai-book/v1/03-interface/hotkeys-depend-on-where-the-pointer-is,3,Hotkeys depend on where the pointer is,type.concept,aspect.setup_interface,subject.interface,level.core,0,115,,1
 bonsai-book/v1/04-blender-for-cad-users/intro,4,Introduction,type.concept,aspect.setup_interface,subject.interface,level.core,0,80,,0
-bonsai-book/v1/04-blender-for-cad-users/the-viewport-header,4,The Viewport header,type.concept,aspect.setup_interface,subject.interface,level.core,0,270,,16
-bonsai-book/v1/04-blender-for-cad-users/navigating-the-view,4,Navigating the view,type.concept,aspect.setup_interface,subject.interface,level.core,0,224,,4
-bonsai-book/v1/04-blender-for-cad-users/seeing-inside-hide-isolate-x-ray,4,"Seeing inside: hide, isolate, X-ray",type.concept,aspect.setup_interface,subject.interface,level.core,0,74,,3
-bonsai-book/v1/04-blender-for-cad-users/selecting,4,Selecting,type.concept,aspect.setup_interface,subject.interface,level.core,0,109,,4
+bonsai-book/v1/04-blender-for-cad-users/the-viewport-header,4,The Viewport header,type.reference,aspect.setup_interface,subject.interface,level.core,0,270,,16
+bonsai-book/v1/04-blender-for-cad-users/navigating-the-view,4,Navigating the view,type.reference,aspect.setup_interface,subject.interface,level.core,0,224,,4
+bonsai-book/v1/04-blender-for-cad-users/seeing-inside-hide-isolate-x-ray,4,"Seeing inside: hide, isolate, X-ray",type.reference,aspect.setup_interface,subject.interface,level.core,0,74,,3
+bonsai-book/v1/04-blender-for-cad-users/selecting,4,Selecting,type.reference,aspect.setup_interface,subject.interface,level.core,0,109,,4
 bonsai-book/v1/04-blender-for-cad-users/moving-things-precisely,4,Moving things precisely,type.procedure,aspect.setup_interface,subject.interface,level.core,5,235,,1
 bonsai-book/v1/04-blender-for-cad-users/snapping,4,Snapping,type.procedure,aspect.setup_interface,subject.interface,level.core,3,98,,7
 bonsai-book/v1/04-blender-for-cad-users/measuring,4,Measuring,type.procedure,aspect.setup_interface,subject.interface,level.core,4,78,,1
-bonsai-book/v1/04-blender-for-cad-users/where-bonsai-changes-blender-s-keys,4,Where Bonsai changes Blender's keys,type.concept,aspect.setup_interface,subject.interface,level.core,0,348,,13
+bonsai-book/v1/04-blender-for-cad-users/where-bonsai-changes-blender-s-keys,4,Where Bonsai changes Blender's keys,type.reference,aspect.setup_interface,subject.interface,level.core,0,348,,13
 bonsai-book/v1/04-blender-for-cad-users/blender-features-to-avoid-in-a-bonsai-model,4,Blender features to avoid in a Bonsai model,type.concept,aspect.setup_interface,subject.interface,level.core,0,178,,4
 bonsai-book/v1/05-exploring-a-model/intro,5,Introduction,type.concept,aspect.coordination_files,subject.whole_model subject.project_frame.spatial_structure,level.core,0,99,,0
-bonsai-book/v1/05-exploring-a-model/get-the-sample-model,5,Get the sample model,type.concept,aspect.coordination_files,subject.whole_model subject.project_frame.spatial_structure,level.core,0,121,,1
+bonsai-book/v1/05-exploring-a-model/get-the-sample-model,5,Get the sample model,type.procedure,aspect.coordination_files,subject.whole_model subject.project_frame.spatial_structure,level.core,0,121,,1
 bonsai-book/v1/05-exploring-a-model/open-the-model,5,Open the model,type.procedure,aspect.coordination_files,subject.whole_model subject.project_frame.spatial_structure,level.core,3,571,,38
-bonsai-book/v1/05-exploring-a-model/check-the-schema-first,5,Check the schema first,type.concept,aspect.coordination_files,subject.whole_model subject.project_frame.spatial_structure,level.core,0,213,,13
+bonsai-book/v1/05-exploring-a-model/check-the-schema-first,5,Check the schema first,type.reference,aspect.coordination_files,subject.whole_model subject.project_frame.spatial_structure,level.core,0,213,,13
 bonsai-book/v1/05-exploring-a-model/the-spatial-structure,5,The spatial structure,type.procedure,aspect.coordination_files,subject.whole_model subject.project_frame.spatial_structure,level.core,6,791,,28
 bonsai-book/v1/05-exploring-a-model/look-up-an-element,5,Look up an element,type.procedure,aspect.coordination_files,subject.whole_model subject.project_frame.spatial_structure,level.core,3,1759,,63
-bonsai-book/v1/05-exploring-a-model/counting-and-measuring,5,Counting and measuring,type.concept,aspect.coordination_files,subject.whole_model subject.project_frame.spatial_structure,level.core,0,259,,14
+bonsai-book/v1/05-exploring-a-model/counting-and-measuring,5,Counting and measuring,type.procedure,aspect.coordination_files,subject.whole_model subject.project_frame.spatial_structure,level.core,0,259,,14
 bonsai-book/v1/05-exploring-a-model/exercise-audit-the-house,5,Exercise: audit the house,type.procedure,aspect.coordination_files,subject.whole_model subject.project_frame.spatial_structure,level.core,12,221,,7
 bonsai-book/v1/05-exploring-a-model/summary,5,Summary,type.excluded,aspect.coordination_files,subject.whole_model subject.project_frame.spatial_structure,level.core,0,59,,0
 bonsai-book/v1/06-first-project/intro,6,Introduction,type.concept,aspect.setup_interface,subject.project_frame.project_file,level.core,0,74,,1
 bonsai-book/v1/06-first-project/start-from-a-fresh-session,6,Start from a fresh session,type.concept,aspect.setup_interface,subject.project_frame.project_file,level.core,0,23,,0
-bonsai-book/v1/06-first-project/create-the-project,6,Create the project,type.concept,aspect.setup_interface,subject.project_frame.project_file,level.core,0,353,,23
+bonsai-book/v1/06-first-project/create-the-project,6,Create the project,type.procedure,aspect.setup_interface,subject.project_frame.project_file,level.core,0,353,,23
 bonsai-book/v1/06-first-project/make-an-ifc-element,6,Make an IFC element,type.procedure,aspect.setup_interface,subject.project_frame.project_file,level.core,8,426,,23
-bonsai-book/v1/06-first-project/save-the-ifc,6,Save the IFC,type.concept,aspect.setup_interface,subject.project_frame.project_file,level.core,0,31,,1
+bonsai-book/v1/06-first-project/save-the-ifc,6,Save the IFC,type.procedure,aspect.setup_interface,subject.project_frame.project_file,level.core,0,31,,1
 bonsai-book/v1/06-first-project/saving-ifc-vs-blend,6,Saving: IFC vs .blend,type.procedure,aspect.setup_interface,subject.project_frame.project_file,level.core,3,274,,7
 bonsai-book/v1/06-first-project/check-it-in-another-program,6,Check it in another program,type.procedure,aspect.setup_interface,subject.project_frame.project_file,level.core,3,263,,4
 bonsai-book/v1/06-first-project/reopen-it,6,Reopen it,type.procedure,aspect.setup_interface,subject.project_frame.project_file,level.core,3,39,,1
@@ -64,9 +64,9 @@ bonsai-book/v1/07-schemas-units-templates/units,7,Units,type.concept,aspect.setu
 bonsai-book/v1/07-schemas-units-templates/create-the-project-with-the-wizard,7,Create the project with the wizard,type.procedure,aspect.setup_interface,subject.project_frame.project_file,level.intermediate,5,188,,13
 bonsai-book/v1/07-schemas-units-templates/fill-in-the-file-header,7,Fill in the file header,type.procedure,aspect.setup_interface,subject.project_frame.project_file,level.intermediate,3,145,,9
 bonsai-book/v1/07-schemas-units-templates/name-the-project,7,Name the project,type.procedure,aspect.setup_interface,subject.project_frame.project_file,level.intermediate,5,113,,9
-bonsai-book/v1/07-schemas-units-templates/check-the-units-the-units-panel,7,Check the units: the Units panel,type.concept,aspect.setup_interface,subject.project_frame.project_file,level.intermediate,0,357,,14
+bonsai-book/v1/07-schemas-units-templates/check-the-units-the-units-panel,7,Check the units: the Units panel,type.procedure,aspect.setup_interface,subject.project_frame.project_file,level.intermediate,0,357,,14
 bonsai-book/v1/07-schemas-units-templates/representation-contexts,7,Representation contexts,type.concept,aspect.setup_interface,subject.project_frame.project_file,level.intermediate,0,276,,8
-bonsai-book/v1/07-schemas-units-templates/save-the-file,7,Save the file,type.concept,aspect.setup_interface,subject.project_frame.project_file,level.intermediate,0,69,,1
+bonsai-book/v1/07-schemas-units-templates/save-the-file,7,Save the file,type.procedure,aspect.setup_interface,subject.project_frame.project_file,level.intermediate,0,69,,1
 bonsai-book/v1/07-schemas-units-templates/changing-the-schema-or-units-later,7,Changing the schema or units later,type.procedure,aspect.setup_interface,subject.project_frame.project_file,level.intermediate,8,674,,21
 bonsai-book/v1/07-schemas-units-templates/common-problems,7,Common problems,type.troubleshooting,aspect.setup_interface,subject.project_frame.project_file,level.intermediate,0,110,,5
 bonsai-book/v1/07-schemas-units-templates/checkpoint,7,Checkpoint,type.excluded,aspect.setup_interface,subject.project_frame.project_file,level.intermediate,0,22,,0
@@ -76,7 +76,7 @@ bonsai-book/v1/08-spatial-structure/concepts,8,Concepts,type.concept,aspect.setu
 bonsai-book/v1/08-spatial-structure/rename-the-starting-structure,8,Rename the starting structure,type.procedure,aspect.setup_interface,subject.project_frame.spatial_structure,level.intermediate,3,124,07-project-setup.ifc,6
 bonsai-book/v1/08-spatial-structure/add-three-storeys,8,Add three storeys,type.procedure,aspect.setup_interface,subject.project_frame.spatial_structure,level.intermediate,4,88,07-project-setup.ifc,2
 bonsai-book/v1/08-spatial-structure/set-the-elevations,8,Set the elevations,type.procedure,aspect.setup_interface,subject.project_frame.spatial_structure,level.intermediate,4,150,07-project-setup.ifc,5
-bonsai-book/v1/08-spatial-structure/the-default-container,8,The default container,type.concept,aspect.setup_interface,subject.project_frame.spatial_structure,level.intermediate,0,143,07-project-setup.ifc,6
+bonsai-book/v1/08-spatial-structure/the-default-container,8,The default container,type.procedure,aspect.setup_interface,subject.project_frame.spatial_structure,level.intermediate,0,143,07-project-setup.ifc,6
 bonsai-book/v1/08-spatial-structure/several-buildings-on-one-site,8,Several buildings on one site,type.concept,aspect.setup_interface,subject.project_frame.spatial_structure,level.intermediate,0,246,07-project-setup.ifc,2
 bonsai-book/v1/08-spatial-structure/fixing-a-spatial-tree-you-ve-received,8,Fixing a spatial tree you've received,type.procedure,aspect.setup_interface,subject.project_frame.spatial_structure,level.intermediate,6,405,07-project-setup.ifc,15
 bonsai-book/v1/08-spatial-structure/common-problems,8,Common problems,type.troubleshooting,aspect.setup_interface,subject.project_frame.spatial_structure,level.intermediate,0,163,07-project-setup.ifc,4
@@ -85,8 +85,8 @@ bonsai-book/v1/08-spatial-structure/next,8,Next,type.excluded,aspect.setup_inter
 bonsai-book/v1/09-grids-and-levels/intro,9,Introduction,type.concept,aspect.setup_interface,subject.project_frame.grids_levels,level.intermediate,0,64,08-spatial-structure.ifc,0
 bonsai-book/v1/09-grids-and-levels/concepts,9,Concepts,type.concept,aspect.setup_interface,subject.project_frame.grids_levels,level.intermediate,0,130,08-spatial-structure.ifc,2
 bonsai-book/v1/09-grids-and-levels/add-the-grid,9,Add the grid,type.procedure,aspect.setup_interface,subject.project_frame.grids_levels,level.intermediate,4,221,08-spatial-structure.ifc,11
-bonsai-book/v1/09-grids-and-levels/the-grids-panel,9,The Grids panel,type.concept,aspect.setup_interface,subject.project_frame.grids_levels,level.intermediate,0,75,08-spatial-structure.ifc,8
-bonsai-book/v1/09-grids-and-levels/change-an-axis,9,Change an axis,type.concept,aspect.setup_interface,subject.project_frame.grids_levels,level.intermediate,0,122,08-spatial-structure.ifc,8
+bonsai-book/v1/09-grids-and-levels/the-grids-panel,9,The Grids panel,type.reference,aspect.setup_interface,subject.project_frame.grids_levels,level.intermediate,0,75,08-spatial-structure.ifc,8
+bonsai-book/v1/09-grids-and-levels/change-an-axis,9,Change an axis,type.procedure,aspect.setup_interface,subject.project_frame.grids_levels,level.intermediate,0,122,08-spatial-structure.ifc,8
 bonsai-book/v1/09-grids-and-levels/naming-conventions,9,Naming conventions,type.concept,aspect.setup_interface,subject.project_frame.grids_levels,level.intermediate,0,65,08-spatial-structure.ifc,0
 bonsai-book/v1/09-grids-and-levels/common-problems,9,Common problems,type.troubleshooting,aspect.setup_interface,subject.project_frame.grids_levels,level.intermediate,0,59,08-spatial-structure.ifc,2
 bonsai-book/v1/09-grids-and-levels/checkpoint,9,Checkpoint,type.excluded,aspect.setup_interface,subject.project_frame.grids_levels,level.intermediate,0,26,08-spatial-structure.ifc,0
@@ -96,14 +96,14 @@ bonsai-book/v1/10-georeferencing/concepts,10,Concepts,type.concept,aspect.setup_
 bonsai-book/v1/10-georeferencing/add-georeferencing,10,Add georeferencing,type.procedure,aspect.setup_interface,subject.project_frame.site_georef,level.intermediate,7,257,09-grids.ifc,20
 bonsai-book/v1/10-georeferencing/the-georeferencing-panel-in-full,10,The Georeferencing panel in full,type.reference,aspect.setup_interface,subject.project_frame.site_georef,level.intermediate,0,452,09-grids.ifc,27
 bonsai-book/v1/10-georeferencing/georeferencing-in-ifc2x3,10,Georeferencing in IFC2X3,type.concept,aspect.setup_interface,subject.project_frame.site_georef,level.intermediate,0,41,09-grids.ifc,1
-bonsai-book/v1/10-georeferencing/check-a-model-you-ve-received,10,Check a model you've received,type.concept,aspect.setup_interface,subject.project_frame.site_georef,level.intermediate,0,73,09-grids.ifc,1
+bonsai-book/v1/10-georeferencing/check-a-model-you-ve-received,10,Check a model you've received,type.procedure,aspect.setup_interface,subject.project_frame.site_georef,level.intermediate,0,73,09-grids.ifc,1
 bonsai-book/v1/10-georeferencing/common-problems,10,Common problems,type.troubleshooting,aspect.setup_interface,subject.project_frame.site_georef,level.intermediate,0,29,09-grids.ifc,5
 bonsai-book/v1/10-georeferencing/checkpoint,10,Checkpoint,type.excluded,aspect.setup_interface,subject.project_frame.site_georef,level.intermediate,0,28,09-grids.ifc,0
 bonsai-book/v1/10-georeferencing/next,10,Next,type.excluded,aspect.setup_interface,subject.project_frame.site_georef,level.intermediate,0,11,09-grids.ifc,0
 bonsai-book/v1/11-libraries/intro,11,Introduction,type.concept,aspect.setup_interface,subject.data.types,level.intermediate,0,54,10-georeferenced.ifc,0
 bonsai-book/v1/11-libraries/concepts,11,Concepts,type.concept,aspect.setup_interface,subject.data.types,level.intermediate,0,215,10-georeferenced.ifc,0
 bonsai-book/v1/11-libraries/append-types-from-the-demo-library,11,Append types from the demo library,type.procedure,aspect.setup_interface,subject.data.types,level.intermediate,7,241,10-georeferenced.ifc,13
-bonsai-book/v1/11-libraries/what-came-with-the-types,11,What came with the types,type.concept,aspect.setup_interface,subject.data.types,level.intermediate,0,74,10-georeferenced.ifc,0
+bonsai-book/v1/11-libraries/what-came-with-the-types,11,What came with the types,type.reference,aspect.setup_interface,subject.data.types,level.intermediate,0,74,10-georeferenced.ifc,0
 bonsai-book/v1/11-libraries/the-project-library-panel-in-full,11,The Project Library panel in full,type.reference,aspect.setup_interface,subject.data.types,level.intermediate,0,339,10-georeferenced.ifc,11
 bonsai-book/v1/11-libraries/building-your-own-office-library,11,Building your own office library,type.concept,aspect.setup_interface,subject.data.types,level.intermediate,0,99,10-georeferenced.ifc,3
 bonsai-book/v1/11-libraries/common-problems,11,Common problems,type.troubleshooting,aspect.setup_interface,subject.data.types,level.intermediate,0,68,10-georeferenced.ifc,1
@@ -112,7 +112,7 @@ bonsai-book/v1/11-libraries/next,11,Next,type.excluded,aspect.setup_interface,su
 bonsai-book/v1/12-walls/intro,12,Introduction,type.concept,aspect.modeling,subject.elements.walls,level.intermediate,0,66,11-libraries.ifc,0
 bonsai-book/v1/12-walls/concepts,12,Concepts,type.concept,aspect.modeling,subject.elements.walls,level.intermediate,0,202,11-libraries.ifc,7
 bonsai-book/v1/12-walls/create-the-exterior-wall-type,12,Create the exterior wall type,type.procedure,aspect.modeling,subject.elements.walls,level.intermediate,7,460,11-libraries.ifc,22
-bonsai-book/v1/12-walls/the-wall-tool-s-settings,12,The Wall Tool's settings,type.concept,aspect.modeling,subject.elements.walls,level.intermediate,0,274,11-libraries.ifc,15
+bonsai-book/v1/12-walls/the-wall-tool-s-settings,12,The Wall Tool's settings,type.reference,aspect.modeling,subject.elements.walls,level.intermediate,0,274,11-libraries.ifc,15
 bonsai-book/v1/12-walls/draw-the-ground-floor-walls,12,Draw the ground-floor walls,type.procedure,aspect.modeling,subject.elements.walls,level.intermediate,10,373,11-libraries.ifc,9
 bonsai-book/v1/12-walls/give-the-type-its-real-layers,12,Give the type its real layers,type.procedure,aspect.modeling,subject.elements.walls,level.intermediate,7,214,11-libraries.ifc,11
 bonsai-book/v1/12-walls/copy-the-walls-to-the-upper-floors,12,Copy the walls to the upper floors,type.procedure,aspect.modeling,subject.elements.walls,level.intermediate,6,235,11-libraries.ifc,10
@@ -123,24 +123,24 @@ bonsai-book/v1/12-walls/next,12,Next,type.excluded,aspect.modeling,subject.eleme
 bonsai-book/v1/13-slabs-and-roofs/intro,13,Introduction,type.concept,aspect.modeling,subject.elements.slabs subject.elements.roofs,level.intermediate,0,55,12-walls.ifc,0
 bonsai-book/v1/13-slabs-and-roofs/concepts,13,Concepts,type.concept,aspect.modeling,subject.elements.slabs subject.elements.roofs,level.intermediate,0,163,12-walls.ifc,2
 bonsai-book/v1/13-slabs-and-roofs/make-the-slab-type,13,Make the slab type,type.procedure,aspect.modeling,subject.elements.slabs subject.elements.roofs,level.intermediate,4,90,12-walls.ifc,7
-bonsai-book/v1/13-slabs-and-roofs/the-slab-tool-s-settings,13,The Slab Tool's settings,type.concept,aspect.modeling,subject.elements.slabs subject.elements.roofs,level.intermediate,0,144,12-walls.ifc,10
+bonsai-book/v1/13-slabs-and-roofs/the-slab-tool-s-settings,13,The Slab Tool's settings,type.reference,aspect.modeling,subject.elements.slabs subject.elements.roofs,level.intermediate,0,144,12-walls.ifc,10
 bonsai-book/v1/13-slabs-and-roofs/add-the-ground-floor-slab,13,Add the ground-floor slab,type.procedure,aspect.modeling,subject.elements.slabs subject.elements.roofs,level.intermediate,9,314,12-walls.ifc,10
 bonsai-book/v1/13-slabs-and-roofs/add-the-upper-slabs,13,Add the upper slabs,type.procedure,aspect.modeling,subject.elements.slabs subject.elements.roofs,level.intermediate,4,140,12-walls.ifc,5
 bonsai-book/v1/13-slabs-and-roofs/stop-the-walls-under-the-slabs,13,Stop the walls under the slabs,type.procedure,aspect.modeling,subject.elements.slabs subject.elements.roofs,level.intermediate,3,175,12-walls.ifc,1
 bonsai-book/v1/13-slabs-and-roofs/set-the-predefined-types,13,Set the predefined types,type.procedure,aspect.modeling,subject.elements.slabs subject.elements.roofs,level.intermediate,4,44,12-walls.ifc,4
-bonsai-book/v1/13-slabs-and-roofs/slab-edit-tools,13,Slab Edit Tools,type.concept,aspect.modeling,subject.elements.slabs subject.elements.roofs,level.intermediate,0,205,12-walls.ifc,17
-bonsai-book/v1/13-slabs-and-roofs/pitched-roofs-the-roof-tool,13,Pitched roofs: the Roof Tool,type.concept,aspect.modeling,subject.elements.slabs subject.elements.roofs,level.intermediate,0,388,12-walls.ifc,17
+bonsai-book/v1/13-slabs-and-roofs/slab-edit-tools,13,Slab Edit Tools,type.reference,aspect.modeling,subject.elements.slabs subject.elements.roofs,level.intermediate,0,205,12-walls.ifc,17
+bonsai-book/v1/13-slabs-and-roofs/pitched-roofs-the-roof-tool,13,Pitched roofs: the Roof Tool,type.reference,aspect.modeling,subject.elements.slabs subject.elements.roofs,level.intermediate,0,388,12-walls.ifc,17
 bonsai-book/v1/13-slabs-and-roofs/common-problems,13,Common problems,type.troubleshooting,aspect.modeling,subject.elements.slabs subject.elements.roofs,level.intermediate,0,90,12-walls.ifc,1
 bonsai-book/v1/13-slabs-and-roofs/checkpoint,13,Checkpoint,type.excluded,aspect.modeling,subject.elements.slabs subject.elements.roofs,level.intermediate,0,35,12-walls.ifc,0
 bonsai-book/v1/13-slabs-and-roofs/next,13,Next,type.excluded,aspect.modeling,subject.elements.slabs subject.elements.roofs,level.intermediate,0,10,12-walls.ifc,0
 bonsai-book/v1/14-columns-and-beams/intro,14,Introduction,type.concept,aspect.modeling,subject.elements.columns_beams,level.intermediate,0,58,13-slabs.ifc,0
 bonsai-book/v1/14-columns-and-beams/concepts,14,Concepts,type.concept,aspect.modeling,subject.elements.columns_beams,level.intermediate,0,392,13-slabs.ifc,2
 bonsai-book/v1/14-columns-and-beams/make-the-profiles,14,Make the profiles,type.procedure,aspect.modeling,subject.elements.columns_beams,level.intermediate,4,268,13-slabs.ifc,12
-bonsai-book/v1/14-columns-and-beams/make-the-types,14,Make the types,type.concept,aspect.modeling,subject.elements.columns_beams,level.intermediate,0,62,13-slabs.ifc,7
-bonsai-book/v1/14-columns-and-beams/the-column-and-beam-tools-settings,14,The Column and Beam Tools' settings,type.concept,aspect.modeling,subject.elements.columns_beams,level.intermediate,0,114,13-slabs.ifc,14
+bonsai-book/v1/14-columns-and-beams/make-the-types,14,Make the types,type.procedure,aspect.modeling,subject.elements.columns_beams,level.intermediate,0,62,13-slabs.ifc,7
+bonsai-book/v1/14-columns-and-beams/the-column-and-beam-tools-settings,14,The Column and Beam Tools' settings,type.reference,aspect.modeling,subject.elements.columns_beams,level.intermediate,0,114,13-slabs.ifc,14
 bonsai-book/v1/14-columns-and-beams/place-the-columns,14,Place the columns,type.procedure,aspect.modeling,subject.elements.columns_beams,level.intermediate,11,286,13-slabs.ifc,16
 bonsai-book/v1/14-columns-and-beams/place-the-beam,14,Place the beam,type.procedure,aspect.modeling,subject.elements.columns_beams,level.intermediate,8,209,13-slabs.ifc,7
-bonsai-book/v1/14-columns-and-beams/column-edit-tools,14,Column Edit Tools,type.concept,aspect.modeling,subject.elements.columns_beams,level.intermediate,0,237,13-slabs.ifc,22
+bonsai-book/v1/14-columns-and-beams/column-edit-tools,14,Column Edit Tools,type.reference,aspect.modeling,subject.elements.columns_beams,level.intermediate,0,237,13-slabs.ifc,22
 bonsai-book/v1/14-columns-and-beams/steel-sections,14,Steel sections,type.concept,aspect.modeling,subject.elements.columns_beams,level.intermediate,0,46,13-slabs.ifc,0
 bonsai-book/v1/14-columns-and-beams/common-problems,14,Common problems,type.troubleshooting,aspect.modeling,subject.elements.columns_beams,level.intermediate,0,88,13-slabs.ifc,1
 bonsai-book/v1/14-columns-and-beams/checkpoint,14,Checkpoint,type.excluded,aspect.modeling,subject.elements.columns_beams,level.intermediate,0,48,13-slabs.ifc,0
@@ -149,9 +149,9 @@ bonsai-book/v1/15-openings-doors-windows/intro,15,Introduction,type.concept,aspe
 bonsai-book/v1/15-openings-doors-windows/concepts,15,Concepts,type.concept,aspect.modeling,subject.elements.openings,level.intermediate,0,183,14-structure.ifc,0
 bonsai-book/v1/15-openings-doors-windows/make-the-door-type,15,Make the door type,type.procedure,aspect.modeling,subject.elements.openings,level.intermediate,4,357,14-structure.ifc,35
 bonsai-book/v1/15-openings-doors-windows/place-the-shop-door,15,Place the shop door,type.procedure,aspect.modeling,subject.elements.openings,level.intermediate,11,689,14-structure.ifc,39
-bonsai-book/v1/15-openings-doors-windows/make-the-window-types,15,Make the window types,type.concept,aspect.modeling,subject.elements.openings,level.intermediate,0,264,14-structure.ifc,33
+bonsai-book/v1/15-openings-doors-windows/make-the-window-types,15,Make the window types,type.procedure,aspect.modeling,subject.elements.openings,level.intermediate,0,264,14-structure.ifc,33
 bonsai-book/v1/15-openings-doors-windows/place-the-windows,15,Place the windows,type.procedure,aspect.modeling,subject.elements.openings,level.intermediate,4,144,14-structure.ifc,1
-bonsai-book/v1/15-openings-doors-windows/door-and-window-edit-tools,15,Door and Window Edit Tools,type.concept,aspect.modeling,subject.elements.openings,level.intermediate,0,245,14-structure.ifc,16
+bonsai-book/v1/15-openings-doors-windows/door-and-window-edit-tools,15,Door and Window Edit Tools,type.reference,aspect.modeling,subject.elements.openings,level.intermediate,0,245,14-structure.ifc,16
 bonsai-book/v1/15-openings-doors-windows/common-problems,15,Common problems,type.troubleshooting,aspect.modeling,subject.elements.openings,level.intermediate,0,152,14-structure.ifc,2
 bonsai-book/v1/15-openings-doors-windows/checkpoint,15,Checkpoint,type.excluded,aspect.modeling,subject.elements.openings,level.intermediate,0,66,14-structure.ifc,0
 bonsai-book/v1/15-openings-doors-windows/next,15,Next,type.excluded,aspect.modeling,subject.elements.openings,level.intermediate,0,8,14-structure.ifc,0
@@ -179,8 +179,8 @@ bonsai-book/v1/18-spaces-and-zones/intro,18,Introduction,type.concept,aspect.mod
 bonsai-book/v1/18-spaces-and-zones/concepts,18,Concepts,type.concept,aspect.modeling,subject.elements.spaces_zones,level.intermediate,0,120,17-coverings.ifc,2
 bonsai-book/v1/18-spaces-and-zones/make-a-space-type,18,Make a space type,type.procedure,aspect.modeling,subject.elements.spaces_zones,level.intermediate,3,51,17-coverings.ifc,7
 bonsai-book/v1/18-spaces-and-zones/generate-the-spaces,18,Generate the spaces,type.procedure,aspect.modeling,subject.elements.spaces_zones,level.intermediate,4,260,17-coverings.ifc,11
-bonsai-book/v1/18-spaces-and-zones/the-spatial-tool,18,The Spatial Tool,type.concept,aspect.modeling,subject.elements.spaces_zones,level.intermediate,0,227,17-coverings.ifc,12
-bonsai-book/v1/18-spaces-and-zones/name-and-number-the-spaces,18,Name and number the spaces,type.concept,aspect.modeling,subject.elements.spaces_zones,level.intermediate,0,63,17-coverings.ifc,2
+bonsai-book/v1/18-spaces-and-zones/the-spatial-tool,18,The Spatial Tool,type.reference,aspect.modeling,subject.elements.spaces_zones,level.intermediate,0,227,17-coverings.ifc,12
+bonsai-book/v1/18-spaces-and-zones/name-and-number-the-spaces,18,Name and number the spaces,type.procedure,aspect.modeling,subject.elements.spaces_zones,level.intermediate,0,63,17-coverings.ifc,2
 bonsai-book/v1/18-spaces-and-zones/measure-the-spaces,18,Measure the spaces,type.procedure,aspect.modeling,subject.elements.spaces_zones,level.intermediate,2,108,17-coverings.ifc,6
 bonsai-book/v1/18-spaces-and-zones/group-the-spaces-into-zones,18,Group the spaces into zones,type.procedure,aspect.modeling,subject.elements.spaces_zones,level.intermediate,5,224,17-coverings.ifc,12
 bonsai-book/v1/18-spaces-and-zones/common-problems,18,Common problems,type.troubleshooting,aspect.modeling,subject.elements.spaces_zones,level.intermediate,0,114,17-coverings.ifc,1
@@ -189,16 +189,16 @@ bonsai-book/v1/18-spaces-and-zones/next,18,Next,type.excluded,aspect.modeling,su
 bonsai-book/v1/19-custom-elements/intro,19,Introduction,type.concept,aspect.modeling,subject.elements.furniture_custom,level.intermediate,0,73,18-spaces.ifc,0
 bonsai-book/v1/19-custom-elements/concepts,19,Concepts,type.concept,aspect.modeling,subject.elements.furniture_custom,level.intermediate,0,204,18-spaces.ifc,3
 bonsai-book/v1/19-custom-elements/add-the-shop-counter,19,Add the shop counter,type.procedure,aspect.modeling,subject.elements.furniture_custom,level.intermediate,7,225,18-spaces.ifc,15
-bonsai-book/v1/19-custom-elements/furniture-from-a-library,19,Furniture from a library,type.concept,aspect.modeling,subject.elements.furniture_custom,level.intermediate,0,53,18-spaces.ifc,2
-bonsai-book/v1/19-custom-elements/the-multi-object-tool,19,The Multi Object Tool,type.concept,aspect.modeling,subject.elements.furniture_custom,level.intermediate,0,132,18-spaces.ifc,7
-bonsai-book/v1/19-custom-elements/looking-at-and-changing-an-element-s-shape,19,Looking at and changing an element's shape,type.concept,aspect.modeling,subject.elements.furniture_custom,level.intermediate,0,409,18-spaces.ifc,20
+bonsai-book/v1/19-custom-elements/furniture-from-a-library,19,Furniture from a library,type.procedure,aspect.modeling,subject.elements.furniture_custom,level.intermediate,0,53,18-spaces.ifc,2
+bonsai-book/v1/19-custom-elements/the-multi-object-tool,19,The Multi Object Tool,type.reference,aspect.modeling,subject.elements.furniture_custom,level.intermediate,0,132,18-spaces.ifc,7
+bonsai-book/v1/19-custom-elements/looking-at-and-changing-an-element-s-shape,19,Looking at and changing an element's shape,type.reference,aspect.modeling,subject.elements.furniture_custom,level.intermediate,0,409,18-spaces.ifc,20
 bonsai-book/v1/19-custom-elements/when-to-use-ifcbuildingelementproxy,19,When to use IfcBuildingElementProxy,type.concept,aspect.modeling,subject.elements.furniture_custom,level.intermediate,0,106,18-spaces.ifc,2
 bonsai-book/v1/19-custom-elements/common-problems,19,Common problems,type.troubleshooting,aspect.modeling,subject.elements.furniture_custom,level.intermediate,0,86,18-spaces.ifc,4
 bonsai-book/v1/19-custom-elements/checkpoint,19,Checkpoint,type.excluded,aspect.modeling,subject.elements.furniture_custom,level.intermediate,0,56,18-spaces.ifc,0
 bonsai-book/v1/19-custom-elements/next,19,Next,type.excluded,aspect.modeling,subject.elements.furniture_custom,level.intermediate,0,10,18-spaces.ifc,0
 bonsai-book/v1/20-types-and-occurrences/intro,20,Introduction,type.concept,aspect.ifc_data_materials,subject.data.types,level.intermediate,0,60,,0
 bonsai-book/v1/20-types-and-occurrences/concepts,20,Concepts,type.concept,aspect.ifc_data_materials,subject.data.types,level.intermediate,0,179,,0
-bonsai-book/v1/20-types-and-occurrences/the-type-panel,20,The Type panel,type.concept,aspect.ifc_data_materials,subject.data.types,level.intermediate,0,180,,12
+bonsai-book/v1/20-types-and-occurrences/the-type-panel,20,The Type panel,type.reference,aspect.ifc_data_materials,subject.data.types,level.intermediate,0,180,,12
 bonsai-book/v1/20-types-and-occurrences/give-the-occurrences-useful-names,20,Give the occurrences useful names,type.procedure,aspect.ifc_data_materials,subject.data.types,level.intermediate,3,192,,12
 bonsai-book/v1/20-types-and-occurrences/purge-unused-types,20,Purge unused types,type.procedure,aspect.ifc_data_materials,subject.data.types,level.intermediate,2,348,,15
 bonsai-book/v1/20-types-and-occurrences/change-an-occurrence-s-type,20,Change an occurrence's type,type.procedure,aspect.ifc_data_materials,subject.data.types,level.intermediate,3,81,,3
@@ -218,12 +218,12 @@ bonsai-book/v1/21-materials-layers-profiles/next,21,Next,type.excluded,aspect.if
 bonsai-book/v1/22-property-sets/intro,22,Introduction,type.concept,aspect.ifc_data_materials,subject.data.properties,level.intermediate,0,81,21-materials.ifc,0
 bonsai-book/v1/22-property-sets/concepts,22,Concepts,type.concept,aspect.ifc_data_materials,subject.data.properties,level.intermediate,0,267,21-materials.ifc,4
 bonsai-book/v1/22-property-sets/add-a-standard-set-to-a-type,22,Add a standard set to a type,type.procedure,aspect.ifc_data_materials,subject.data.properties,level.intermediate,4,275,21-materials.ifc,13
-bonsai-book/v1/22-property-sets/fill-in-the-other-types,22,Fill in the other types,type.concept,aspect.ifc_data_materials,subject.data.properties,level.intermediate,0,140,21-materials.ifc,1
+bonsai-book/v1/22-property-sets/fill-in-the-other-types,22,Fill in the other types,type.procedure,aspect.ifc_data_materials,subject.data.properties,level.intermediate,0,140,21-materials.ifc,1
 bonsai-book/v1/22-property-sets/override-a-value-on-one-occurrence,22,Override a value on one occurrence,type.procedure,aspect.ifc_data_materials,subject.data.properties,level.intermediate,3,140,21-materials.ifc,5
 bonsai-book/v1/22-property-sets/add-a-custom-property-set,22,Add a custom property set,type.procedure,aspect.ifc_data_materials,subject.data.properties,level.intermediate,4,215,21-materials.ifc,9
 bonsai-book/v1/22-property-sets/turn-the-custom-set-into-a-template,22,Turn the custom set into a template,type.procedure,aspect.ifc_data_materials,subject.data.properties,level.intermediate,5,624,21-materials.ifc,17
 bonsai-book/v1/22-property-sets/the-property-sets-panel-in-full,22,The Property Sets panel in full,type.reference,aspect.ifc_data_materials,subject.data.properties,level.intermediate,0,715,21-materials.ifc,33
-bonsai-book/v1/22-property-sets/other-ways-to-fill-in-properties,22,Other ways to fill in properties,type.concept,aspect.ifc_data_materials,subject.data.properties,level.intermediate,0,85,21-materials.ifc,5
+bonsai-book/v1/22-property-sets/other-ways-to-fill-in-properties,22,Other ways to fill in properties,type.procedure,aspect.ifc_data_materials,subject.data.properties,level.intermediate,0,85,21-materials.ifc,5
 bonsai-book/v1/22-property-sets/quantity-sets,22,Quantity sets,type.concept,aspect.ifc_data_materials,subject.data.properties,level.intermediate,0,154,21-materials.ifc,5
 bonsai-book/v1/22-property-sets/common-problems,22,Common problems,type.troubleshooting,aspect.ifc_data_materials,subject.data.properties,level.intermediate,0,149,21-materials.ifc,5
 bonsai-book/v1/22-property-sets/checkpoint,22,Checkpoint,type.excluded,aspect.ifc_data_materials,subject.data.properties,level.intermediate,0,46,21-materials.ifc,0
@@ -232,7 +232,7 @@ bonsai-book/v1/23-classification-and-bsdd/intro,23,Introduction,type.concept,asp
 bonsai-book/v1/23-classification-and-bsdd/concepts,23,Concepts,type.concept,aspect.ifc_data_materials,subject.data.classification,level.intermediate,0,263,22-psets.ifc,5
 bonsai-book/v1/23-classification-and-bsdd/add-uniclass-to-the-project,23,Add Uniclass to the project,type.procedure,aspect.ifc_data_materials,subject.data.classification,level.intermediate,3,200,22-psets.ifc,6
 bonsai-book/v1/23-classification-and-bsdd/classify-the-wall-type,23,Classify the wall type,type.procedure,aspect.ifc_data_materials,subject.data.classification,level.intermediate,4,159,22-psets.ifc,10
-bonsai-book/v1/23-classification-and-bsdd/classify-the-other-types-and-the-spaces,23,Classify the other types and the spaces,type.concept,aspect.ifc_data_materials,subject.data.classification,level.intermediate,0,147,22-psets.ifc,1
+bonsai-book/v1/23-classification-and-bsdd/classify-the-other-types-and-the-spaces,23,Classify the other types and the spaces,type.procedure,aspect.ifc_data_materials,subject.data.classification,level.intermediate,0,147,22-psets.ifc,1
 bonsai-book/v1/23-classification-and-bsdd/add-codes-from-the-bsdd,23,Add codes from the bSDD,type.procedure,aspect.ifc_data_materials,subject.data.classification,level.intermediate,6,260,22-psets.ifc,14
 bonsai-book/v1/23-classification-and-bsdd/add-properties-from-the-bsdd,23,Add properties from the bSDD,type.procedure,aspect.ifc_data_materials,subject.data.classification,level.intermediate,4,219,22-psets.ifc,11
 bonsai-book/v1/23-classification-and-bsdd/the-classification-panels-in-full,23,The classification panels in full,type.reference,aspect.ifc_data_materials,subject.data.classification,level.intermediate,0,518,22-psets.ifc,42
@@ -244,7 +244,7 @@ bonsai-book/v1/24-bulk-editing/concepts,24,Concepts,type.concept,aspect.ifc_data
 bonsai-book/v1/24-bulk-editing/search-for-elements,24,Search for elements,type.procedure,aspect.ifc_data_materials,subject.data.properties,level.intermediate,4,368,23-classification.ifc,8
 bonsai-book/v1/24-bulk-editing/colour-the-model-by-a-property,24,Colour the model by a property,type.procedure,aspect.ifc_data_materials,subject.data.properties,level.intermediate,4,211,23-classification.ifc,9
 bonsai-book/v1/24-bulk-editing/edit-properties-in-bulk,24,Edit properties in bulk,type.procedure,aspect.ifc_data_materials,subject.data.properties,level.intermediate,6,244,23-classification.ifc,3
-bonsai-book/v1/24-bulk-editing/select-similar,24,Select Similar,type.concept,aspect.ifc_data_materials,subject.data.properties,level.intermediate,0,46,23-classification.ifc,3
+bonsai-book/v1/24-bulk-editing/select-similar,24,Select Similar,type.procedure,aspect.ifc_data_materials,subject.data.properties,level.intermediate,0,46,23-classification.ifc,3
 bonsai-book/v1/24-bulk-editing/the-grouping-and-filtering-panels-in-full,24,The Grouping and Filtering panels in full,type.reference,aspect.ifc_data_materials,subject.data.properties,level.intermediate,0,645,23-classification.ifc,44
 bonsai-book/v1/24-bulk-editing/the-bulk-property-editor-in-full,24,The Bulk Property Editor in full,type.reference,aspect.ifc_data_materials,subject.data.properties,level.intermediate,0,154,23-classification.ifc,8
 bonsai-book/v1/24-bulk-editing/common-problems,24,Common problems,type.troubleshooting,aspect.ifc_data_materials,subject.data.properties,level.intermediate,0,108,23-classification.ifc,3
@@ -252,11 +252,11 @@ bonsai-book/v1/24-bulk-editing/checkpoint,24,Checkpoint,type.excluded,aspect.ifc
 bonsai-book/v1/24-bulk-editing/next,24,Next,type.excluded,aspect.ifc_data_materials,subject.data.properties,level.intermediate,0,27,23-classification.ifc,0
 bonsai-book/v1/25-ids-validation/intro,25,Introduction,type.concept,aspect.ifc_data_materials,subject.data.validation,level.intermediate,0,76,24-bulk.ifc,1
 bonsai-book/v1/25-ids-validation/concepts,25,Concepts,type.concept,aspect.ifc_data_materials,subject.data.validation,level.intermediate,0,202,24-bulk.ifc,5
-bonsai-book/v1/25-ids-validation/the-reference-project-s-ids,25,The reference project's IDS,type.concept,aspect.ifc_data_materials,subject.data.validation,level.intermediate,0,241,24-bulk.ifc,1
+bonsai-book/v1/25-ids-validation/the-reference-project-s-ids,25,The reference project's IDS,type.reference,aspect.ifc_data_materials,subject.data.validation,level.intermediate,0,241,24-bulk.ifc,1
 bonsai-book/v1/25-ids-validation/run-the-ids,25,Run the IDS,type.procedure,aspect.ifc_data_materials,subject.data.validation,level.intermediate,5,141,24-bulk.ifc,9
 bonsai-book/v1/25-ids-validation/read-the-failures,25,Read the failures,type.procedure,aspect.ifc_data_materials,subject.data.validation,level.intermediate,2,104,24-bulk.ifc,7
 bonsai-book/v1/25-ids-validation/fix-and-run-again,25,Fix and run again,type.procedure,aspect.ifc_data_materials,subject.data.validation,level.intermediate,4,135,24-bulk.ifc,6
-bonsai-book/v1/25-ids-validation/reports-and-bcf,25,Reports and BCF,type.concept,aspect.ifc_data_materials,subject.data.validation,level.intermediate,0,133,24-bulk.ifc,4
+bonsai-book/v1/25-ids-validation/reports-and-bcf,25,Reports and BCF,type.procedure,aspect.ifc_data_materials,subject.data.validation,level.intermediate,0,133,24-bulk.ifc,4
 bonsai-book/v1/25-ids-validation/the-ifc-tester-panel-in-full,25,The IFC Tester panel in full,type.reference,aspect.ifc_data_materials,subject.data.validation,level.intermediate,0,353,24-bulk.ifc,25
 bonsai-book/v1/25-ids-validation/common-problems,25,Common problems,type.troubleshooting,aspect.ifc_data_materials,subject.data.validation,level.intermediate,0,160,24-bulk.ifc,4
 bonsai-book/v1/25-ids-validation/checkpoint,25,Checkpoint,type.excluded,aspect.ifc_data_materials,subject.data.validation,level.intermediate,0,21,24-bulk.ifc,0
@@ -266,14 +266,14 @@ bonsai-book/v1/26-drawings-and-views/concepts,26,Concepts,type.concept,aspect.do
 bonsai-book/v1/26-drawings-and-views/before-you-start,26,Before you start,type.concept,aspect.documentation_analysis,subject.outputs.drawings,level.intermediate,0,39,25-validated.ifc,0
 bonsai-book/v1/26-drawings-and-views/add-the-ground-floor-plan,26,Add the ground floor plan,type.procedure,aspect.documentation_analysis,subject.outputs.drawings,level.intermediate,6,546,25-validated.ifc,26
 bonsai-book/v1/26-drawings-and-views/add-the-other-views,26,Add the other views,type.procedure,aspect.documentation_analysis,subject.outputs.drawings,level.intermediate,8,308,25-validated.ifc,11
-bonsai-book/v1/26-drawings-and-views/update-drawings-after-model-changes,26,Update drawings after model changes,type.concept,aspect.documentation_analysis,subject.outputs.drawings,level.intermediate,0,117,25-validated.ifc,3
+bonsai-book/v1/26-drawings-and-views/update-drawings-after-model-changes,26,Update drawings after model changes,type.procedure,aspect.documentation_analysis,subject.outputs.drawings,level.intermediate,0,117,25-validated.ifc,3
 bonsai-book/v1/26-drawings-and-views/the-drawing-panels-in-full,26,The drawing panels in full,type.reference,aspect.documentation_analysis,subject.outputs.drawings,level.intermediate,0,812,25-validated.ifc,76
 bonsai-book/v1/26-drawings-and-views/common-problems,26,Common problems,type.troubleshooting,aspect.documentation_analysis,subject.outputs.drawings,level.intermediate,0,123,25-validated.ifc,1
 bonsai-book/v1/26-drawings-and-views/checkpoint,26,Checkpoint,type.excluded,aspect.documentation_analysis,subject.outputs.drawings,level.intermediate,0,50,25-validated.ifc,0
 bonsai-book/v1/26-drawings-and-views/next,26,Next,type.excluded,aspect.documentation_analysis,subject.outputs.drawings,level.intermediate,0,22,25-validated.ifc,0
 bonsai-book/v1/27-annotation/intro,27,Introduction,type.concept,aspect.documentation_analysis,subject.outputs.annotation,level.intermediate,0,71,,0
 bonsai-book/v1/27-annotation/concepts,27,Concepts,type.concept,aspect.documentation_analysis,subject.outputs.annotation,level.intermediate,0,220,,19
-bonsai-book/v1/27-annotation/the-annotation-tool,27,The Annotation tool,type.concept,aspect.documentation_analysis,subject.outputs.annotation,level.intermediate,0,89,,3
+bonsai-book/v1/27-annotation/the-annotation-tool,27,The Annotation tool,type.procedure,aspect.documentation_analysis,subject.outputs.annotation,level.intermediate,0,89,,3
 bonsai-book/v1/27-annotation/label-the-room,27,Label the room,type.procedure,aspect.documentation_analysis,subject.outputs.annotation,level.intermediate,8,198,,11
 bonsai-book/v1/27-annotation/tag-the-doors-and-windows,27,Tag the doors and windows,type.procedure,aspect.documentation_analysis,subject.outputs.annotation,level.intermediate,4,107,,4
 bonsai-book/v1/27-annotation/add-the-stair-arrow,27,Add the stair arrow,type.procedure,aspect.documentation_analysis,subject.outputs.annotation,level.intermediate,3,119,,6
@@ -287,10 +287,10 @@ bonsai-book/v1/28-drawing-styles/intro,28,Introduction,type.concept,aspect.docum
 bonsai-book/v1/28-drawing-styles/concepts,28,Concepts,type.concept,aspect.documentation_analysis,subject.outputs.drawings,level.intermediate,0,269,27-annotation.ifc,3
 bonsai-book/v1/28-drawing-styles/the-office-standard,28,The office standard,type.concept,aspect.documentation_analysis,subject.outputs.drawings,level.intermediate,0,310,27-annotation.ifc,2
 bonsai-book/v1/28-drawing-styles/use-the-stylesheet,28,Use the stylesheet,type.procedure,aspect.documentation_analysis,subject.outputs.drawings,level.intermediate,4,214,27-annotation.ifc,5
-bonsai-book/v1/28-drawing-styles/test-changes-in-a-browser,28,Test changes in a browser,type.concept,aspect.documentation_analysis,subject.outputs.drawings,level.intermediate,0,57,27-annotation.ifc,0
+bonsai-book/v1/28-drawing-styles/test-changes-in-a-browser,28,Test changes in a browser,type.procedure,aspect.documentation_analysis,subject.outputs.drawings,level.intermediate,0,57,27-annotation.ifc,0
 bonsai-book/v1/28-drawing-styles/building-your-own-standard,28,Building your own standard,type.concept,aspect.documentation_analysis,subject.outputs.drawings,level.intermediate,0,119,27-annotation.ifc,4
 bonsai-book/v1/28-drawing-styles/epset-drawing-in-full,28,EPset_Drawing in full,type.reference,aspect.documentation_analysis,subject.outputs.drawings,level.intermediate,0,196,27-annotation.ifc,29
-bonsai-book/v1/28-drawing-styles/drawing-preferences,28,Drawing preferences,type.concept,aspect.documentation_analysis,subject.outputs.drawings,level.intermediate,0,194,27-annotation.ifc,23
+bonsai-book/v1/28-drawing-styles/drawing-preferences,28,Drawing preferences,type.reference,aspect.documentation_analysis,subject.outputs.drawings,level.intermediate,0,194,27-annotation.ifc,23
 bonsai-book/v1/28-drawing-styles/common-problems,28,Common problems,type.troubleshooting,aspect.documentation_analysis,subject.outputs.drawings,level.intermediate,0,121,27-annotation.ifc,3
 bonsai-book/v1/28-drawing-styles/checkpoint,28,Checkpoint,type.excluded,aspect.documentation_analysis,subject.outputs.drawings,level.intermediate,0,27,27-annotation.ifc,0
 bonsai-book/v1/28-drawing-styles/next,28,Next,type.excluded,aspect.documentation_analysis,subject.outputs.drawings,level.intermediate,0,26,27-annotation.ifc,0
@@ -300,8 +300,8 @@ bonsai-book/v1/29-sheets-and-titleblocks/add-the-sheets,29,Add the sheets,type.p
 bonsai-book/v1/29-sheets-and-titleblocks/place-the-drawings,29,Place the drawings,type.procedure,aspect.documentation_analysis,subject.outputs.sheets,level.intermediate,5,263,28-styles.ifc,2
 bonsai-book/v1/29-sheets-and-titleblocks/create-the-sheets,29,Create the sheets,type.procedure,aspect.documentation_analysis,subject.outputs.sheets,level.intermediate,2,100,28-styles.ifc,2
 bonsai-book/v1/29-sheets-and-titleblocks/customise-the-title-block,29,Customise the title block,type.procedure,aspect.documentation_analysis,subject.outputs.sheets,level.intermediate,4,230,28-styles.ifc,2
-bonsai-book/v1/29-sheets-and-titleblocks/revisions-and-status,29,Revisions and status,type.concept,aspect.documentation_analysis,subject.outputs.sheets,level.intermediate,0,94,28-styles.ifc,3
-bonsai-book/v1/29-sheets-and-titleblocks/export-pdf-and-dxf,29,Export PDF and DXF,type.concept,aspect.documentation_analysis,subject.outputs.sheets,level.intermediate,0,210,28-styles.ifc,5
+bonsai-book/v1/29-sheets-and-titleblocks/revisions-and-status,29,Revisions and status,type.procedure,aspect.documentation_analysis,subject.outputs.sheets,level.intermediate,0,94,28-styles.ifc,3
+bonsai-book/v1/29-sheets-and-titleblocks/export-pdf-and-dxf,29,Export PDF and DXF,type.procedure,aspect.documentation_analysis,subject.outputs.sheets,level.intermediate,0,210,28-styles.ifc,5
 bonsai-book/v1/29-sheets-and-titleblocks/the-sheets-panel-in-full,29,The Sheets panel in full,type.reference,aspect.documentation_analysis,subject.outputs.sheets,level.intermediate,0,370,28-styles.ifc,26
 bonsai-book/v1/29-sheets-and-titleblocks/common-problems,29,Common problems,type.troubleshooting,aspect.documentation_analysis,subject.outputs.sheets,level.intermediate,0,88,28-styles.ifc,1
 bonsai-book/v1/29-sheets-and-titleblocks/checkpoint,29,Checkpoint,type.excluded,aspect.documentation_analysis,subject.outputs.sheets,level.intermediate,0,81,28-styles.ifc,0
@@ -309,8 +309,8 @@ bonsai-book/v1/29-sheets-and-titleblocks/next,29,Next,type.excluded,aspect.docum
 bonsai-book/v1/30-schedules/intro,30,Introduction,type.concept,aspect.documentation_analysis,subject.outputs.schedules,level.intermediate,0,54,29-sheets.ifc,0
 bonsai-book/v1/30-schedules/concepts,30,Concepts,type.concept,aspect.documentation_analysis,subject.outputs.schedules,level.intermediate,0,175,29-sheets.ifc,2
 bonsai-book/v1/30-schedules/export-the-door-and-window-schedule,30,Export the door and window schedule,type.procedure,aspect.documentation_analysis,subject.outputs.schedules,level.intermediate,5,249,29-sheets.ifc,16
-bonsai-book/v1/30-schedules/export-the-room-schedule,30,Export the room schedule,type.concept,aspect.documentation_analysis,subject.outputs.schedules,level.intermediate,0,52,29-sheets.ifc,1
-bonsai-book/v1/30-schedules/format-the-columns,30,Format the columns,type.concept,aspect.documentation_analysis,subject.outputs.schedules,level.intermediate,0,129,29-sheets.ifc,1
+bonsai-book/v1/30-schedules/export-the-room-schedule,30,Export the room schedule,type.procedure,aspect.documentation_analysis,subject.outputs.schedules,level.intermediate,0,52,29-sheets.ifc,1
+bonsai-book/v1/30-schedules/format-the-columns,30,Format the columns,type.procedure,aspect.documentation_analysis,subject.outputs.schedules,level.intermediate,0,129,29-sheets.ifc,1
 bonsai-book/v1/30-schedules/publish-the-schedules,30,Publish the schedules,type.procedure,aspect.documentation_analysis,subject.outputs.schedules,level.intermediate,2,87,29-sheets.ifc,6
 bonsai-book/v1/30-schedules/put-the-schedules-on-a-sheet,30,Put the schedules on a sheet,type.procedure,aspect.documentation_analysis,subject.outputs.schedules,level.intermediate,4,102,29-sheets.ifc,3
 bonsai-book/v1/30-schedules/keep-schedules-current,30,Keep schedules current,type.procedure,aspect.documentation_analysis,subject.outputs.schedules,level.intermediate,3,51,29-sheets.ifc,4
@@ -322,7 +322,7 @@ bonsai-book/v1/31-quantity-takeoff/intro,31,Introduction,type.concept,aspect.doc
 bonsai-book/v1/31-quantity-takeoff/concepts,31,Concepts,type.concept,aspect.documentation_analysis,subject.outputs.quantities,level.intermediate,0,238,30-schedules.ifc,3
 bonsai-book/v1/31-quantity-takeoff/run-the-take-off,31,Run the take-off,type.procedure,aspect.documentation_analysis,subject.outputs.quantities,level.intermediate,5,206,30-schedules.ifc,7
 bonsai-book/v1/31-quantity-takeoff/check-what-was-measured,31,Check what was measured,type.concept,aspect.documentation_analysis,subject.outputs.quantities,level.intermediate,0,146,30-schedules.ifc,1
-bonsai-book/v1/31-quantity-takeoff/layered-elements-and-finishes,31,Layered elements and finishes,type.concept,aspect.documentation_analysis,subject.outputs.quantities,level.intermediate,0,120,30-schedules.ifc,3
+bonsai-book/v1/31-quantity-takeoff/layered-elements-and-finishes,31,Layered elements and finishes,type.procedure,aspect.documentation_analysis,subject.outputs.quantities,level.intermediate,0,120,30-schedules.ifc,3
 bonsai-book/v1/31-quantity-takeoff/export-quantities-by-type,31,Export quantities by type,type.procedure,aspect.documentation_analysis,subject.outputs.quantities,level.intermediate,3,250,30-schedules.ifc,9
 bonsai-book/v1/31-quantity-takeoff/the-costing-and-scheduling-quantity-panels-in-full,31,The Costing and Scheduling quantity panels in full,type.reference,aspect.documentation_analysis,subject.outputs.quantities,level.intermediate,5,338,30-schedules.ifc,21
 bonsai-book/v1/31-quantity-takeoff/common-problems,31,Common problems,type.troubleshooting,aspect.documentation_analysis,subject.outputs.quantities,level.intermediate,0,61,30-schedules.ifc,3
@@ -343,9 +343,9 @@ bonsai-book/v1/33-work-schedules-4d/intro,33,Introduction,type.concept,aspect.do
 bonsai-book/v1/33-work-schedules-4d/concepts,33,Concepts,type.concept,aspect.documentation_analysis,subject.outputs.work_schedules,level.intermediate,0,139,32-costs.ifc,2
 bonsai-book/v1/33-work-schedules-4d/create-the-schedule,33,Create the schedule,type.procedure,aspect.documentation_analysis,subject.outputs.work_schedules,level.intermediate,7,159,32-costs.ifc,9
 bonsai-book/v1/33-work-schedules-4d/add-the-tasks,33,Add the tasks,type.procedure,aspect.documentation_analysis,subject.outputs.work_schedules,level.intermediate,12,588,32-costs.ifc,18
-bonsai-book/v1/33-work-schedules-4d/view-the-gantt-chart,33,View the Gantt chart,type.concept,aspect.documentation_analysis,subject.outputs.work_schedules,level.intermediate,0,67,32-costs.ifc,2
+bonsai-book/v1/33-work-schedules-4d/view-the-gantt-chart,33,View the Gantt chart,type.procedure,aspect.documentation_analysis,subject.outputs.work_schedules,level.intermediate,0,67,32-costs.ifc,2
 bonsai-book/v1/33-work-schedules-4d/4d-see-the-model-on-a-date,33,4D: see the model on a date,type.procedure,aspect.documentation_analysis,subject.outputs.work_schedules,level.intermediate,5,242,32-costs.ifc,9
-bonsai-book/v1/33-work-schedules-4d/exchange-with-scheduling-software,33,Exchange with scheduling software,type.concept,aspect.documentation_analysis,subject.outputs.work_schedules,level.intermediate,0,169,32-costs.ifc,4
+bonsai-book/v1/33-work-schedules-4d/exchange-with-scheduling-software,33,Exchange with scheduling software,type.reference,aspect.documentation_analysis,subject.outputs.work_schedules,level.intermediate,0,169,32-costs.ifc,4
 bonsai-book/v1/33-work-schedules-4d/the-scheduling-panels-in-full,33,The scheduling panels in full,type.reference,aspect.documentation_analysis,subject.outputs.work_schedules,level.intermediate,0,1024,32-costs.ifc,98
 bonsai-book/v1/33-work-schedules-4d/common-problems,33,Common problems,type.troubleshooting,aspect.documentation_analysis,subject.outputs.work_schedules,level.intermediate,0,56,32-costs.ifc,5
 bonsai-book/v1/33-work-schedules-4d/checkpoint,33,Checkpoint,type.excluded,aspect.documentation_analysis,subject.outputs.work_schedules,level.intermediate,0,24,32-costs.ifc,0
@@ -393,10 +393,10 @@ bonsai-book/v1/38-merging-and-patching/intro,38,Introduction,type.concept,aspect
 bonsai-book/v1/38-merging-and-patching/concepts,38,Concepts,type.concept,aspect.coordination_files,subject.exchange.links_federation,level.intermediate,0,200,37-federated.ifc,12
 bonsai-book/v1/38-merging-and-patching/check-your-own-model-first,38,Check your own model first,type.procedure,aspect.coordination_files,subject.exchange.links_federation,level.intermediate,5,181,37-federated.ifc,7
 bonsai-book/v1/38-merging-and-patching/the-debug-panel-in-full,38,The Debug panel in full,type.reference,aspect.coordination_files,subject.exchange.links_federation,level.intermediate,0,449,37-federated.ifc,30
-bonsai-book/v1/38-merging-and-patching/the-patch-panel,38,The Patch panel,type.concept,aspect.coordination_files,subject.exchange.links_federation,level.intermediate,0,161,37-federated.ifc,6
+bonsai-book/v1/38-merging-and-patching/the-patch-panel,38,The Patch panel,type.reference,aspect.coordination_files,subject.exchange.links_federation,level.intermediate,0,161,37-federated.ifc,6
 bonsai-book/v1/38-merging-and-patching/extract-the-ground-floor,38,Extract the ground floor,type.procedure,aspect.coordination_files,subject.exchange.links_federation,level.intermediate,3,125,37-federated.ifc,5
 bonsai-book/v1/38-merging-and-patching/merge-the-services-model,38,Merge the services model,type.procedure,aspect.coordination_files,subject.exchange.links_federation,level.intermediate,3,206,37-federated.ifc,6
-bonsai-book/v1/38-merging-and-patching/optimise,38,Optimise,type.concept,aspect.coordination_files,subject.exchange.links_federation,level.intermediate,0,134,37-federated.ifc,1
+bonsai-book/v1/38-merging-and-patching/optimise,38,Optimise,type.procedure,aspect.coordination_files,subject.exchange.links_federation,level.intermediate,0,134,37-federated.ifc,1
 bonsai-book/v1/38-merging-and-patching/common-problems,38,Common problems,type.troubleshooting,aspect.coordination_files,subject.exchange.links_federation,level.intermediate,0,54,37-federated.ifc,3
 bonsai-book/v1/38-merging-and-patching/checkpoint,38,Checkpoint,type.excluded,aspect.coordination_files,subject.exchange.links_federation,level.intermediate,0,44,37-federated.ifc,0
 bonsai-book/v1/38-merging-and-patching/next,38,Next,type.excluded,aspect.coordination_files,subject.exchange.links_federation,level.intermediate,0,11,37-federated.ifc,0
@@ -404,8 +404,8 @@ bonsai-book/v1/39-clash-detection/intro,39,Introduction,type.concept,aspect.coor
 bonsai-book/v1/39-clash-detection/concepts,39,Concepts,type.concept,aspect.coordination_files,subject.exchange.clashes_bcf,level.intermediate,0,154,38-validated.ifc,9
 bonsai-book/v1/39-clash-detection/set-up-the-clash-sets,39,Set up the clash sets,type.procedure,aspect.coordination_files,subject.exchange.clashes_bcf,level.intermediate,4,202,38-validated.ifc,11
 bonsai-book/v1/39-clash-detection/run-the-check,39,Run the check,type.procedure,aspect.coordination_files,subject.exchange.clashes_bcf,level.intermediate,2,163,38-validated.ifc,2
-bonsai-book/v1/39-clash-detection/review-a-clash,39,Review a clash,type.concept,aspect.coordination_files,subject.exchange.clashes_bcf,level.intermediate,0,187,38-validated.ifc,3
-bonsai-book/v1/39-clash-detection/from-clashes-to-issues,39,From clashes to issues,type.concept,aspect.coordination_files,subject.exchange.clashes_bcf,level.intermediate,0,46,38-validated.ifc,2
+bonsai-book/v1/39-clash-detection/review-a-clash,39,Review a clash,type.procedure,aspect.coordination_files,subject.exchange.clashes_bcf,level.intermediate,0,187,38-validated.ifc,3
+bonsai-book/v1/39-clash-detection/from-clashes-to-issues,39,From clashes to issues,type.procedure,aspect.coordination_files,subject.exchange.clashes_bcf,level.intermediate,0,46,38-validated.ifc,2
 bonsai-book/v1/39-clash-detection/the-clash-panels-in-full,39,The clash panels in full,type.reference,aspect.coordination_files,subject.exchange.clashes_bcf,level.intermediate,0,321,38-validated.ifc,31
 bonsai-book/v1/39-clash-detection/common-problems,39,Common problems,type.troubleshooting,aspect.coordination_files,subject.exchange.clashes_bcf,level.intermediate,0,68,38-validated.ifc,2
 bonsai-book/v1/39-clash-detection/checkpoint,39,Checkpoint,type.excluded,aspect.coordination_files,subject.exchange.clashes_bcf,level.intermediate,0,34,38-validated.ifc,0
@@ -415,7 +415,7 @@ bonsai-book/v1/40-bcf/concepts,40,Concepts,type.concept,aspect.coordination_file
 bonsai-book/v1/40-bcf/clashes-to-topics,40,Clashes to topics,type.procedure,aspect.coordination_files,subject.exchange.clashes_bcf,level.intermediate,2,156,38-validated.ifc,4
 bonsai-book/v1/40-bcf/load-and-edit-topics,40,Load and edit topics,type.procedure,aspect.coordination_files,subject.exchange.clashes_bcf,level.intermediate,5,267,38-validated.ifc,7
 bonsai-book/v1/40-bcf/raise-your-own-topic,40,Raise your own topic,type.procedure,aspect.coordination_files,subject.exchange.clashes_bcf,level.intermediate,3,159,38-validated.ifc,3
-bonsai-book/v1/40-bcf/save-and-send,40,Save and send,type.concept,aspect.coordination_files,subject.exchange.clashes_bcf,level.intermediate,0,178,38-validated.ifc,4
+bonsai-book/v1/40-bcf/save-and-send,40,Save and send,type.procedure,aspect.coordination_files,subject.exchange.clashes_bcf,level.intermediate,0,178,38-validated.ifc,4
 bonsai-book/v1/40-bcf/the-bcf-panels-in-full,40,The BCF panels in full,type.reference,aspect.coordination_files,subject.exchange.clashes_bcf,level.intermediate,0,264,38-validated.ifc,29
 bonsai-book/v1/40-bcf/common-problems,40,Common problems,type.troubleshooting,aspect.coordination_files,subject.exchange.clashes_bcf,level.intermediate,0,80,38-validated.ifc,1
 bonsai-book/v1/40-bcf/checkpoint,40,Checkpoint,type.excluded,aspect.coordination_files,subject.exchange.clashes_bcf,level.intermediate,0,12,38-validated.ifc,0
@@ -424,31 +424,31 @@ bonsai-book/v1/41-interoperability/intro,41,Introduction,type.concept,aspect.coo
 bonsai-book/v1/41-interoperability/what-ifc-carries-well-and-what-it-doesn-t,41,"What IFC carries well, and what it doesn't",type.concept,aspect.coordination_files,subject.exchange.links_federation,level.intermediate,0,119,,3
 bonsai-book/v1/41-interoperability/receiving-a-model-from-another-tool,41,Receiving a model from another tool,type.procedure,aspect.coordination_files,subject.exchange.links_federation,level.intermediate,5,412,,12
 bonsai-book/v1/41-interoperability/sending-a-bonsai-model-to-other-tools,41,Sending a Bonsai model to other tools,type.concept,aspect.coordination_files,subject.exchange.links_federation,level.intermediate,0,270,,4
-bonsai-book/v1/41-interoperability/bonsai-s-import-and-export-menus,41,Bonsai's import and export menus,type.concept,aspect.coordination_files,subject.exchange.links_federation,level.intermediate,0,142,,12
+bonsai-book/v1/41-interoperability/bonsai-s-import-and-export-menus,41,Bonsai's import and export menus,type.reference,aspect.coordination_files,subject.exchange.links_federation,level.intermediate,0,142,,12
 bonsai-book/v1/41-interoperability/common-problems,41,Common problems,type.troubleshooting,aspect.coordination_files,subject.exchange.links_federation,level.intermediate,0,66,,0
 bonsai-book/v1/41-interoperability/checkpoint,41,Checkpoint,type.excluded,aspect.coordination_files,subject.exchange.links_federation,level.intermediate,0,6,,0
 bonsai-book/v1/41-interoperability/next,41,Next,type.excluded,aspect.coordination_files,subject.exchange.links_federation,level.intermediate,0,12,,0
 bonsai-book/v1/42-large-models/intro,42,Introduction,type.concept,aspect.coordination_files,subject.whole_model,level.intermediate,0,63,,0
 bonsai-book/v1/42-large-models/the-test-model,42,The test model,type.concept,aspect.coordination_files,subject.whole_model,level.intermediate,0,117,,0
 bonsai-book/v1/42-large-models/opening-it,42,Opening it,type.concept,aspect.coordination_files,subject.whole_model,level.intermediate,0,134,,5
-bonsai-book/v1/42-large-models/load-only-what-you-need,42,Load only what you need,type.concept,aspect.coordination_files,subject.whole_model,level.intermediate,0,478,,26
+bonsai-book/v1/42-large-models/load-only-what-you-need,42,Load only what you need,type.procedure,aspect.coordination_files,subject.whole_model,level.intermediate,0,478,,26
 bonsai-book/v1/42-large-models/when-to-split-a-model,42,When to split a model,type.concept,aspect.coordination_files,subject.whole_model,level.intermediate,0,167,,7
 bonsai-book/v1/42-large-models/common-problems,42,Common problems,type.troubleshooting,aspect.coordination_files,subject.whole_model,level.intermediate,0,62,,5
 bonsai-book/v1/42-large-models/checkpoint,42,Checkpoint,type.excluded,aspect.coordination_files,subject.whole_model,level.intermediate,0,16,,0
 bonsai-book/v1/42-large-models/next,42,Next,type.excluded,aspect.coordination_files,subject.whole_model,level.intermediate,0,20,,0
 bonsai-book/v1/43-ifcopenshell-python/intro,43,Introduction,type.concept,aspect.coordination_files,subject.exchange.scripting,level.advanced,0,58,,0
 bonsai-book/v1/43-ifcopenshell-python/concepts,43,Concepts,type.concept,aspect.coordination_files,subject.exchange.scripting,level.advanced,0,166,,2
-bonsai-book/v1/43-ifcopenshell-python/reading-a-model,43,Reading a model,type.concept,aspect.coordination_files,subject.exchange.scripting,level.advanced,0,246,,0
-bonsai-book/v1/43-ifcopenshell-python/a-report-outside-blender,43,"A report, outside Blender",type.concept,aspect.coordination_files,subject.exchange.scripting,level.advanced,0,361,,2
+bonsai-book/v1/43-ifcopenshell-python/reading-a-model,43,Reading a model,type.procedure,aspect.coordination_files,subject.exchange.scripting,level.advanced,0,246,,0
+bonsai-book/v1/43-ifcopenshell-python/a-report-outside-blender,43,"A report, outside Blender",type.procedure,aspect.coordination_files,subject.exchange.scripting,level.advanced,0,361,,2
 bonsai-book/v1/43-ifcopenshell-python/changing-a-model-inside-bonsai,43,"Changing a model, inside Bonsai",type.procedure,aspect.coordination_files,subject.exchange.scripting,level.advanced,3,516,,10
-bonsai-book/v1/43-ifcopenshell-python/computing-from-geometry,43,Computing from geometry,type.concept,aspect.coordination_files,subject.exchange.scripting,level.advanced,0,202,,0
+bonsai-book/v1/43-ifcopenshell-python/computing-from-geometry,43,Computing from geometry,type.procedure,aspect.coordination_files,subject.exchange.scripting,level.advanced,0,202,,0
 bonsai-book/v1/43-ifcopenshell-python/common-problems,43,Common problems,type.troubleshooting,aspect.coordination_files,subject.exchange.scripting,level.advanced,0,103,,3
 bonsai-book/v1/43-ifcopenshell-python/checkpoint,43,Checkpoint,type.excluded,aspect.coordination_files,subject.exchange.scripting,level.advanced,0,17,,0
 bonsai-book/v1/43-ifcopenshell-python/next,43,Next,type.excluded,aspect.coordination_files,subject.exchange.scripting,level.advanced,0,22,,0
 bonsai-book/v1/44-ifcpatch-recipes/intro,44,Introduction,type.concept,aspect.coordination_files,subject.exchange.scripting,level.advanced,0,47,,0
 bonsai-book/v1/44-ifcpatch-recipes/concepts,44,Concepts,type.concept,aspect.coordination_files,subject.exchange.scripting,level.advanced,0,82,,1
-bonsai-book/v1/44-ifcpatch-recipes/the-built-in-recipes,44,The built-in recipes,type.concept,aspect.coordination_files,subject.exchange.scripting,level.advanced,0,666,,47
-bonsai-book/v1/44-ifcpatch-recipes/running-recipes,44,Running recipes,type.concept,aspect.coordination_files,subject.exchange.scripting,level.advanced,0,316,,3
+bonsai-book/v1/44-ifcpatch-recipes/the-built-in-recipes,44,The built-in recipes,type.reference,aspect.coordination_files,subject.exchange.scripting,level.advanced,0,666,,47
+bonsai-book/v1/44-ifcpatch-recipes/running-recipes,44,Running recipes,type.procedure,aspect.coordination_files,subject.exchange.scripting,level.advanced,0,316,,3
 bonsai-book/v1/44-ifcpatch-recipes/write-your-own-recipe,44,Write your own recipe,type.procedure,aspect.coordination_files,subject.exchange.scripting,level.advanced,3,628,,7
 bonsai-book/v1/44-ifcpatch-recipes/common-problems,44,Common problems,type.troubleshooting,aspect.coordination_files,subject.exchange.scripting,level.advanced,0,81,,2
 bonsai-book/v1/44-ifcpatch-recipes/checkpoint,44,Checkpoint,type.excluded,aspect.coordination_files,subject.exchange.scripting,level.advanced,0,10,,0
@@ -456,11 +456,11 @@ bonsai-book/v1/44-ifcpatch-recipes/next,44,Next,type.excluded,aspect.coordinatio
 bonsai-book/v1/45-git-and-revisions/intro,45,Introduction,type.concept,aspect.coordination_files,subject.exchange.revisions,level.advanced,0,53,,0
 bonsai-book/v1/45-git-and-revisions/concepts,45,Concepts,type.concept,aspect.coordination_files,subject.exchange.revisions,level.advanced,0,229,,7
 bonsai-book/v1/45-git-and-revisions/start-a-repository,45,Start a repository,type.procedure,aspect.coordination_files,subject.exchange.revisions,level.advanced,3,79,,4
-bonsai-book/v1/45-git-and-revisions/record-changes,45,Record changes,type.concept,aspect.coordination_files,subject.exchange.revisions,level.advanced,0,124,,6
-bonsai-book/v1/45-git-and-revisions/browse-the-history,45,Browse the history,type.concept,aspect.coordination_files,subject.exchange.revisions,level.advanced,0,134,,6
+bonsai-book/v1/45-git-and-revisions/record-changes,45,Record changes,type.procedure,aspect.coordination_files,subject.exchange.revisions,level.advanced,0,124,,6
+bonsai-book/v1/45-git-and-revisions/browse-the-history,45,Browse the history,type.procedure,aspect.coordination_files,subject.exchange.revisions,level.advanced,0,134,,6
 bonsai-book/v1/45-git-and-revisions/branches-and-merging,45,Branches and merging,type.procedure,aspect.coordination_files,subject.exchange.revisions,level.advanced,4,306,,11
-bonsai-book/v1/45-git-and-revisions/compare-any-two-files,45,Compare any two files,type.concept,aspect.coordination_files,subject.exchange.revisions,level.advanced,0,145,,2
-bonsai-book/v1/45-git-and-revisions/sharing-through-a-remote,45,Sharing through a remote,type.concept,aspect.coordination_files,subject.exchange.revisions,level.advanced,0,89,,4
+bonsai-book/v1/45-git-and-revisions/compare-any-two-files,45,Compare any two files,type.procedure,aspect.coordination_files,subject.exchange.revisions,level.advanced,0,145,,2
+bonsai-book/v1/45-git-and-revisions/sharing-through-a-remote,45,Sharing through a remote,type.procedure,aspect.coordination_files,subject.exchange.revisions,level.advanced,0,89,,4
 bonsai-book/v1/45-git-and-revisions/the-git-and-diff-panels-in-full,45,The Git and Diff panels in full,type.reference,aspect.coordination_files,subject.exchange.revisions,level.advanced,0,472,,46
 bonsai-book/v1/45-git-and-revisions/common-problems,45,Common problems,type.troubleshooting,aspect.coordination_files,subject.exchange.revisions,level.advanced,0,98,,2
 bonsai-book/v1/45-git-and-revisions/checkpoint,45,Checkpoint,type.excluded,aspect.coordination_files,subject.exchange.revisions,level.advanced,0,18,,0
@@ -470,8 +470,8 @@ bonsai-book/v1/46-visualization-in-cycles/concepts,46,Concepts,type.concept,aspe
 bonsai-book/v1/46-visualization-in-cycles/glass-and-frames-for-the-windows,46,Glass and frames for the windows,type.procedure,aspect.visualization,subject.visualization.render_styles,level.advanced,4,231,43-scripted.ifc,10
 bonsai-book/v1/46-visualization-in-cycles/render-styles,46,Render styles,type.procedure,aspect.visualization,subject.visualization.render_styles,level.advanced,4,178,43-scripted.ifc,8
 bonsai-book/v1/46-visualization-in-cycles/external-styles,46,External styles,type.procedure,aspect.visualization,subject.visualization.render_styles,level.advanced,4,274,43-scripted.ifc,13
-bonsai-book/v1/46-visualization-in-cycles/set-up-the-render-scene,46,Set up the render scene,type.concept,aspect.visualization,subject.visualization.render_styles,level.advanced,0,281,43-scripted.ifc,3
-bonsai-book/v1/46-visualization-in-cycles/keep-the-render-scene,46,Keep the render scene,type.concept,aspect.visualization,subject.visualization.render_styles,level.advanced,0,109,43-scripted.ifc,3
+bonsai-book/v1/46-visualization-in-cycles/set-up-the-render-scene,46,Set up the render scene,type.procedure,aspect.visualization,subject.visualization.render_styles,level.advanced,0,281,43-scripted.ifc,3
+bonsai-book/v1/46-visualization-in-cycles/keep-the-render-scene,46,Keep the render scene,type.procedure,aspect.visualization,subject.visualization.render_styles,level.advanced,0,109,43-scripted.ifc,3
 bonsai-book/v1/46-visualization-in-cycles/common-problems,46,Common problems,type.troubleshooting,aspect.visualization,subject.visualization.render_styles,level.advanced,0,110,43-scripted.ifc,3
 bonsai-book/v1/46-visualization-in-cycles/checkpoint,46,Checkpoint,type.excluded,aspect.visualization,subject.visualization.render_styles,level.advanced,0,30,43-scripted.ifc,0
 bonsai-book/v1/46-visualization-in-cycles/next,46,Next,type.excluded,aspect.visualization,subject.visualization.render_styles,level.advanced,0,24,43-scripted.ifc,0
