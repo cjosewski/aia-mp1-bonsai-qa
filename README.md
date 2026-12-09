@@ -14,6 +14,8 @@ evidence the generator, the judge and the human reviewer use.
 Finished on 2026-12-07. The pipeline runs end to end and every step of the brief was
 carried out. The calibration target and the improvement targets were **not met**; the
 Results section says by how much, and why.
+[`docs/MP1-SUMMARY.md`](docs/MP1-SUMMARY.md) summarises the process, what was changed,
+what worked, what did not, and the results.
 
 | Step | What it does | State |
 | --- | --- | --- |
