@@ -9,6 +9,8 @@ Agreed with Chad on December 9:
   are not part of the classification.
 - The design must scale to v2 of the book (about four times larger, with ten times the
   topics) and to other sources later.
+- There are six Aspects; visualization is one of its own.
+- Difficulty is a layer.
 
 **First source:** *Bonsai BIM for Blender*, v1, at commit `bbc6d4c` of
 [cjosewski/bonsai-book](https://github.com/cjosewski/bonsai-book).
@@ -26,6 +28,7 @@ Agreed with Chad on December 9:
 | **Aspect** (top tier) | The task area | one | Rarely changes. MP1's five categories are a fixed view of it |
 | **Subject** | What the passage acts on, as a tree | one or more | New topics are new branches and leaves |
 | **Content type** | What kind of text it is | one | Stable |
+| **Difficulty** | How advanced the passage is | one | Stable set of three values |
 | **Software** (later) | Which product it is about | one or more | One value per platform component |
 
 A passage is one `##` section of a chapter. The book already cuts its chapters the same
@@ -63,20 +66,31 @@ same scheme.
 | `aspect.setup_interface` | Installing, interface and navigation, creating a project, schemas and units, spatial structure, grids and levels, georeferencing, libraries | 1 · Foundations (2–4, 6), 2 · Setup (7–11) | 22 |
 | `aspect.modeling` | Building elements and their tools, service runs | 3 · Elements (12–19); chapter 35 | 32 |
 | `aspect.ifc_data_materials` | IFC concepts, types, materials, property sets, classification, bulk editing, validation | 4 · Data (20–25); chapter 1 | 20 |
-| `aspect.documentation_analysis` | Drawings, annotation, styles, sheets, schedules, take-off, costs, 4D, structural analysis, facility management, rendering | 5 · Drawings (26–30), 6 · Analysis (31–34, 36); chapter 46 | 34 |
+| `aspect.documentation_analysis` | Drawings, annotation, styles, sheets, schedules, take-off, costs, 4D, structural analysis, facility management | 5 · Drawings (26–30), 6 · Analysis (31–34, 36) | 31 |
 | `aspect.coordination_files` | Exploring received models, federation, patching, clashes, BCF, interoperability, large models, scripting, revisions | 7 · Coordination (37–42), 8 · Extending (43–45); chapter 5 | 20 |
+| `aspect.visualization` | Rendering and presentation: render styles, appearance, render scenes, cameras and lighting, stills and animations | chapter 46 (in v2, its own topic in the Advanced section) | 3 |
 
 **Chapters that differ from their part's default:**
 - chapter 1 (BIM and IFC) goes to `ifc_data_materials`
 - chapter 5 (exploring a received model) goes to `coordination_files`
 - chapter 35 (services) goes to `modeling`
-- chapter 46 (rendering) goes to `documentation_analysis`
+- chapter 46 (rendering) goes to `visualization`
 
-Every Aspect has at least 20 procedure sections, which is enough for 16 slots each in an
-80-slot run.
+**MP1 projection (`projection.mp1-v1`):** six Aspects onto the brief's five categories.
 
-**MP1 projection (`projection.mp1-v1`):** one category per Aspect, in the order of the
-table above.
+| MP1 category | Aspects |
+| --- | --- |
+| 1 | `setup_interface` |
+| 2 | `modeling` |
+| 3 | `ifc_data_materials` |
+| 4 | `documentation_analysis` and `visualization` |
+| 5 | `coordination_files` |
+
+Visualization has only 3 procedure sections in v1, far too few to carry 20% of a run on
+its own, so the projection folds it into category 4. Every MP1 category then has at
+least 20 procedure sections, enough for 16 slots each in an 80-slot run. A later project
+with enough v2 material can use a projection that keeps visualization separate. That
+needs no renaming, and earlier runs stay comparable.
 
 ## Subject (a tree, one or more per passage)
 
@@ -105,6 +119,10 @@ subject
 ├── exchange
 │   ├── links_federation ├── clashes_bcf   ├── scripting
 │   └── revisions
+├── visualization
+│   ├── render_styles   ├── appearance     (surface styles, textures; tag data › materials too)
+│   ├── render_scene    (scenes, cameras, lighting)
+│   └── output          (stills, animations)
 ├── interface           (panels, tools, menus, hotkeys)
 └── whole_model         (acts on no single thing)
 ```
@@ -131,6 +149,22 @@ the result.
 - The **glossary** normalizes terms.
 - **Upstream errata** and chapter 47 are left out.
 
+## Difficulty (one per passage)
+
+| ID | Meaning |
+| --- | --- |
+| `level.beginner` | Needs only the foundations: the interface, a first project, basic navigation |
+| `level.intermediate` | Assumes a working project and the core tools |
+| `level.advanced` | Assumes earlier parts, scripting or specialist tools, or is filed as advanced in the source |
+
+**Defaults by provenance, overridden per passage:**
+- In v1, Part 1 (Foundations) is beginner; Parts 2 to 7 are intermediate; Part 8
+  (Extending) and chapter 46 are advanced.
+- In v2, the Advanced section is advanced.
+
+Difficulty becomes a segment in the analysis and a balance check in generation, so a run
+isn't all beginner material. It doesn't replace Aspect.
+
 ## Software (later)
 
 For v1 every passage is `software.bonsai`, with Blender as its host. The layer exists so
@@ -139,7 +173,7 @@ that other AEC platform components can use the same taxonomy without changing it
 ## What curation adds to each passage
 
 Each curated passage is stored with:
-- `provenance`, `aspect`, `subjects` and `content_type` (stable IDs)
+- `provenance`, `aspect`, `subjects`, `content_type` and `difficulty` (stable IDs)
 - `taxonomy_version`
 - `starting_state`: what must exist before step 1. The book builds one reference
   building chapter by chapter, so this is written out. It fixes D5.
@@ -154,8 +188,8 @@ Each curated passage is stored with:
   projection), spread across Subjects, from procedure and troubleshooting passages.
 - **Gate and charts:** the gate checks the projected distribution against the 20%
   reference.
-- **Analysis:** segments by Aspect, Subject branch, content type and generator prompt
-  version, so every Phase B entry can name its worst segment.
+- **Analysis:** segments by Aspect, Subject branch, content type, difficulty and
+  generator prompt version, so every Phase B entry can name its worst segment.
 - **Later projects:** the IDs become retrieval filters for the chunking and RAG projects
   and the chatbot.
 
@@ -163,7 +197,7 @@ Each curated passage is stored with:
 
 On approval the taxonomy becomes a versioned file, `config/taxonomy.toml`. It holds the
 IDs and labels, the Subject tree, each source's default map from part to Aspect, the
-per-chapter overrides, and the projections. The gate and the analysis read it, and its
+per-chapter overrides, the difficulty defaults, and the projections. The gate and the analysis read it, and its
 SHA-256 goes into every run record.
 
 ## Questions for approval
@@ -171,4 +205,5 @@ SHA-256 goes into every run record.
 1. Should any Subject branch or leaf be added or renamed? The v2 outline is the best
    check.
 2. Is it acceptable for a script to assign content types first, with Chad checking them?
-3. Should difficulty (beginner to advanced) be a layer? The draft leaves it out.
+3. Are the difficulty defaults right: Part 1 beginner, Parts 2 to 7 intermediate,
+   Part 8 and chapter 46 advanced?
