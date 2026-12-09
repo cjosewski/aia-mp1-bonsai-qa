@@ -210,6 +210,8 @@ class Overrides:
     attach: list[dict] = field(default_factory=list)
     start_fallback: str = ""
     start_by_chapter: dict[int, str] = field(default_factory=dict)
+    drop_risks: dict[str, set[str]] = field(default_factory=dict)
+    problems: dict[str, list[str]] = field(default_factory=dict)
 
 
 def load_overrides(path: Path | None) -> Overrides:
@@ -224,6 +226,8 @@ def load_overrides(path: Path | None) -> Overrides:
         start_fallback=data.get("starting_state", {}).get("fallback", ""),
         start_by_chapter={int(k): v for k, v in
                           data.get("starting_state", {}).get("chapters", {}).items()},
+        drop_risks={rule["from"]: set(rule["problems"]) for rule in data.get("drop_risk", [])},
+        problems={k: list(v) for k, v in data.get("problems", {}).items()},
     )
 
 
@@ -254,8 +258,8 @@ def curate_chapter(
     for heading, lines, _, kind in typed:
         if kind == "type.troubleshooting":
             ref = f"{source.id}/{source.edition}/{chapter_slug}/{slug(heading)}"
-            risks += [{"problem": clean_line(p), "from": ref}
-                      for p in extract_problems(lines, heading)]
+            named = overrides.problems.get(ref) or extract_problems(lines, heading)
+            risks += [{"problem": clean_line(p), "from": ref} for p in named]
 
     passages = []
     earlier: list[str] = []
@@ -340,6 +344,21 @@ def apply_starting_states(passages: list[Passage], overrides: Overrides) -> None
             state["source"] = f"previous chapter's checkpoint (rule reviewed {overrides.date})"
 
 
+def _risk_items(origin: Passage) -> list[str]:
+    """A passage's risks: its bullets, else its named problems, else its first sentence."""
+    items = _bullets(origin.text) or extract_problems(origin.text.splitlines())
+    if not items:
+        text = re.sub(r"^!!!\s*\w+(\s+\"[^\"]*\")?\s*", "", origin.text.strip()).replace("**", "")
+        items = [re.split(r"(?<=[.!?])\s", text.strip(), maxsplit=1)[0]]
+    return items
+
+
+def apply_risk_drops(passages: list[Passage], overrides: Overrides) -> None:
+    for p in passages:
+        p.risks = [r for r in p.risks
+                   if r["problem"] not in overrides.drop_risks.get(r["from"], set())]
+
+
 def apply_attachments(passages: list[Passage], overrides: Overrides) -> None:
     """Attach a reviewed passage's text, as starting state or risks, to the passages it governs."""
     by_id = {p.id: p for p in passages}
@@ -356,7 +375,7 @@ def apply_attachments(passages: list[Passage], overrides: Overrides) -> None:
                 notes = target.starting_state.setdefault("notes", [])
                 notes.append({"note": origin.text, "from": origin.id})
             elif rule["field"] == "risks":
-                target.risks += [{"problem": item, "from": origin.id} for item in _bullets(origin.text)]
+                target.risks += [{"problem": item, "from": origin.id} for item in _risk_items(origin)]
             else:
                 raise ValueError(f"unknown attach field: {rule['field']}")
 
@@ -383,10 +402,11 @@ def curate_source(
             source, taxonomy, path, git_show(book, source.commit, path), part_titles.get(part, ""),
             overrides,
         )
-    unknown = set(overrides.content_type) - {p.id for p in passages}
+    unknown = (set(overrides.content_type) | set(overrides.problems)) - {p.id for p in passages}
     if unknown:
         raise ValueError(f"overrides refer to unknown passages: {sorted(unknown)[:5]}")
     apply_attachments(passages, overrides)
+    apply_risk_drops(passages, overrides)
     apply_starting_states(passages, overrides)
     ids = Counter(p.id for p in passages)
     duplicates = [i for i, n in ids.items() if n > 1]
