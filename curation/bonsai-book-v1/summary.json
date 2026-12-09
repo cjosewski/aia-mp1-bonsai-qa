@@ -5,9 +5,9 @@
   "edition": "v1",
   "commit": "bbc6d4c",
   "passages": 476,
-  "curated": 392,
-  "excluded": 84,
-  "words": 82537,
+  "curated": 391,
+  "excluded": 85,
+  "words": 82316,
   "by_aspect": {
     "aspect.setup_interface": {
       "type.concept": 24,
@@ -35,7 +35,7 @@
     },
     "aspect.coordination_files": {
       "type.concept": 23,
-      "type.procedure": 35,
+      "type.procedure": 34,
       "type.reference": 9,
       "type.troubleshooting": 9
     },
@@ -46,19 +46,19 @@
     }
   },
   "by_difficulty": {
-    "level.core": 55,
+    "level.core": 54,
     "level.intermediate": 306,
     "level.advanced": 31
   },
   "procedures_by_mp1-v1_category": {
     "setup_interface": 32,
-    "coordination_files": 35,
+    "coordination_files": 34,
     "modeling": 36,
     "ifc_data_materials": 25,
     "documentation_visualization": 45
   },
   "review": {
-    "auto": 397,
-    "partly reviewed": 79
+    "auto": 396,
+    "partly reviewed": 80
   }
 }

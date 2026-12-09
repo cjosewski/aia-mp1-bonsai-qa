@@ -84,6 +84,7 @@ date = "2026-12-09"
 "bonsai-book/v1/41-interoperability/bonsai-s-import-and-export-menus" = "type.reference"
 "bonsai-book/v1/44-ifcpatch-recipes/the-built-in-recipes" = "type.reference"
 "bonsai-book/v1/03-interface/warnings-at-the-top-of-properties" = "type.troubleshooting"
+"bonsai-book/v1/05-exploring-a-model/exercise-audit-the-house" = "type.excluded"
 
 # Short sections that hold a chapter's starting state, not a procedure of their own.
 [[attach]]

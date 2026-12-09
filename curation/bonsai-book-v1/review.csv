@@ -45,7 +45,7 @@ bonsai-book/v1/05-exploring-a-model/check-the-schema-first,5,Check the schema fi
 bonsai-book/v1/05-exploring-a-model/the-spatial-structure,5,The spatial structure,type.procedure,aspect.coordination_files,subject.whole_model subject.project_frame.spatial_structure,level.core,6,791,,28
 bonsai-book/v1/05-exploring-a-model/look-up-an-element,5,Look up an element,type.procedure,aspect.coordination_files,subject.whole_model subject.project_frame.spatial_structure,level.core,3,1759,,63
 bonsai-book/v1/05-exploring-a-model/counting-and-measuring,5,Counting and measuring,type.procedure,aspect.coordination_files,subject.whole_model subject.project_frame.spatial_structure,level.core,0,259,,14
-bonsai-book/v1/05-exploring-a-model/exercise-audit-the-house,5,Exercise: audit the house,type.procedure,aspect.coordination_files,subject.whole_model subject.project_frame.spatial_structure,level.core,12,221,,7
+bonsai-book/v1/05-exploring-a-model/exercise-audit-the-house,5,Exercise: audit the house,type.excluded,aspect.coordination_files,subject.whole_model subject.project_frame.spatial_structure,level.core,12,221,,0
 bonsai-book/v1/05-exploring-a-model/summary,5,Summary,type.excluded,aspect.coordination_files,subject.whole_model subject.project_frame.spatial_structure,level.core,0,59,,0
 bonsai-book/v1/06-first-project/intro,6,Introduction,type.concept,aspect.setup_interface,subject.project_frame.project_file,level.core,0,74,,1
 bonsai-book/v1/06-first-project/start-from-a-fresh-session,6,Start from a fresh session,type.concept,aspect.setup_interface,subject.project_frame.project_file,level.core,0,23,,0
