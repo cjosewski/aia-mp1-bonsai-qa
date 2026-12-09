@@ -105,6 +105,20 @@ field = "risks"
 aspect = "aspect.modeling"
 content_type = "type.procedure"
 
+# Risk evidence for chapter 4, which has no troubleshooting section (approved by Chad on
+# 2026-12-09).
+[[attach]]
+from = "bonsai-book/v1/04-blender-for-cad-users/blender-features-to-avoid-in-a-bonsai-model"
+field = "risks"
+chapter = 4
+content_type = "type.procedure"
+
+[[attach]]
+from = "bonsai-book/v1/03-interface/hotkeys-depend-on-where-the-pointer-is"
+field = "risks"
+chapter = 4
+content_type = "type.procedure"
+
 # Starting states (approved by Chad on 2026-12-09). A chapter without its own "If you're
 # starting here" line starts from the previous chapter's checkpoint file; these chapters
 # have a written starting state instead.
