@@ -1,0 +1,324 @@
+"""Curation, first pass: cut a book edition into passages and label them from the taxonomy.
+
+A passage is one `##` section of a chapter; the text before the first `##` becomes an
+`intro` passage. The book is read from its git repository at the commit the taxonomy
+pins, so the passages can always be traced back to their exact text.
+
+Every label here is a draft. Aspect and difficulty come from the source's defaults,
+content type from the section heading, and subjects from the chapter's suggestions;
+starting state, risks and controls are extracted from the text. Chad checks each
+passage (docs/TAXONOMY.md), and his corrections are recorded on top of this pass.
+"""
+
+from __future__ import annotations
+
+import csv
+import json
+import re
+import subprocess
+from collections import Counter
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+
+from .taxonomy import Source, Taxonomy
+
+PART_DIR = re.compile(r"^docs/part-(\d+)-[^/]+/(\d\d)-[^/]+\.md$")
+PART_INDEX = re.compile(r"^docs/part-(\d+)-[^/]+/index\.md$")
+NUMBERED_STEP = re.compile(r"^\s*\d+\.\s")
+FENCE = re.compile(r"^\s*(```|~~~)")
+SNIPPET = re.compile(r"^\s*--8<--")
+IMAGE = re.compile(r"^\s*!\[[^\]]*\]\([^)]*\)(\{[^}]*\})?\s*$")
+LINK = re.compile(r"\[([^\]]+)\]\([^)]*\)")
+HOTKEY = re.compile(r"\+\+([A-Za-z0-9_\-]+(?:\+[A-Za-z0-9_\-]+)*)\+\+")
+BOLD = re.compile(r"\*\*([^*]+?)\*\*")
+MENU_PATH = re.compile(r"\*([^*\n]*›[^*\n]*)\*")
+ADMONITION = re.compile(r'^!!!\s+(warning|danger|caution)\b(?:\s+"([^"]*)")?', re.IGNORECASE)
+START_FILE = re.compile(r"If you're starting here, open \[`([^`]+)`\]")
+DEFINITION_TERM = re.compile(r"^\*\*(.+?)\*\*\s*$")
+
+TROUBLESHOOTING_HEADINGS = (
+    "common problems",
+    "what can go wrong",
+    "when installation goes wrong",
+    "when bonsai shows",
+)
+EXCLUDED_HEADINGS = ("checkpoint", "next", "summary", "part 1 complete")
+
+
+@dataclass
+class Passage:
+    id: str
+    source: str
+    edition: str
+    commit: str
+    part: int
+    part_title: str
+    chapter: int
+    chapter_slug: str
+    chapter_title: str
+    section: str
+    section_slug: str
+    path: str
+    aspect: str
+    subjects: list[str]
+    content_type: str
+    difficulty: str
+    software: list[str]
+    taxonomy_version: str
+    setup: str
+    text: str
+    words: int
+    steps: int
+    starting_state: dict
+    risks: list[dict] = field(default_factory=list)
+    controls: list[str] = field(default_factory=list)
+    review: dict = field(default_factory=dict)
+
+
+def slug(text: str) -> str:
+    text = re.sub(r"\{[^}]*\}", "", text)
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-") or "section"
+
+
+def hotkey(match: re.Match) -> str:
+    return "+".join(part.capitalize() if len(part) > 1 else part.upper()
+                    for part in match.group(1).split("+"))
+
+
+def clean_line(line: str) -> str:
+    line = HOTKEY.sub(hotkey, line)
+    return LINK.sub(r"\1", line)
+
+
+def split_sections(markdown: str) -> tuple[str, str, list[tuple[str, list[str]]]]:
+    """The chapter title, the intro and each `##` section, ignoring headings in code."""
+    title = ""
+    intro: list[str] = []
+    sections: list[tuple[str, list[str]]] = []
+    in_code = False
+    for line in markdown.splitlines():
+        if FENCE.match(line):
+            in_code = not in_code
+        if not in_code:
+            if SNIPPET.match(line) or IMAGE.match(line):
+                continue
+            if line.startswith("# ") and not title:
+                title = line[2:].strip()
+                continue
+            if line.startswith("## "):
+                sections.append((line[3:].strip(), []))
+                continue
+        (sections[-1][1] if sections else intro).append(line)
+    return title, "\n".join(intro).strip(), sections
+
+
+def count_steps(lines: list[str]) -> int:
+    in_code = False
+    steps = 0
+    for line in lines:
+        if FENCE.match(line):
+            in_code = not in_code
+        elif not in_code and NUMBERED_STEP.match(line):
+            steps += 1
+    return steps
+
+
+def content_type(heading: str, steps: int, chapter: int) -> str:
+    lowered = re.sub(r"\{[^}]*\}", "", heading).strip().lower()
+    if lowered.startswith(EXCLUDED_HEADINGS):
+        return "type.excluded"
+    if lowered.startswith(TROUBLESHOOTING_HEADINGS):
+        return "type.troubleshooting"
+    if "in full" in lowered:
+        return "type.reference"
+    if lowered.startswith("concepts") or chapter == 1:
+        return "type.concept"
+    if steps:
+        return "type.procedure"
+    return "type.concept"
+
+
+def extract_controls(text: str) -> list[str]:
+    found: list[str] = []
+    for pattern in (MENU_PATH, BOLD):
+        for match in pattern.finditer(text):
+            value = match.group(1).strip()
+            if value and len(value.split()) <= 6 and value not in found:
+                found.append(value)
+    return found
+
+
+def extract_problems(lines: list[str]) -> list[str]:
+    """The problem titles of a Common problems section: its bold definition terms."""
+    return [m.group(1).strip() for line in lines if (m := DEFINITION_TERM.match(line))]
+
+
+def extract_warnings(lines: list[str]) -> list[str]:
+    warnings = []
+    for index, line in enumerate(lines):
+        match = ADMONITION.match(line)
+        if match:
+            following = next((l.strip() for l in lines[index + 1:] if l.strip()), "")
+            warnings.append((match.group(2) or following).strip())
+    return warnings
+
+
+def git_show(book: Path, commit: str, path: str) -> str:
+    return subprocess.run(
+        ["git", "-C", str(book), "show", f"{commit}:{path}"],
+        capture_output=True, check=True, text=True, encoding="utf-8",
+    ).stdout
+
+
+def chapter_files(book: Path, commit: str) -> list[str]:
+    listing = subprocess.run(
+        ["git", "-C", str(book), "ls-tree", "-r", "--name-only", commit, "docs"],
+        capture_output=True, check=True, text=True, encoding="utf-8",
+    ).stdout.split()
+    return sorted(path for path in listing if PART_DIR.match(path) or PART_INDEX.match(path))
+
+
+def curate_chapter(
+    source: Source, taxonomy: Taxonomy, path: str, markdown: str, part_title: str
+) -> list[Passage]:
+    match = PART_DIR.match(path)
+    part, chapter = int(match.group(1)), int(match.group(2))
+    chapter_slug = Path(path).stem
+    title, intro, sections = split_sections(markdown)
+    start = START_FILE.search(markdown)
+    start_file = start.group(1) if start else None
+
+    raw = [("Introduction", intro.splitlines(), True)] if intro else []
+    raw += [(heading, lines, False) for heading, lines in sections]
+    typed = [(heading, lines, is_intro,
+              "type.concept" if is_intro else content_type(heading, count_steps(lines), chapter))
+             for heading, lines, is_intro in raw]
+
+    risks = []
+    for heading, lines, _, kind in typed:
+        if kind == "type.troubleshooting":
+            ref = f"{source.id}/{source.edition}/{chapter_slug}/{slug(heading)}"
+            risks += [{"problem": clean_line(p), "from": ref} for p in extract_problems(lines)]
+
+    passages = []
+    earlier: list[str] = []
+    for heading, lines, is_intro, kind in typed:
+        text = "\n".join(clean_line(l) for l in lines).strip()
+        section_slug = "intro" if is_intro else slug(heading)
+        own_warnings = [{"problem": clean_line(w), "from": "this passage"} for w in extract_warnings(lines)]
+        passages.append(Passage(
+            id=f"{source.id}/{source.edition}/{chapter_slug}/{section_slug}",
+            source=source.id,
+            edition=source.edition,
+            commit=source.commit,
+            part=part,
+            part_title=part_title,
+            chapter=chapter,
+            chapter_slug=chapter_slug,
+            chapter_title=title,
+            section=re.sub(r"\{[^}]*\}", "", heading).strip(),
+            section_slug=section_slug,
+            path=path,
+            aspect=source.aspect(chapter),
+            subjects=list(source.subjects(chapter)),
+            content_type=kind,
+            difficulty=source.difficulty(part, chapter),
+            software=["software.bonsai"],
+            taxonomy_version=taxonomy.version,
+            setup=source.setup,
+            text=text,
+            words=len(re.findall(r"\w+", text)),
+            steps=count_steps(lines),
+            starting_state={"file": start_file, "after_sections": list(earlier), "status": "draft"},
+            risks=own_warnings + (risks if kind in ("type.procedure", "type.reference") else []),
+            controls=extract_controls(text) if kind != "type.excluded" else [],
+            review={"status": "auto", "check": ["aspect", "subjects", "content_type",
+                                                 "difficulty", "starting_state", "controls"]},
+        ))
+        if kind == "type.procedure":
+            earlier.append(passages[-1].section)
+    return passages
+
+
+def curate_source(book: Path, taxonomy: Taxonomy, source_id: str) -> list[Passage]:
+    source = taxonomy.sources[source_id]
+    files = chapter_files(book, source.commit)
+    part_titles = {}
+    for path in files:
+        index = PART_INDEX.match(path)
+        if index:
+            title, _, _ = split_sections(git_show(book, source.commit, path))
+            part_titles[int(index.group(1))] = title
+    passages: list[Passage] = []
+    for path in files:
+        match = PART_DIR.match(path)
+        if not match or int(match.group(2)) in source.excluded_chapters:
+            continue
+        part = int(match.group(1))
+        passages += curate_chapter(
+            source, taxonomy, path, git_show(book, source.commit, path), part_titles.get(part, "")
+        )
+    ids = Counter(p.id for p in passages)
+    duplicates = [i for i, n in ids.items() if n > 1]
+    if duplicates:
+        raise ValueError(f"duplicate passage IDs: {duplicates[:5]}")
+    return passages
+
+
+def summarize(passages: list[Passage], taxonomy: Taxonomy, projection: str) -> dict:
+    kept = [p for p in passages if p.content_type != "type.excluded"]
+    by_aspect: dict[str, Counter] = {a: Counter() for a in taxonomy.aspects}
+    for p in kept:
+        by_aspect[p.aspect][p.content_type] += 1
+    by_category: Counter = Counter()
+    for p in kept:
+        if p.content_type == "type.procedure":
+            by_category[taxonomy.project(projection, p.aspect)] += 1
+    return {
+        "taxonomy_version": taxonomy.version,
+        "taxonomy_sha256": taxonomy.sha256,
+        "source": passages[0].source if passages else None,
+        "edition": passages[0].edition if passages else None,
+        "commit": passages[0].commit if passages else None,
+        "passages": len(passages),
+        "curated": len(kept),
+        "excluded": len(passages) - len(kept),
+        "words": sum(p.words for p in kept),
+        "by_aspect": {a: dict(c) for a, c in by_aspect.items()},
+        "by_difficulty": dict(Counter(p.difficulty for p in kept)),
+        f"procedures_by_{projection}_category": dict(by_category),
+        "review": dict(Counter(p.review["status"] for p in passages)),
+    }
+
+
+NOTICE = """# Curated passages: notice
+
+The text in `passages.jsonl` is taken from *Bonsai BIM for Blender* ({repository}),
+edition {edition}, commit `{commit}`. Copyright 2026 Chad Josewski and contributors.
+Licence: {licence}. The passages are cut into sections and lightly cleaned (image lines
+and snippet includes removed, links reduced to their text, hotkeys written out); the
+wording is unchanged.
+"""
+
+REVIEW_COLUMNS = ["id", "chapter", "section", "content_type", "aspect", "subjects",
+                  "difficulty", "steps", "words", "starting_file", "controls"]
+
+
+def write_curation(passages: list[Passage], summary: dict, source: Source, out: Path) -> None:
+    out.mkdir(parents=True, exist_ok=True)
+    with (out / "passages.jsonl").open("w", encoding="utf-8", newline="\n") as handle:
+        for passage in passages:
+            handle.write(json.dumps(asdict(passage), ensure_ascii=False) + "\n")
+    with (out / "review.csv").open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(REVIEW_COLUMNS)
+        for p in passages:
+            writer.writerow([p.id, p.chapter, p.section, p.content_type, p.aspect,
+                             " ".join(p.subjects), p.difficulty, p.steps, p.words,
+                             p.starting_state.get("file") or "", len(p.controls)])
+    (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    (out / "NOTICE.md").write_text(
+        NOTICE.format(repository=source.repository, edition=source.edition,
+                      commit=source.commit, licence=source.licence),
+        encoding="utf-8",
+    )

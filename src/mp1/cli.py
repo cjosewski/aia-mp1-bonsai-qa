@@ -290,6 +290,25 @@ def _cmd_analyze(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_curate(args: argparse.Namespace) -> int:
+    from .curate import curate_source, summarize, write_curation
+    from .taxonomy import load_taxonomy
+
+    taxonomy = load_taxonomy(args.taxonomy)
+    source = taxonomy.sources[args.source]
+    passages = curate_source(args.book, taxonomy, args.source)
+    out = args.out or Path("curation") / f"{source.id}-{source.edition}"
+    summary = summarize(passages, taxonomy, args.projection)
+    write_curation(passages, summary, source, out)
+    print(json.dumps({k: summary[k] for k in ("passages", "curated", "excluded", "words")}))
+    for aspect, counts in summary["by_aspect"].items():
+        print(f"{aspect}\t" + "  ".join(f"{k.split('.', 1)[1]}={v}" for k, v in sorted(counts.items())))
+    print(f"procedures by {args.projection} category: "
+          + json.dumps(summary[f"procedures_by_{args.projection}_category"]))
+    print(f"wrote {len(passages)} passages to {out}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="mp1", description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -312,6 +331,16 @@ def build_parser() -> argparse.ArgumentParser:
     manual.add_argument("--context-words", type=int, default=DEFAULT_CONTEXT_WORDS)
     manual.add_argument("--list", action="store_true", help="print every task-like section")
     manual.set_defaults(handler=_cmd_manual_sections)
+
+    curate = commands.add_parser(
+        "curate", help="cut a book edition into passages labeled from the taxonomy (first pass)"
+    )
+    curate.add_argument("--book", type=Path, required=True, help="the book's git checkout")
+    curate.add_argument("--taxonomy", type=Path, default=Path("config/taxonomy.toml"))
+    curate.add_argument("--source", default="bonsai-book")
+    curate.add_argument("--projection", default="mp1-v1")
+    curate.add_argument("--out", type=Path, help="default: curation/<source>-<edition>")
+    curate.set_defaults(handler=_cmd_curate)
 
     generate = commands.add_parser("generate", help="Step 1: generate items")
     generate.add_argument("--config", type=Path, default=Path("config.toml"))

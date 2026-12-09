@@ -1,0 +1,154 @@
+import json
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from mp1.curate import (
+    clean_line,
+    content_type,
+    count_steps,
+    curate_source,
+    split_sections,
+    summarize,
+    write_curation,
+)
+from mp1.taxonomy import TaxonomyError, load_taxonomy
+
+ROOT = Path(__file__).resolve().parents[1]
+
+CHAPTER = """# 12. Walls
+
+--8<-- "tested-on.md"
+
+Walls are where most models start.
+
+## Concepts
+
+A wall type holds its layers.
+
+## Draw the walls
+
+If you're starting here, open [`11-libraries.ifc`](https://example.org/11-libraries.ifc).
+
+![Screenshot](images/x.png){ width="600" }
+
+1. With the **Wall Tool** active, open *Properties › Geometry and Materials*.
+2. Press ++shift+a++ and draw.
+
+!!! warning "Undo is limited"
+    Undo may not restore IFC data.
+
+```python
+## not a heading
+1. not a step
+```
+
+## The Wall Tool in full
+
+**Height** sets the wall height.
+
+## Common problems
+
+**The walls are outside the grid.**
+: You drew clockwise.
+
+## Checkpoint
+
+Done.
+"""
+
+
+def test_taxonomy_loads_and_projects_every_aspect():
+    taxonomy = load_taxonomy(ROOT / "config" / "taxonomy.toml")
+    assert taxonomy.version == "taxonomy-v1"
+    assert len(taxonomy.aspects) == 6
+    assert taxonomy.project("mp1-v1", "aspect.visualization") == "documentation_visualization"
+    source = taxonomy.sources["bonsai-book"]
+    assert source.aspect(46) == "aspect.visualization"
+    assert source.difficulty(8, 46) == "level.advanced"
+    assert source.difficulty(1, 2) == "level.core"
+    assert all(s in taxonomy.subjects for ch in source.subjects_by_chapter
+               for s in source.subjects(ch))
+
+
+def test_taxonomy_rejects_an_unknown_id(tmp_path):
+    text = (ROOT / "config" / "taxonomy.toml").read_text(encoding="utf-8")
+    bad = tmp_path / "taxonomy.toml"
+    bad.write_text(text.replace('46 = "visualization"', '46 = "rendering"'), encoding="utf-8")
+    with pytest.raises(TaxonomyError):
+        load_taxonomy(bad)
+
+
+def test_split_sections_skips_code_headings_images_and_snippets():
+    title, intro, sections = split_sections(CHAPTER)
+    assert title == "12. Walls"
+    assert intro == "Walls are where most models start."
+    assert [h for h, _ in sections] == [
+        "Concepts", "Draw the walls", "The Wall Tool in full", "Common problems", "Checkpoint"]
+    draw = dict(sections)["Draw the walls"]
+    assert not any("Screenshot" in line for line in draw)
+    assert count_steps(draw) == 2
+
+
+def test_content_type_follows_the_headings():
+    assert content_type("Common problems", 0, 12) == "type.troubleshooting"
+    assert content_type("The Wall Tool in full", 0, 12) == "type.reference"
+    assert content_type("Checkpoint", 0, 12) == "type.excluded"
+    assert content_type("Concepts", 0, 12) == "type.concept"
+    assert content_type("Draw the walls", 2, 12) == "type.procedure"
+    assert content_type("Saving: IFC vs .blend { #saving }", 0, 6) == "type.concept"
+    assert content_type("Which IFC version?", 3, 1) == "type.concept"
+
+
+def test_clean_line_writes_out_hotkeys_and_drops_link_targets():
+    assert clean_line("Press ++ctrl+z++ in [Chapter 8](../08.md).") == "Press Ctrl+Z in Chapter 8."
+
+
+@pytest.fixture
+def book(tmp_path):
+    repo = tmp_path / "book"
+    chapter = repo / "docs" / "part-3-building-elements" / "12-walls.md"
+    chapter.parent.mkdir(parents=True)
+    chapter.write_text(CHAPTER, encoding="utf-8")
+    (chapter.parent / "index.md").write_text("# Part 3 · Building elements\n", encoding="utf-8")
+    for args in (["init", "-q"], ["add", "."],
+                 ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "x"]):
+        subprocess.run(["git", "-C", str(repo), *args], check=True)
+    commit = subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"],
+                            capture_output=True, text=True, check=True).stdout.strip()
+    return repo, commit
+
+
+def test_curate_source_labels_a_chapter(book, tmp_path):
+    repo, commit = book
+    text = (ROOT / "config" / "taxonomy.toml").read_text(encoding="utf-8")
+    pinned = tmp_path / "taxonomy.toml"
+    pinned.write_text(text.replace('commit = "bbc6d4c"', f'commit = "{commit}"'), encoding="utf-8")
+    taxonomy = load_taxonomy(pinned)
+    passages = curate_source(repo, taxonomy, "bonsai-book")
+    by_slug = {p.section_slug: p for p in passages}
+    assert list(by_slug) == ["intro", "concepts", "draw-the-walls", "the-wall-tool-in-full",
+                             "common-problems", "checkpoint"]
+    draw = by_slug["draw-the-walls"]
+    assert draw.id == "bonsai-book/v1/12-walls/draw-the-walls"
+    assert draw.part_title == "Part 3 · Building elements"
+    assert (draw.aspect, draw.content_type, draw.difficulty) == (
+        "aspect.modeling", "type.procedure", "level.intermediate")
+    assert draw.subjects == ["subject.elements.walls"]
+    assert draw.starting_state["file"] == "11-libraries.ifc"
+    assert "Wall Tool" in draw.controls
+    assert "Properties › Geometry and Materials" in draw.controls
+    assert "Shift+A" in draw.text and "++" not in draw.text
+    problems = [r["problem"] for r in draw.risks]
+    assert "Undo is limited" in problems
+    assert "The walls are outside the grid." in problems
+    assert by_slug["checkpoint"].content_type == "type.excluded"
+
+    summary = summarize(passages, taxonomy, "mp1-v1")
+    assert summary["procedures_by_mp1-v1_category"] == {"modeling": 1}
+    out = tmp_path / "out"
+    write_curation(passages, summary, taxonomy.sources["bonsai-book"], out)
+    rows = [json.loads(line) for line in (out / "passages.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert len(rows) == len(passages)
+    assert (out / "review.csv").exists() and (out / "NOTICE.md").exists()
