@@ -16,6 +16,8 @@ carried out. The calibration target and the improvement targets were **not met**
 Results section says by how much, and why.
 [`docs/MP1-SUMMARY.md`](docs/MP1-SUMMARY.md) summarises the process, what was changed,
 what worked, what did not, and the results.
+[`docs/REQUIREMENTS-CHECK.md`](docs/REQUIREMENTS-CHECK.md) checks each item of the course's final
+checklist against this repository, with evidence and what the redo must do.
 
 | Step | What it does | State |
 | --- | --- | --- |
