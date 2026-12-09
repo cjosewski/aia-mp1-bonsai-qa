@@ -106,6 +106,12 @@ it. They are the first requirements for the retrieval work that follows this pro
    [Bonsai book](https://github.com/cjosewski/bonsai-book), is a candidate source for
    the retrieval work.
 
+**Instructor review, December 9, 2026.** The instructor's diagnosis is that the root
+problem is the data. A whole documentation manual was used as the data set without
+curation or proper ingestion, and that approach will in all probability fail, however
+the prompts are tuned. Limits 3, 5 and 7 are symptoms of it. See
+[`docs/MP1-SUMMARY.md`](docs/MP1-SUMMARY.md).
+
 ## What is in this repository
 
 | Path | Contents |

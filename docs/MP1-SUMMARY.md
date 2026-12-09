@@ -252,7 +252,22 @@ patched, and they are the first requirements for the RAG project:
 - **Prompting has a ceiling when evidence is missing.** Past a point, the fix is
   retrieval: getting the right text in front of the model.
 
-## Still open
+## Instructor review, December 9, 2026
 
-The instructor reviews this project in the live project review session on December 9,
-2026, and may suggest approaches not tried here.
+The instructor reviewed the project in the live project review session. His diagnosis is
+that the core problem is the data: the project used a whole documentation manual as its
+data set instead of a curated one. A manual used as it stands, without curation and
+proper ingestion, will in all probability fail, however the prompts and the judge are
+tuned.
+
+That fits what the experiments showed:
+- Sixteen judge versions and two generator rounds hit ceilings set by the evidence, not
+  by the wording.
+- The sections were cut mechanically from pages.
+- Context stopped at 600 words.
+- Coverage across categories was uneven.
+
+The lesson for the projects that follow is to curate and ingest the data first, before
+generating or judging anything. That means choosing and cleaning the passages, making
+each one self-contained with what it depends on, and balancing coverage across the
+categories.
