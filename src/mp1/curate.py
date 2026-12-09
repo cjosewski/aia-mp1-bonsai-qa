@@ -212,6 +212,7 @@ class Overrides:
     start_by_chapter: dict[int, str] = field(default_factory=dict)
     drop_risks: dict[str, set[str]] = field(default_factory=dict)
     problems: dict[str, list[str]] = field(default_factory=dict)
+    subjects_add: dict[str, list[str]] = field(default_factory=dict)
 
 
 def load_overrides(path: Path | None) -> Overrides:
@@ -228,6 +229,7 @@ def load_overrides(path: Path | None) -> Overrides:
                           data.get("starting_state", {}).get("chapters", {}).items()},
         drop_risks={rule["from"]: set(rule["problems"]) for rule in data.get("drop_risk", [])},
         problems={k: list(v) for k, v in data.get("problems", {}).items()},
+        subjects_add={k: list(v) for k, v in data.get("subjects_add", {}).items()},
     )
 
 
@@ -359,6 +361,18 @@ def apply_risk_drops(passages: list[Passage], overrides: Overrides) -> None:
                    if r["problem"] not in overrides.drop_risks.get(r["from"], set())]
 
 
+def apply_subjects(passages: list[Passage], overrides: Overrides, taxonomy: Taxonomy) -> None:
+    """Add the reviewed extra subjects; every one must be a subject the taxonomy defines."""
+    for p in passages:
+        for subject in overrides.subjects_add.get(p.id, []):
+            if subject not in taxonomy.subjects:
+                raise ValueError(f"{p.id}: unknown subject {subject}")
+            if subject not in p.subjects:
+                p.subjects.append(subject)
+        if p.id in overrides.subjects_add:
+            p.review.setdefault("reviewed", {})["subjects"] = overrides.date
+
+
 def apply_attachments(passages: list[Passage], overrides: Overrides) -> None:
     """Attach a reviewed passage's text, as starting state or risks, to the passages it governs."""
     by_id = {p.id: p for p in passages}
@@ -402,9 +416,11 @@ def curate_source(
             source, taxonomy, path, git_show(book, source.commit, path), part_titles.get(part, ""),
             overrides,
         )
-    unknown = (set(overrides.content_type) | set(overrides.problems)) - {p.id for p in passages}
+    unknown = (set(overrides.content_type) | set(overrides.problems)
+               | set(overrides.subjects_add)) - {p.id for p in passages}
     if unknown:
         raise ValueError(f"overrides refer to unknown passages: {sorted(unknown)[:5]}")
+    apply_subjects(passages, overrides, taxonomy)
     apply_attachments(passages, overrides)
     apply_risk_drops(passages, overrides)
     apply_starting_states(passages, overrides)
