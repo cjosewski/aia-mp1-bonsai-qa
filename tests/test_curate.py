@@ -352,3 +352,21 @@ def test_attach_except_subchapters():
                                "except_subchapters": ["19.1"]}])
     apply_attachments([avoid, walls, arrays], rules)
     assert walls.risks and not arrays.risks
+
+
+def test_curation_notes_carry_every_panel_reference_in_full():
+    from mp1.curate import Passage, passage_context
+
+    def passage(section, words, kind="type.reference"):
+        return Passage(id=section, source="b", edition="v1.3", commit="c", part=3, part_title="",
+                       chapter=12, chapter_slug="12-walls", chapter_title="", section=section,
+                       section_slug=section, path="", aspect="aspect.modeling", subjects=[],
+                       content_type=kind, difficulty="level.intermediate", software=[],
+                       taxonomy_version="t", setup="", text=" ".join(["word"] * words) + " END",
+                       words=words + 1, steps=0, starting_state={"file": "12-walls.ifc"})
+
+    task = passage("draw", 50, "type.procedure")
+    references = [passage("panel-a", 700), passage("panel-b", 900)]
+    context = passage_context(task, references)
+    assert context.count(" END") == 2 and "…" not in context
+    assert context.startswith("Starting state: Open `12-walls.ifc`.")

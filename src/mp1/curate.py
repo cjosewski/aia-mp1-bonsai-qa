@@ -527,7 +527,6 @@ def write_curation(passages: list[Passage], summary: dict, source: Source, out: 
     )
 
 
-CONTEXT_WORDS = 600
 GENERATION_TYPES = ("type.procedure", "type.troubleshooting")
 
 
@@ -544,16 +543,13 @@ def _starting_state_text(state: dict) -> str:
     return " ".join(lines)
 
 
-def _clip(text: str, words: int) -> str:
-    found = text.split()
-    return text if len(found) <= words else " ".join(found[:words]) + " …"
-
-
 def passage_context(passage: Passage, chapter_references: list[Passage]) -> str:
     """What the curation adds to a passage, written out as its evidence context.
 
-    The starting state, the risks named for it and, while the word budget lasts, the
-    chapter's panel references (exact control names for D3).
+    The starting state, the risks named for it and every panel reference of its chapter or
+    sub-chapter, in full (exact control names for D3). Nothing is cut: a reference cut short
+    is a half-statement, and the generator, the judge and the reviewer must all see the same
+    complete source (Chad, 2026-12-10). The largest such context is about 4,500 words.
     """
     parts = []
     state = _starting_state_text(passage.starting_state)
@@ -565,13 +561,8 @@ def passage_context(passage: Passage, chapter_references: list[Passage]) -> str:
             if risk["problem"] not in seen:
                 seen.append(risk["problem"])
         parts.append("Risks named in the book for this task:\n" + "\n".join(f"- {r}" for r in seen))
-    budget = CONTEXT_WORDS - sum(len(part.split()) for part in parts)
     for reference in chapter_references:
-        if budget <= 40:
-            break
-        block = f"{reference.section} (panel reference):\n{_clip(reference.text, budget)}"
-        parts.append(block)
-        budget -= len(block.split())
+        parts.append(f"{reference.section} (panel reference):\n{reference.text}")
     return "\n\n".join(parts)
 
 

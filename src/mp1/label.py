@@ -127,14 +127,20 @@ def render_item(row: dict, section: Section, category_name: str, position: str, 
     )
 
 
+def _context_name(section: Section) -> str:
+    """Curated book sections carry curation notes; docs-page sections carry page context."""
+    return "curation notes" if section.aspect else "page context"
+
+
 def render_section(section: Section, width: int) -> str:
     rule = "-" * width
     context_words = len(section.context.split())
+    name = _context_name(section)
     note = (
-        f"Page context: {context_words} words, part of the source for D2 to D6 (D1 uses the "
-        "section alone). Type c at any prompt to read it again."
+        f"{name.capitalize()}: {context_words} words, part of the source for D2 to D6 (D1 uses "
+        "the section alone). Type c at any prompt to read them again."
         if context_words
-        else "This section has no page context."
+        else f"This section has no {name}."
     )
     return "\n".join(
         [
@@ -151,10 +157,13 @@ def render_section(section: Section, width: int) -> str:
 
 def render_context(section: Section, width: int) -> str:
     rule = "-" * width
+    name = _context_name(section)
     if not section.context:
-        return "\nThis section has no page context."
+        return f"\nThis section has no {name}."
     words = len(section.context.split())
-    heading = f"PAGE CONTEXT ({words} words): the rest of the page, source for D2 to D6"
+    what = ("its starting state, the book's risks for it and the chapter's panel references"
+            if section.aspect else "the rest of the page")
+    heading = f"{name.upper()} ({words} words): {what}, source for D2 to D6"
     return "\n".join(["", rule, heading, rule, _wrap(section.context, width)])
 
 
