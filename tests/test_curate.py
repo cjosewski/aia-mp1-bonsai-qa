@@ -203,7 +203,7 @@ def test_v13_folder_chapters_keep_ids_and_add_subchapters(tmp_path):
     text = (ROOT / "config" / "taxonomy.toml").read_text(encoding="utf-8")
     pinned = tmp_path / "taxonomy.toml"
     text = text.replace('commit = "7d3c832"', f'commit = "{commit}"').replace(
-        "[source.aspect_by_subchapter]  # empty until Chad reviews the sub-chapters",
+        "[source.aspect_by_subchapter]  # approved by Chad on 2026-12-10; the rest take their chapter's",
         '[source.aspect_by_subchapter]\n"12.1" = "coordination_files"')
     pinned.write_text(text, encoding="utf-8")
     taxonomy = load_taxonomy(pinned)
@@ -331,3 +331,24 @@ def test_analysis_segments_by_taxonomy_and_prompt_version():
     table = by_prompt_version(metrics, "judge_v20")
     assert table["generator_v1"]["human"] == {"overall_pass_rate": 0.0}
     assert table["generator_v6"]["judge_v20"] == {"n": 3}
+
+
+def test_attach_except_subchapters():
+    from mp1.curate import Overrides, Passage, apply_attachments
+
+    def passage(pid, chapter, sub, kind, text=""):
+        return Passage(id=pid, source="b", edition="v1.3", commit="c", part=3, part_title="",
+                       chapter=chapter, chapter_slug=pid, chapter_title="", section=pid,
+                       section_slug=pid, path="", aspect="aspect.modeling", subjects=[],
+                       content_type=kind, difficulty="level.intermediate", software=[],
+                       taxonomy_version="t", setup="", text=text, words=0, steps=0,
+                       starting_state={}, subchapter=sub)
+
+    avoid = passage("avoid", 4, 0, "type.concept", "- Modifiers (Array, Boolean).")
+    walls = passage("walls", 12, 1, "type.procedure")
+    arrays = passage("arrays", 19, 1, "type.procedure")
+    rules = Overrides(attach=[{"from": "avoid", "field": "risks", "aspect": "aspect.modeling",
+                               "content_type": "type.procedure",
+                               "except_subchapters": ["19.1"]}])
+    apply_attachments([avoid, walls, arrays], rules)
+    assert walls.risks and not arrays.risks

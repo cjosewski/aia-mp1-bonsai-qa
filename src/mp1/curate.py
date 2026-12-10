@@ -419,6 +419,7 @@ def apply_attachments(passages: list[Passage], overrides: Overrides) -> None:
                    and p.chapter == rule.get("chapter", p.chapter)
                    # a rule naming a chapter covers its own file, not its sub-chapters
                    and ("chapter" not in rule or p.subchapter == rule.get("subchapter", 0))
+                   and f"{p.chapter}.{p.subchapter}" not in rule.get("except_subchapters", [])
                    and p.aspect == rule.get("aspect", p.aspect)]
         for target in targets:
             if rule["field"] == "starting_state":

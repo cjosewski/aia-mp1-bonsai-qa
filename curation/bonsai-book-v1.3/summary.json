@@ -1,6 +1,6 @@
 {
   "taxonomy_version": "taxonomy-v1",
-  "taxonomy_sha256": "253ccd3c67755ea42931858ea5a3f99c3fa5482676f74dd74a95a09fa698aa48",
+  "taxonomy_sha256": "25157763150074d9d3a379aa66d7825330757f32d5c1e92cecb6c67c4408a374",
   "source": "bonsai-book",
   "edition": "v1.3",
   "commit": "7d3c832",
@@ -10,32 +10,32 @@
   "words": 105280,
   "by_aspect": {
     "aspect.setup_interface": {
-      "type.concept": 46,
-      "type.procedure": 48,
-      "type.troubleshooting": 13,
-      "type.reference": 17
+      "type.concept": 40,
+      "type.procedure": 44,
+      "type.reference": 19,
+      "type.troubleshooting": 12
     },
     "aspect.modeling": {
-      "type.concept": 44,
-      "type.procedure": 43,
-      "type.troubleshooting": 14,
-      "type.reference": 13
+      "type.concept": 39,
+      "type.procedure": 45,
+      "type.reference": 18,
+      "type.troubleshooting": 14
     },
     "aspect.ifc_data_materials": {
-      "type.concept": 24,
+      "type.concept": 22,
       "type.reference": 9,
-      "type.procedure": 26,
+      "type.procedure": 28,
       "type.troubleshooting": 7
     },
     "aspect.documentation_analysis": {
       "type.concept": 38,
-      "type.procedure": 48,
-      "type.troubleshooting": 13,
+      "type.procedure": 54,
+      "type.troubleshooting": 14,
       "type.reference": 12
     },
     "aspect.coordination_files": {
-      "type.concept": 34,
-      "type.procedure": 39,
+      "type.concept": 32,
+      "type.procedure": 41,
       "type.troubleshooting": 12,
       "type.reference": 9
     },
@@ -51,14 +51,14 @@
     "level.advanced": 37
   },
   "procedures_by_mp1-v1_category": {
-    "setup_interface": 48,
-    "coordination_files": 39,
-    "modeling": 43,
-    "ifc_data_materials": 26,
-    "documentation_visualization": 55
+    "setup_interface": 44,
+    "coordination_files": 41,
+    "modeling": 45,
+    "ifc_data_materials": 28,
+    "documentation_visualization": 61
   },
   "review": {
-    "auto": 528,
-    "partly reviewed": 80
+    "auto": 512,
+    "partly reviewed": 96
   }
 }

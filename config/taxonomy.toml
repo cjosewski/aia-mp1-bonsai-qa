@@ -223,14 +223,17 @@ excluded_pages = ["appendices/upstream-errata.md", "appendices/further-resources
 # them became folders with sub-chapters (`index.md` keeps the chapter's passage IDs).
 # It takes every map above; a sub-chapter takes its chapter's aspect unless
 # aspect_by_subchapter maps it ("35.1" = suffix). The new "Studio in full" part is not
-# read: it is panel-by-panel reference outside the chapters, like the generated Reference.
+# read: it is panel-by-panel reference outside the chapters, like the generated Reference
+# (Chad, 2026-12-10). Open item: consider it for the chatbot's retrieval (MP2/chunking).
 [[source]]
 extends = "bonsai-book"
 id = "bonsai-book"
 edition = "v1.3"
 commit = "7d3c832"
 
-[source.aspect_by_subchapter]  # empty until Chad reviews the sub-chapters
+[source.aspect_by_subchapter]  # approved by Chad on 2026-12-10; the rest take their chapter's
+"8.1" = "modeling"                  # assemblies and nesting: building elements
+"35.1" = "documentation_analysis"   # solar access: a sun and shadow study
 
 # v2 (not yet a source): Book 1 (Core) keeps the v1 defaults above, Book 2 defaults to
 # intermediate and Book 3 to advanced.
