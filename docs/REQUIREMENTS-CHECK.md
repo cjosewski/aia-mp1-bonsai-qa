@@ -23,7 +23,7 @@ The items are paraphrased; the course brief has the exact wording.
 
 | Item | First run | Evidence | Redo |
 | --- | --- | --- | --- |
-| At least 50 Q&A pairs per run, without crashing | Met: 80 slots per run | `results/*/generation_summary.json` | Keep |
+| A data set of 100 Q&A pairs per run, without crashing (Chad's reading of the instructions, 2026-12-10; this check first read it as at least 50) | **Redo:** the first runs generated 80 slots. `book-baseline-002` extends to 120 slots and gate-v2 keeps exactly 100, 20 per category | `results/*/generation_summary.json`, `gate_report.json` | Every run from `book-baseline-002` on keeps 100 |
 | All 7 fields on every item | Met | `QAItem` in `src/mp1/schemas.py` | Keep |
 | At least 95% pass Pydantic validation | Met: 99–100% on the first attempt | `generation_summary.json` | Keep |
 | All 5 categories represented | Met: 16 slots each | `results/*/plan.json`, `gate_report.json` | Categories come from the curated book (see Categorization below) |
@@ -37,7 +37,7 @@ The items are paraphrased; the course brief has the exact wording.
 | Per-dimension pre-checks on all 6 dimensions; failures dropped | Met: D1 to D6 checks | `config/gate.toml`, `gate.jsonl` | Retune the thresholds to the book's text, as a new gate version |
 | Deduplication, with the count removed reported | Met | `gate_report.json` | Keep |
 | Category distribution computed | Met | `gate_report.json`, `visualizations/category_distribution.png` | Keep |
-| Each category at least 20% (benchmark-aligned, within tolerance); otherwise iterate and regenerate | Met: 20% each | `gate_report.json` | The 20% reference stands. If the gate fails it, regenerate rather than continue |
+| Each category at least 20% (benchmark-aligned, within tolerance); otherwise iterate and regenerate | Met: 20% each of the generated set. gate-v1 kept down to 18%; gate-v2 keeps exactly 20% of the kept set too | `gate_report.json` | The 20% reference stands. If the gate fails it, regenerate rather than continue |
 | Gate pass rate and drop counts per check reported | Met | `gate_report.json` | Keep |
 | Only items that clear the gate go to labeling and judging | Met | `retained.jsonl` | Keep |
 

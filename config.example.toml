@@ -23,6 +23,10 @@ mode = "json"
 max_attempts = 2
 
 [run]
+# The curated book runs (book-baseline-002 on): 24 per category, gated by gate-v2 to
+# exactly 100 items. The earlier runs used 16 and gate-v1.
+# per_category = 24
+# gate_path = "config/gate_v2.toml"
 per_category = 16
 seed = 20261204
 # Section packs, one per reference source. The docs pack is built by `mp1 sections`.

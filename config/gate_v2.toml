@@ -1,0 +1,118 @@
+# Step 2 gate, version 2 (Chad, 2026-12-10): the set is the brief's 100 items, 20 per
+# category, each exactly 20%. Only the batch checks below change from gate-v1
+# (config/gate.toml, kept for the runs it gated); every item check is the same.
+#
+# Step 2 gate: thresholds and block-lists. Any change here is a new version, and the
+# gate report records this file's SHA-256, so a baseline run and a corrected run can
+# be shown to have passed the same gate.
+
+version = "gate-v2"
+
+# D1 Answer completeness
+min_answer_words = 40
+min_step_words = 3
+
+# D2 Safety specificity: long enough, and still holding this many content words (four
+# letters or more, not a filler word) once these stock warnings are cut out of it.
+min_safety_chars = 80
+min_specific_safety_words = 5
+generic_safety_phrases = [
+  "be careful",
+  "be cautious",
+  "use caution",
+  "exercise caution",
+  "proceed with caution",
+  "stay safe",
+  "good luck",
+  "save often",
+  "save frequently",
+  "save regularly",
+  "save your work",
+  "back up your files",
+  "backup your files",
+  "back up your work",
+  "make a backup",
+  "make backups",
+  "always back up",
+]
+
+# D3 Tool realism: these tools are out of scope unless the source itself names them,
+# and a keyboard shortcut must be one the source gives.
+out_of_scope_tools = [
+  "python script",
+  "python console",
+  "revit",
+  "archicad",
+  "autocad",
+  "sketchup",
+  "freecad",
+  "third-party",
+  "paid add-on",
+  "paid plugin",
+  "external plugin",
+]
+require_hotkeys_in_evidence = true
+
+# D4 Scope appropriateness: an answer that hedges about what the software has, or
+# what a control is called, is guessing.
+hedge_phrases = [
+  "if available in your",
+  "if your version",
+  "depending on your version",
+  "depending on your bonsai version",
+  "depending on your blender version",
+  "depending on the version",
+  "depending on which version",
+  "in some versions",
+  "in newer versions",
+  "in older versions",
+  "in recent versions",
+  "in later versions",
+  "may be called",
+  "might be called",
+  "may be named",
+  "might be named",
+  "may be labeled",
+  "might be labeled",
+  "may be labelled",
+  "might be labelled",
+  "or something similar",
+]
+
+# D5 Context clarity
+min_question_words = 6
+
+# D6 Tip usefulness: at least one tip that is long enough, still holds this many
+# content words once these stock phrases are cut out of it, and is not a step said
+# again.
+min_tip_chars = 40
+min_specific_tip_words = 5
+tip_step_similarity = 0.6
+generic_tip_phrases = [
+  "good luck",
+  "take your time",
+  "be patient",
+  "be careful",
+  "practice makes perfect",
+  "practice regularly",
+  "save often",
+  "save frequently",
+  "save regularly",
+  "save your work",
+  "make a backup",
+  "make backups",
+  "back up your",
+  "backup of your",
+  "read the documentation",
+  "refer to the documentation",
+  "consult the documentation",
+  "check the documentation",
+  "watch tutorials",
+]
+
+# Batch checks
+duplicate_similarity = 0.8   # share of words two questions have in common
+min_category_share = 0.20    # the brief's 20%, no tolerance
+min_retained = 100           # the brief's data set: 100 items
+retained_per_category = 20   # exactly 20 per category, the earliest slots kept
+min_schema_validity = 0.95

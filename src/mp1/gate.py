@@ -85,6 +85,9 @@ class GateConfig(BaseModel):
     # Each category's share of the set: the 20% target with a small tolerance.
     min_category_share: float = Field(default=0.18, gt=0, lt=1)
     min_retained: int = 50
+    # gate-v2: keep exactly this many per category (the earliest slots), so the set is the
+    # brief's size with every category at an equal share. None keeps every balanced item.
+    retained_per_category: int | None = Field(default=None, ge=1)
     min_schema_validity: float = 0.95
 
 
@@ -264,6 +267,15 @@ def balance_targets(counts: dict[str, int], min_share: float) -> dict[str, int]:
     return targets
 
 
+def retained_targets(counts: dict[str, int], config: GateConfig) -> dict[str, int]:
+    """How many of each category's unique items to keep: balanced, then capped at
+    retained_per_category when the gate sets one (gate-v2)."""
+    targets = balance_targets(counts, config.min_category_share)
+    if config.retained_per_category is not None:
+        targets = {c: min(n, config.retained_per_category) for c, n in targets.items()}
+    return targets
+
+
 def top_up_needed(counts: dict[str, int], min_retained: int) -> dict[str, int]:
     """Extra kept items each category needs before the set can reach min_retained.
 
@@ -332,7 +344,7 @@ def run_gate(
     unique = [r for r in passed if r.duplicate_of is None]
 
     kept = count(unique)
-    targets = balance_targets(kept, config.min_category_share)
+    targets = retained_targets(kept, config)
     for category in category_ids:
         mine = [r for r in unique if r.category == category]
         for record in mine[targets[category] :]:  # the latest slots go first
@@ -381,6 +393,7 @@ def run_gate(
         "retained": len(retained),
         "gate_pass_rate": round(len(retained) / slots, 4) if slots else 0.0,
         "min_retained": config.min_retained,
+        "retained_per_category": config.retained_per_category,
         "retained_pass": len(retained) >= config.min_retained,
         "category_counts": {
             "generated": generated_counts,

@@ -300,3 +300,31 @@ def test_gate_refuses_a_section_it_has_no_evidence_for(pack, tmp_path):
     write_run(run_dir, sections, [("modeling", "guides/door#removed", DOOR_ITEM)])
     with pytest.raises(KeyError, match="not in the packs"):
         run_gate(run_dir, sections, categories, small_batch(), GATE_SHA)
+
+
+def test_gate_v2_config_changes_only_the_batch_checks():
+    import tomllib
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    v1 = tomllib.loads((root / "config" / "gate.toml").read_text(encoding="utf-8"))
+    v2 = tomllib.loads((root / "config" / "gate_v2.toml").read_text(encoding="utf-8"))
+    changed = {k for k in v1.keys() | v2.keys() if v1.get(k) != v2.get(k)}
+    assert changed == {"version", "min_category_share", "min_retained", "retained_per_category"}
+    assert (v2["min_category_share"], v2["min_retained"], v2["retained_per_category"]) == (
+        0.20, 100, 20)
+
+
+def test_gate_v2_keeps_exactly_the_cap_per_category():
+    from mp1.gate import retained_targets
+
+    v2 = GATE.model_copy(update={"min_category_share": 0.20, "min_retained": 100,
+                                 "retained_per_category": 20})
+    assert retained_targets({"a": 22, "b": 20, "c": 23, "d": 21, "e": 20}, v2) == dict.fromkeys(
+        "abcde", 20)
+    # short of the cap: balanced down to the smallest, and the floor of 100 is not met
+    short = retained_targets({"a": 22, "b": 19, "c": 23, "d": 21, "e": 20}, v2)
+    assert short == dict.fromkeys("abcde", 19) and sum(short.values()) < 100
+    assert top_up_needed({"a": 22, "b": 19, "c": 23, "d": 21, "e": 20}, 100) == {"b": 1}
+    # gate-v1 has no cap
+    assert retained_targets({"a": 22, "b": 20}, GATE.model_copy(update={"min_category_share": 0.4})) == {"a": 22, "b": 20}
