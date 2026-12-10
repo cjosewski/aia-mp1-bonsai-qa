@@ -13,7 +13,9 @@ from mp1.schemas import DIMENSIONS, LabelRecord
 from mp1.sections import write_pack
 
 ROOT = Path(__file__).resolve().parents[1]
-RUBRIC_FILE = ROOT / "config" / "rubric.toml"
+# These tests were written for rubric-v2 and its revision of rubric-v1; rubric-v3 is
+# checked on its own below.
+RUBRIC_FILE = ROOT / "config" / "rubric_v2.toml"
 DRAFT, RUBRIC_SHA = load_rubric(RUBRIC_FILE)
 RUBRIC = DRAFT.model_copy(update={"approved": True})
 ALL_PASS = ["p"] * 6 + [""]
@@ -374,3 +376,13 @@ def test_asking_one_dimension_needs_an_earlier_label_for_every_item(pack, tmp_pa
         )
     with pytest.raises(ValueError, match="revises an earlier one"):
         label(run_dir, pack, [], rubric=new, sha=new_sha, only=["scope_appropriateness"])
+
+
+def test_rubric_v3_changes_only_the_evidence_wording_and_d1():
+    current, _ = load_rubric(ROOT / "config" / "rubric.toml")
+    assert current.version == "rubric-v3" and current.approved
+    assert current.revises == "rubric_v2.toml"
+    assert "curation notes" in current.evidence and "page context" not in current.evidence
+    changed = {d.id for d, old in zip(current.dimensions, DRAFT.dimensions) if d.anchor != old.anchor}
+    assert changed == {"answer_completeness"}
+    assert current.hazards == DRAFT.hazards

@@ -28,7 +28,8 @@ from mp1.sections import write_pack
 ROOT = Path(__file__).resolve().parents[1]
 PROMPT = ROOT / "prompts" / "judge_v1.md"
 SPLIT = ROOT / "prompts" / "judge_v4.toml"  # one call for each dimension
-RUBRIC_FILE = ROOT / "config" / "rubric.toml"
+# Written against rubric-v2 (rubric-v3 changes wording only; see test_label.py).
+RUBRIC_FILE = ROOT / "config" / "rubric_v2.toml"
 DRAFT, RUBRIC_SHA = load_rubric(RUBRIC_FILE)
 RUBRIC = DRAFT.model_copy(update={"approved": True})
 

@@ -1,21 +1,25 @@
 # The six dimensions as the human reviewer and the LLM judge apply them. Both read
 # these anchors, word for word.
 
-version = "rubric-v2"
+version = "rubric-v3"
 
-# rubric-v2 changes the D4 anchor only; the file of rubric-v1 is kept, unchanged, next
-# to this one. Labels made under rubric-v1 keep their verdicts on the five dimensions
-# whose wording is the same here, and D4 is asked again.
-revises = "rubric_v1.toml"
+# rubric-v3 changes wording only, for the redo on the curated Bonsai book (D-PLAN.76):
+# the context shown with a section is now its curation notes (starting state, the risks
+# the book names for it, the chapter's panel references), not the rest of a docs page.
+# The evidence rule and the D1 anchor say so; no other anchor changes. rubric-v2 is kept,
+# unchanged, in rubric_v2.toml (and rubric-v1 in rubric_v1.toml).
+revises = "rubric_v2.toml"
 
 # Set to true once the anchors below are agreed. `mp1 label` refuses to collect
 # labels before that, so no label is ever made under a rule that later changes.
-# rubric-v1 approved by Chad Josewski on 2026-12-04; the D4 anchor of rubric-v2 on 2026-12-05.
+# rubric-v1 approved by Chad Josewski on 2026-12-04; the D4 anchor of rubric-v2 on 2026-12-05;
+# the rubric-v3 wording on 2026-12-09.
 approved = true
 
 evidence = """
-The source is the section the item was written from, together with the page context \
-shown with it. Judge the item against the source and nothing else: not against what \
+The source is the section the item was written from, together with the curation notes \
+shown with it: its starting state, the risks the book names for it and the chapter's \
+panel references. Judge the item against the source and nothing else: not against what \
 you know about Bonsai or Blender, and not against other documentation.\
 """
 
@@ -33,7 +37,7 @@ hazards = [
 code = "D1"
 id = "answer_completeness"
 name = "Answer completeness"
-anchor = "The steps cover every stage the section gives for this task. Judge this one against the section alone, not the page context."
+anchor = "The steps cover every stage the section gives for this task. Judge this one against the section alone, not the curation notes."
 
 [[dimension]]
 code = "D2"
