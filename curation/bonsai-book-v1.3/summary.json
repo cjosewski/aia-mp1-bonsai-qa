@@ -1,0 +1,64 @@
+{
+  "taxonomy_version": "taxonomy-v1",
+  "taxonomy_sha256": "253ccd3c67755ea42931858ea5a3f99c3fa5482676f74dd74a95a09fa698aa48",
+  "source": "bonsai-book",
+  "edition": "v1.3",
+  "commit": "7d3c832",
+  "passages": 608,
+  "curated": 523,
+  "excluded": 85,
+  "words": 105280,
+  "by_aspect": {
+    "aspect.setup_interface": {
+      "type.concept": 46,
+      "type.procedure": 48,
+      "type.troubleshooting": 13,
+      "type.reference": 17
+    },
+    "aspect.modeling": {
+      "type.concept": 44,
+      "type.procedure": 43,
+      "type.troubleshooting": 14,
+      "type.reference": 13
+    },
+    "aspect.ifc_data_materials": {
+      "type.concept": 24,
+      "type.reference": 9,
+      "type.procedure": 26,
+      "type.troubleshooting": 7
+    },
+    "aspect.documentation_analysis": {
+      "type.concept": 38,
+      "type.procedure": 48,
+      "type.troubleshooting": 13,
+      "type.reference": 12
+    },
+    "aspect.coordination_files": {
+      "type.concept": 34,
+      "type.procedure": 39,
+      "type.troubleshooting": 12,
+      "type.reference": 9
+    },
+    "aspect.visualization": {
+      "type.concept": 5,
+      "type.procedure": 7,
+      "type.troubleshooting": 2
+    }
+  },
+  "by_difficulty": {
+    "level.core": 85,
+    "level.intermediate": 401,
+    "level.advanced": 37
+  },
+  "procedures_by_mp1-v1_category": {
+    "setup_interface": 48,
+    "coordination_files": 39,
+    "modeling": 43,
+    "ifc_data_materials": 26,
+    "documentation_visualization": 55
+  },
+  "review": {
+    "auto": 528,
+    "partly reviewed": 80
+  }
+}

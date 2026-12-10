@@ -154,6 +154,78 @@ def test_curate_source_labels_a_chapter(book, tmp_path):
     assert (out / "review.csv").exists() and (out / "NOTICE.md").exists()
 
 
+SUBCHAPTER = """---
+shots:
+- id: 12-1-01
+  setup: |
+    ## not a heading
+---
+
+# 12.1 Wall connections
+
+<!-- a note for contributors -->
+<div class="tested-on" markdown>
+**Tested on** Bonsai 0.9.0post1.
+</div>
+
+Open [`12-walls.ifc`](https://example.org/12-walls.ifc). Save under another name.
+
+## Make a T junction
+
+1. Select two walls.
+2. Click **Join**.
+
+## Common problems
+
+**The join is mitred.** Swap the selection order.
+
+**Fillet fails?** The walls are parallel.
+"""
+
+
+def test_v13_folder_chapters_keep_ids_and_add_subchapters(tmp_path):
+    """Release 1.3 turned chapters into folders: index.md keeps the v1 passage IDs and each
+    sub-chapter becomes passages of its own, under its chapter, with its own starting file."""
+    repo = tmp_path / "book"
+    folder = repo / "docs" / "part-3-building-elements" / "12-walls"
+    folder.mkdir(parents=True)
+    (folder / "index.md").write_text(CHAPTER, encoding="utf-8")
+    (folder / "1-wall-connections.md").write_text(SUBCHAPTER, encoding="utf-8")
+    (folder.parent / "index.md").write_text("# Part 3 · Building elements\n", encoding="utf-8")
+    studio = repo / "docs" / "studio"
+    studio.mkdir()
+    (studio / "index.md").write_text("# Studio in full\n\n## Panels\n\nText.\n", encoding="utf-8")
+    for args in (["init", "-q"], ["add", "."],
+                 ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "x"]):
+        subprocess.run(["git", "-C", str(repo), *args], check=True)
+    commit = subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"],
+                            capture_output=True, text=True, check=True).stdout.strip()
+    text = (ROOT / "config" / "taxonomy.toml").read_text(encoding="utf-8")
+    pinned = tmp_path / "taxonomy.toml"
+    text = text.replace('commit = "7d3c832"', f'commit = "{commit}"').replace(
+        "[source.aspect_by_subchapter]  # empty until Chad reviews the sub-chapters",
+        '[source.aspect_by_subchapter]\n"12.1" = "coordination_files"')
+    pinned.write_text(text, encoding="utf-8")
+    taxonomy = load_taxonomy(pinned)
+
+    passages = curate_source(repo, taxonomy, "bonsai-book@v1.3")
+    ids = {p.id: p for p in passages}
+    assert "bonsai-book/v1.3/12-walls/draw-the-walls" in ids
+    assert not any("studio" in i for i in ids)
+    join = ids["bonsai-book/v1.3/12-walls/1-wall-connections/make-a-t-junction"]
+    assert (join.chapter, join.subchapter, join.chapter_title) == (12, 1, "12.1 Wall connections")
+    assert join.content_type == "type.procedure"
+    assert join.starting_state["file"] == "12-walls.ifc"
+    intro = ids["bonsai-book/v1.3/12-walls/1-wall-connections/intro"]
+    assert intro.text.startswith("Open `12-walls.ifc`") and "shots" not in intro.text
+    assert "Tested on" not in intro.text and "contributors" not in intro.text
+    assert join.aspect == "aspect.coordination_files"
+    assert ids["bonsai-book/v1.3/12-walls/draw-the-walls"].aspect == "aspect.modeling"
+    assert [r["problem"] for r in join.risks] == ["The join is mitred.", "Fillet fails?"]
+    # the chapter's own troubleshooting stays with the chapter's passages
+    assert "The walls are outside the grid." not in [r["problem"] for r in join.risks]
+
+
 def test_overrides_change_types_and_attach_notes(book, tmp_path):
     from mp1.curate import load_overrides
 
@@ -203,7 +275,7 @@ def test_starting_states_follow_the_rule_and_the_written_exceptions():
     written = replace(base, id="z", chapter=7, section_slug="wizard", content_type="type.procedure",
                       starting_state={"file": None, "after_sections": [], "source": None})
     overrides = Overrides(date="2026-12-09", start_fallback="previous_checkpoint",
-                          start_by_chapter={7: "A fresh Blender session."})
+                          start_by_chapter={"7": "A fresh Blender session."})
     apply_starting_states([base, rule, written], overrides)
     assert rule.starting_state["file"] == "19-custom-elements.ifc"
     assert written.starting_state["description"] == "A fresh Blender session."

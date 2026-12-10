@@ -24,7 +24,11 @@ from pathlib import Path
 from .sections import Section
 from .taxonomy import Source, Taxonomy
 
-PART_DIR = re.compile(r"^docs/part-(\d+)-[^/]+/(\d\d)-[^/]+\.md$")
+# A chapter is `NN-slug.md`, or (from v1.3) a folder `NN-slug/` holding `index.md` and its
+# sub-chapters `K-slug.md`. `index.md` keeps the chapter's v1 passage IDs.
+PART_DIR = re.compile(
+    r"^docs/part-(\d+)-[^/]+/(\d\d)-([^/]+?)(?:\.md|/index\.md|/(\d+)-([^/]+)\.md)$"
+)
 PART_INDEX = re.compile(r"^docs/part-(\d+)-[^/]+/index\.md$")
 NUMBERED_STEP = re.compile(r"^\s*\d+\.\s")
 FENCE = re.compile(r"^\s*(```|~~~)")
@@ -36,6 +40,7 @@ BOLD = re.compile(r"\*\*([^*]+?)\*\*")
 MENU_PATH = re.compile(r"\*([^*\n]*›[^*\n]*)\*")
 ADMONITION = re.compile(r'^!!!\s+(warning|danger|caution)\b(?:\s+"([^"]*)")?', re.IGNORECASE)
 START_FILE = re.compile(r"If you're starting here, open \[`([^`]+)`\]")
+LINKED_IFC = re.compile(r"\[`([^`/]+\.ifc)`\]")
 DEFINITION_TERM = re.compile(r"^\*\*(.+?)\*\*\s*$")
 
 TROUBLESHOOTING_HEADINGS = (
@@ -75,6 +80,7 @@ class Passage:
     risks: list[dict] = field(default_factory=list)
     controls: list[str] = field(default_factory=list)
     review: dict = field(default_factory=dict)
+    subchapter: int = 0
 
 
 def slug(text: str) -> str:
@@ -92,8 +98,22 @@ def clean_line(line: str) -> str:
     return LINK.sub(r"\1", line)
 
 
+FRONT_MATTER = re.compile(r"\A---\n.*?\n---\n", re.DOTALL)
+HTML_COMMENT = re.compile(r"<!--.*?-->\n?", re.DOTALL)
+TESTED_ON = re.compile(r'<div class="tested-on"[^>]*>.*?</div>\n?', re.DOTALL)
+
+
+def strip_page_furniture(markdown: str) -> str:
+    """Drop what isn't the book's text: YAML front matter (from v1.3, the screenshot
+    recipes), HTML comments, and the "Tested on" block (a snippet include in v1, inline in
+    the v1.3 chapter folders)."""
+    markdown = FRONT_MATTER.sub("", markdown.replace("\r\n", "\n"), count=1)
+    return TESTED_ON.sub("", HTML_COMMENT.sub("", markdown))
+
+
 def split_sections(markdown: str) -> tuple[str, str, list[tuple[str, list[str]]]]:
     """The chapter title, the intro and each `##` section, ignoring headings in code."""
+    markdown = strip_page_furniture(markdown)
     title = ""
     intro: list[str] = []
     sections: list[tuple[str, list[str]]] = []
@@ -152,14 +172,16 @@ def extract_controls(text: str) -> list[str]:
 
 LEAD_BOLD = re.compile(r"^\s*(?:\d+\.|[-*])\s+\*\*(.+?)\*\*")
 PROBLEM_COLUMNS = ("symptom", "problem", "warning", "error")
+# "**The corner flickers.** Two walls occupy…": a paragraph led by a bold sentence (v1.3).
+LEAD_BOLD_PARAGRAPH = re.compile(r"^\*\*(.+?[.?!])\*\*\s+\S")
 
 
 def extract_problems(lines: list[str], heading: str = "") -> list[str]:
     """The problems a troubleshooting section names.
 
     Bold definition terms, the bold lead of list items, or the first column of a table
-    whose first header is a symptom, problem, warning or error. A section that names
-    none is one problem in itself, its heading.
+    whose first header is a symptom, problem, warning or error; failing those, paragraphs
+    led by a bold sentence. A section that names none is one problem in itself, its heading.
     """
     problems = [m.group(1).strip() for line in lines if (m := DEFINITION_TERM.match(line))]
     problems += [m.group(1).strip().rstrip(".") for line in lines if (m := LEAD_BOLD.match(line))]
@@ -171,6 +193,8 @@ def extract_problems(lines: list[str], heading: str = "") -> list[str]:
                 cell = row.strip().strip("|").split("|")[0].strip().replace("**", "")
                 if cell:
                     problems.append(cell)
+    if not problems:
+        problems = [m.group(1).strip() for line in lines if (m := LEAD_BOLD_PARAGRAPH.match(line))]
     if not problems and heading:
         problems.append(re.sub(r"\{[^}]*\}", "", heading).strip())
     return problems
@@ -210,7 +234,7 @@ class Overrides:
     content_type: dict[str, str] = field(default_factory=dict)
     attach: list[dict] = field(default_factory=list)
     start_fallback: str = ""
-    start_by_chapter: dict[int, str] = field(default_factory=dict)
+    start_by_chapter: dict[str, str] = field(default_factory=dict)  # "7" or "7.1"
     drop_risks: dict[str, set[str]] = field(default_factory=dict)
     problems: dict[str, list[str]] = field(default_factory=dict)
     subjects_add: dict[str, list[str]] = field(default_factory=dict)
@@ -226,7 +250,7 @@ def load_overrides(path: Path | None) -> Overrides:
         content_type=dict(data.get("content_type", {})),
         attach=list(data.get("attach", [])),
         start_fallback=data.get("starting_state", {}).get("fallback", ""),
-        start_by_chapter={int(k): v for k, v in
+        start_by_chapter={str(k): v for k, v in
                           data.get("starting_state", {}).get("chapters", {}).items()},
         drop_risks={rule["from"]: set(rule["problems"]) for rule in data.get("drop_risk", [])},
         problems={k: list(v) for k, v in data.get("problems", {}).items()},
@@ -241,9 +265,15 @@ def curate_chapter(
     overrides = overrides or Overrides()
     match = PART_DIR.match(path)
     part, chapter = int(match.group(1)), int(match.group(2))
-    chapter_slug = Path(path).stem
+    subchapter = int(match.group(4)) if match.group(4) else 0
+    chapter_slug = f"{match.group(2)}-{match.group(3)}"
+    if subchapter:
+        chapter_slug += f"/{match.group(4)}-{match.group(5)}"
     title, intro, sections = split_sections(markdown)
     start = START_FILE.search(markdown)
+    if not start and subchapter:
+        # Sub-chapters open with "Open [`file.ifc`](...)" in their introduction.
+        start = LINKED_IFC.search(intro)
     start_file = start.group(1) if start else None
 
     raw = [("Introduction", intro.splitlines(), True)] if intro else []
@@ -283,7 +313,7 @@ def curate_chapter(
             section=re.sub(r"\{[^}]*\}", "", heading).strip(),
             section_slug=section_slug,
             path=path,
-            aspect=source.aspect(chapter),
+            aspect=source.aspect(chapter, subchapter),
             subjects=list(source.subjects(chapter)),
             content_type=kind,
             difficulty=source.difficulty(part, chapter),
@@ -298,6 +328,7 @@ def curate_chapter(
             risks=own_warnings + (risks if kind in ("type.procedure", "type.reference") else []),
             controls=extract_controls(text) if kind != "type.excluded" else [],
             review=_review(f"{source.id}/{source.edition}/{chapter_slug}/{section_slug}", overrides),
+            subchapter=subchapter,
         ))
         if kind == "type.procedure":
             earlier.append(passages[-1].section)
@@ -339,10 +370,12 @@ def apply_starting_states(passages: list[Passage], overrides: Overrides) -> None
         state = p.starting_state
         if p.content_type != "type.procedure" or state.get("file"):
             continue
-        if p.chapter in overrides.start_by_chapter:
-            state["description"] = overrides.start_by_chapter[p.chapter]
+        key = f"{p.chapter}.{p.subchapter}" if p.subchapter else str(p.chapter)
+        if key in overrides.start_by_chapter:
+            state["description"] = overrides.start_by_chapter[key]
             state["source"] = f"written, reviewed {overrides.date}"
-        elif overrides.start_fallback == "previous_checkpoint" and (p.chapter - 1) in checkpoint:
+        elif (overrides.start_fallback == "previous_checkpoint" and not p.subchapter
+              and (p.chapter - 1) in checkpoint):
             state["file"] = checkpoint[p.chapter - 1]
             state["source"] = f"previous chapter's checkpoint (rule reviewed {overrides.date})"
 
@@ -384,6 +417,8 @@ def apply_attachments(passages: list[Passage], overrides: Overrides) -> None:
         targets = [p for p in passages if p.id != origin.id
                    and p.content_type == rule.get("content_type", p.content_type)
                    and p.chapter == rule.get("chapter", p.chapter)
+                   # a rule naming a chapter covers its own file, not its sub-chapters
+                   and ("chapter" not in rule or p.subchapter == rule.get("subchapter", 0))
                    and p.aspect == rule.get("aspect", p.aspect)]
         for target in targets:
             if rule["field"] == "starting_state":
@@ -549,7 +584,7 @@ def book_sections(passages: list[Passage], taxonomy: Taxonomy, projection: str) 
     references: dict[int, list[Passage]] = {}
     for p in passages:
         if p.content_type == "type.reference":
-            references.setdefault(p.chapter, []).append(p)
+            references.setdefault(p.chapter_slug, []).append(p)
     sections = []
     for p in passages:
         if p.content_type == "type.excluded":
@@ -565,7 +600,7 @@ def book_sections(passages: list[Passage], taxonomy: Taxonomy, projection: str) 
             heading_path=[p.chapter_title, p.section],
             category=taxonomy.project(projection, p.aspect),
             text=text,
-            context=passage_context(p, references.get(p.chapter, [])) if task_like else "",
+            context=passage_context(p, references.get(p.chapter_slug, [])) if task_like else "",
             words=p.words,
             numbered_steps=p.steps,
             bullets=len(re.findall(r"(?m)^\s*[-*]\s+\S", text)),

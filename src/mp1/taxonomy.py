@@ -29,8 +29,14 @@ class Source:
     subjects_by_chapter: dict[int, tuple[str, ...]]
     difficulty_by_part: dict[int, str]
     difficulty_by_chapter: dict[int, str]
+    aspect_by_subchapter: dict[str, str] = field(default_factory=dict)  # "35.1" = aspect
 
-    def aspect(self, chapter: int) -> str:
+    def aspect(self, chapter: int, subchapter: int = 0) -> str:
+        """A sub-chapter takes its chapter's aspect unless the source maps it on its own."""
+        if subchapter:
+            own = self.aspect_by_subchapter.get(f"{chapter}.{subchapter}")
+            if own:
+                return own
         return self.aspect_by_chapter[chapter]
 
     def subjects(self, chapter: int) -> tuple[str, ...]:
@@ -82,7 +88,13 @@ def load_taxonomy(path: Path) -> Taxonomy:
     software = tuple(s["id"] for s in data["software"])
 
     sources = {}
+    by_id = {}
     for entry in data["source"]:
+        if "extends" in entry:
+            # A later edition: the base edition's maps, then this edition's own keys.
+            base = by_id[entry["extends"]]
+            entry = {**base, **{k: v for k, v in entry.items() if k != "extends"}}
+        by_id.setdefault(entry["id"], entry)
         aspect_by_chapter = {
             ch: f"aspect.{suffix}" for ch, suffix in _int_keys(entry["aspect_by_chapter"]).items()
         }
@@ -94,7 +106,10 @@ def load_taxonomy(path: Path) -> Taxonomy:
         by_chapter = {
             c: f"level.{s}" for c, s in _int_keys(entry.get("difficulty_by_chapter", {})).items()
         }
-        for value in aspect_by_chapter.values():
+        aspect_by_subchapter = {
+            str(k): f"aspect.{v}" for k, v in entry.get("aspect_by_subchapter", {}).items()
+        }
+        for value in [*aspect_by_chapter.values(), *aspect_by_subchapter.values()]:
             if value not in aspects:
                 raise TaxonomyError(f"{entry['id']}: unknown aspect {value}")
         for values in subjects_by_chapter.values():
@@ -104,7 +119,7 @@ def load_taxonomy(path: Path) -> Taxonomy:
         for value in [*by_part.values(), *by_chapter.values()]:
             if value not in difficulties:
                 raise TaxonomyError(f"{entry['id']}: unknown difficulty {value}")
-        sources[entry["id"]] = Source(
+        source = Source(
             id=entry["id"],
             edition=entry["edition"],
             repository=entry["repository"],
@@ -116,7 +131,11 @@ def load_taxonomy(path: Path) -> Taxonomy:
             subjects_by_chapter=subjects_by_chapter,
             difficulty_by_part=by_part,
             difficulty_by_chapter=by_chapter,
+            aspect_by_subchapter=aspect_by_subchapter,
         )
+        # The first edition answers to the bare id; every edition to "id@edition".
+        sources.setdefault(source.id, source)
+        sources[f"{source.id}@{source.edition}"] = source
 
     projections = {}
     for name, projection in data.get("projection", {}).items():

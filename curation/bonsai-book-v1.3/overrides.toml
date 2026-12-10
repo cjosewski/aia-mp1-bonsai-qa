@@ -1,0 +1,202 @@
+# Chad's review of bonsai-book v1 (approved 2026-12-09), carried over to release 1.3
+# (tag v1.3) by passage ID: every decision below is unchanged from
+# curation/bonsai-book-v1/overrides.toml, with v1 IDs rewritten as v1.3 IDs. Decisions for
+# what is new in 1.3 (the sub-chapters) are added only after Chad reviews them.
+
+reviewed_by = "Chad Josewski"
+date = "2026-12-09"
+
+[content_type]
+"bonsai-book/v1.3/02-installation/check-your-versions" = "type.procedure"
+"bonsai-book/v1.3/03-interface/choosing-which-panels-you-see" = "type.procedure"
+"bonsai-book/v1.3/03-interface/customising-the-layout" = "type.procedure"
+"bonsai-book/v1.3/05-exploring-a-model/get-the-sample-model" = "type.procedure"
+"bonsai-book/v1.3/05-exploring-a-model/counting-and-measuring" = "type.procedure"
+"bonsai-book/v1.3/06-first-project/create-the-project" = "type.procedure"
+"bonsai-book/v1.3/06-first-project/save-the-ifc" = "type.procedure"
+"bonsai-book/v1.3/07-schemas-units-templates/check-the-units-the-units-panel" = "type.procedure"
+"bonsai-book/v1.3/07-schemas-units-templates/save-the-file" = "type.procedure"
+"bonsai-book/v1.3/08-spatial-structure/the-default-container" = "type.procedure"
+"bonsai-book/v1.3/09-grids-and-levels/change-an-axis" = "type.procedure"
+"bonsai-book/v1.3/10-georeferencing/check-a-model-you-ve-received" = "type.procedure"
+"bonsai-book/v1.3/14-columns-and-beams/make-the-types" = "type.procedure"
+"bonsai-book/v1.3/15-openings-doors-windows/make-the-window-types" = "type.procedure"
+"bonsai-book/v1.3/18-spaces-and-zones/name-and-number-the-spaces" = "type.procedure"
+"bonsai-book/v1.3/19-custom-elements/furniture-from-a-library" = "type.procedure"
+"bonsai-book/v1.3/22-property-sets/fill-in-the-other-types" = "type.procedure"
+"bonsai-book/v1.3/22-property-sets/other-ways-to-fill-in-properties" = "type.procedure"
+"bonsai-book/v1.3/23-classification-and-bsdd/classify-the-other-types-and-the-spaces" = "type.procedure"
+"bonsai-book/v1.3/24-bulk-editing/select-similar" = "type.procedure"
+"bonsai-book/v1.3/25-ids-validation/reports-and-bcf" = "type.procedure"
+"bonsai-book/v1.3/26-drawings-and-views/update-drawings-after-model-changes" = "type.procedure"
+"bonsai-book/v1.3/27-annotation/the-annotation-tool" = "type.procedure"
+"bonsai-book/v1.3/28-drawing-styles/test-changes-in-a-browser" = "type.procedure"
+"bonsai-book/v1.3/29-sheets-and-titleblocks/revisions-and-status" = "type.procedure"
+"bonsai-book/v1.3/29-sheets-and-titleblocks/export-pdf-and-dxf" = "type.procedure"
+"bonsai-book/v1.3/30-schedules/export-the-room-schedule" = "type.procedure"
+"bonsai-book/v1.3/30-schedules/format-the-columns" = "type.procedure"
+"bonsai-book/v1.3/31-quantity-takeoff/layered-elements-and-finishes" = "type.procedure"
+"bonsai-book/v1.3/33-work-schedules-4d/view-the-gantt-chart" = "type.procedure"
+"bonsai-book/v1.3/38-merging-and-patching/optimise" = "type.procedure"
+"bonsai-book/v1.3/39-clash-detection/review-a-clash" = "type.procedure"
+"bonsai-book/v1.3/39-clash-detection/from-clashes-to-issues" = "type.procedure"
+"bonsai-book/v1.3/40-bcf/save-and-send" = "type.procedure"
+"bonsai-book/v1.3/42-large-models/load-only-what-you-need" = "type.procedure"
+"bonsai-book/v1.3/43-ifcopenshell-python/reading-a-model" = "type.procedure"
+"bonsai-book/v1.3/43-ifcopenshell-python/a-report-outside-blender" = "type.procedure"
+"bonsai-book/v1.3/43-ifcopenshell-python/computing-from-geometry" = "type.procedure"
+"bonsai-book/v1.3/44-ifcpatch-recipes/running-recipes" = "type.procedure"
+"bonsai-book/v1.3/45-git-and-revisions/record-changes" = "type.procedure"
+"bonsai-book/v1.3/45-git-and-revisions/browse-the-history" = "type.procedure"
+"bonsai-book/v1.3/45-git-and-revisions/compare-any-two-files" = "type.procedure"
+"bonsai-book/v1.3/45-git-and-revisions/sharing-through-a-remote" = "type.procedure"
+"bonsai-book/v1.3/46-visualization-in-cycles/set-up-the-render-scene" = "type.procedure"
+"bonsai-book/v1.3/46-visualization-in-cycles/keep-the-render-scene" = "type.procedure"
+"bonsai-book/v1.3/02-installation/recommended-preferences" = "type.reference"
+"bonsai-book/v1.3/02-installation/bonsai-s-own-preferences" = "type.reference"
+"bonsai-book/v1.3/03-interface/five-areas" = "type.reference"
+"bonsai-book/v1.3/03-interface/the-topbar-s-file-menu" = "type.reference"
+"bonsai-book/v1.3/03-interface/the-outliner" = "type.reference"
+"bonsai-book/v1.3/03-interface/the-3d-viewport" = "type.reference"
+"bonsai-book/v1.3/03-interface/the-status-bar" = "type.reference"
+"bonsai-book/v1.3/03-interface/right-clicking-a-field" = "type.reference"
+"bonsai-book/v1.3/04-blender-for-cad-users/the-viewport-header" = "type.reference"
+"bonsai-book/v1.3/04-blender-for-cad-users/navigating-the-view" = "type.reference"
+"bonsai-book/v1.3/04-blender-for-cad-users/seeing-inside-hide-isolate-x-ray" = "type.reference"
+"bonsai-book/v1.3/04-blender-for-cad-users/selecting" = "type.reference"
+"bonsai-book/v1.3/04-blender-for-cad-users/where-bonsai-changes-blender-s-keys" = "type.reference"
+"bonsai-book/v1.3/05-exploring-a-model/check-the-schema-first" = "type.reference"
+"bonsai-book/v1.3/09-grids-and-levels/the-grids-panel" = "type.reference"
+"bonsai-book/v1.3/11-libraries/what-came-with-the-types" = "type.reference"
+"bonsai-book/v1.3/12-walls/the-wall-tool-s-settings" = "type.reference"
+"bonsai-book/v1.3/13-slabs-and-roofs/the-slab-tool-s-settings" = "type.reference"
+"bonsai-book/v1.3/13-slabs-and-roofs/slab-edit-tools" = "type.reference"
+"bonsai-book/v1.3/13-slabs-and-roofs/pitched-roofs-the-roof-tool" = "type.reference"
+"bonsai-book/v1.3/14-columns-and-beams/the-column-and-beam-tools-settings" = "type.reference"
+"bonsai-book/v1.3/14-columns-and-beams/column-edit-tools" = "type.reference"
+"bonsai-book/v1.3/15-openings-doors-windows/door-and-window-edit-tools" = "type.reference"
+"bonsai-book/v1.3/18-spaces-and-zones/the-spatial-tool" = "type.reference"
+"bonsai-book/v1.3/19-custom-elements/the-multi-object-tool" = "type.reference"
+"bonsai-book/v1.3/19-custom-elements/looking-at-and-changing-an-element-s-shape" = "type.reference"
+"bonsai-book/v1.3/20-types-and-occurrences/the-type-panel" = "type.reference"
+"bonsai-book/v1.3/25-ids-validation/the-reference-project-s-ids" = "type.reference"
+"bonsai-book/v1.3/28-drawing-styles/drawing-preferences" = "type.reference"
+"bonsai-book/v1.3/33-work-schedules-4d/exchange-with-scheduling-software" = "type.reference"
+"bonsai-book/v1.3/38-merging-and-patching/the-patch-panel" = "type.reference"
+"bonsai-book/v1.3/41-interoperability/bonsai-s-import-and-export-menus" = "type.reference"
+"bonsai-book/v1.3/44-ifcpatch-recipes/the-built-in-recipes" = "type.reference"
+"bonsai-book/v1.3/03-interface/warnings-at-the-top-of-properties" = "type.troubleshooting"
+"bonsai-book/v1.3/05-exploring-a-model/exercise-audit-the-house" = "type.excluded"
+
+# Short sections that hold a chapter's starting state, not a procedure of their own.
+[[attach]]
+from = "bonsai-book/v1.3/06-first-project/start-from-a-fresh-session"
+field = "starting_state"
+chapter = 6
+content_type = "type.procedure"
+
+[[attach]]
+from = "bonsai-book/v1.3/26-drawings-and-views/before-you-start"
+field = "starting_state"
+chapter = 26
+content_type = "type.procedure"
+
+# A list of risks, attached as risk evidence to every modeling procedure.
+[[attach]]
+from = "bonsai-book/v1.3/04-blender-for-cad-users/blender-features-to-avoid-in-a-bonsai-model"
+field = "risks"
+aspect = "aspect.modeling"
+content_type = "type.procedure"
+
+# Risk evidence for chapter 4, which has no troubleshooting section (approved by Chad on
+# 2026-12-09).
+[[attach]]
+from = "bonsai-book/v1.3/04-blender-for-cad-users/blender-features-to-avoid-in-a-bonsai-model"
+field = "risks"
+chapter = 4
+content_type = "type.procedure"
+
+[[attach]]
+from = "bonsai-book/v1.3/03-interface/hotkeys-depend-on-where-the-pointer-is"
+field = "risks"
+chapter = 4
+content_type = "type.procedure"
+
+# Risk evidence for chapter 5, which has no troubleshooting section (approved by Chad on
+# 2026-12-09).
+[[attach]]
+from = "bonsai-book/v1.3/03-interface/warnings-at-the-top-of-properties"
+field = "risks"
+chapter = 5
+content_type = "type.procedure"
+
+# Starting states (approved by Chad on 2026-12-09). A chapter without its own "If you're
+# starting here" line starts from the previous chapter's checkpoint file; these chapters
+# have a written starting state instead.
+[starting_state]
+fallback = "previous_checkpoint"
+
+[starting_state.chapters]
+2 = "A computer without Blender 5.2. Later sections follow on from the earlier ones."
+3 = "Blender 5.2 with Bonsai 0.9.0post1 installed (Chapter 2), in the BIM workspace; no project needed."
+4 = "Blender with Bonsai and any IFC model open."
+5 = "Blender with Bonsai, no project open; AC20-FZK-Haus.ifc downloaded in the chapter's first section."
+7 = "A fresh Blender session with Bonsai, no file loaded."
+41 = "Receiving: the buildingSMART Simple-Scene model the section downloads. Sending: the reference model 38-validated.ifc."
+42 = "The 20-storey tower generated by make_tower.py (described in 'The test model')."
+45 = "A copy of the reference model (43-scripted.ifc) in a folder of its own."
+
+# The risks a troubleshooting section stands for, named by Chad (2026-12-09): the
+# section's heading and every item in its list are risks.
+[problems]
+"bonsai-book/v1.3/02-installation/when-installation-goes-wrong" = ["An installation goes wrong", "Restart Blender", "Check the Blender version", "Try a clean environment", "Using the wrong Python version", "Ask for help"]
+
+# Extra subjects found by a keyword pass over procedures and troubleshooting sections
+# (two or more hits of a subject's keywords, e.g. "Qto_" or "quantity take-off" for
+# outputs.quantities); false matches struck. Approved by Chad on 2026-12-09.
+[subjects_add]
+"bonsai-book/v1.3/05-exploring-a-model/look-up-an-element" = ["subject.data.classification", "subject.data.materials", "subject.data.properties", "subject.data.types", "subject.elements.furniture_custom", "subject.elements.slabs", "subject.outputs.quantities"]
+"bonsai-book/v1.3/05-exploring-a-model/open-the-model" = ["subject.project_frame.project_file"]
+"bonsai-book/v1.3/05-exploring-a-model/the-spatial-structure" = ["subject.data.classification", "subject.elements.openings"]
+"bonsai-book/v1.3/06-first-project/create-the-project" = ["subject.project_frame.spatial_structure"]
+"bonsai-book/v1.3/06-first-project/make-an-ifc-element" = ["subject.elements.columns_beams"]
+"bonsai-book/v1.3/07-schemas-units-templates/changing-the-schema-or-units-later" = ["subject.data.validation", "subject.exchange.scripting"]
+"bonsai-book/v1.3/09-grids-and-levels/add-the-grid" = ["subject.project_frame.spatial_structure"]
+"bonsai-book/v1.3/12-walls/create-the-exterior-wall-type" = ["subject.data.types"]
+"bonsai-book/v1.3/13-slabs-and-roofs/make-the-slab-type" = ["subject.data.types"]
+"bonsai-book/v1.3/14-columns-and-beams/make-the-types" = ["subject.data.types"]
+"bonsai-book/v1.3/15-openings-doors-windows/make-the-door-type" = ["subject.data.types"]
+"bonsai-book/v1.3/18-spaces-and-zones/measure-the-spaces" = ["subject.outputs.quantities"]
+"bonsai-book/v1.3/21-materials-layers-profiles/add-physical-properties" = ["subject.data.properties"]
+"bonsai-book/v1.3/22-property-sets/add-a-standard-set-to-a-type" = ["subject.data.types"]
+"bonsai-book/v1.3/22-property-sets/common-problems" = ["subject.data.types"]
+"bonsai-book/v1.3/22-property-sets/override-a-value-on-one-occurrence" = ["subject.data.types"]
+"bonsai-book/v1.3/22-property-sets/turn-the-custom-set-into-a-template" = ["subject.data.types"]
+"bonsai-book/v1.3/23-classification-and-bsdd/add-properties-from-the-bsdd" = ["subject.data.properties"]
+"bonsai-book/v1.3/23-classification-and-bsdd/common-problems" = ["subject.data.types"]
+"bonsai-book/v1.3/24-bulk-editing/edit-properties-in-bulk" = ["subject.data.types"]
+"bonsai-book/v1.3/24-bulk-editing/search-for-elements" = ["subject.data.classification", "subject.elements.openings", "subject.elements.walls"]
+"bonsai-book/v1.3/25-ids-validation/reports-and-bcf" = ["subject.exchange.clashes_bcf"]
+"bonsai-book/v1.3/26-drawings-and-views/add-the-ground-floor-plan" = ["subject.data.materials"]
+"bonsai-book/v1.3/27-annotation/label-the-room" = ["subject.outputs.quantities"]
+"bonsai-book/v1.3/29-sheets-and-titleblocks/create-the-sheets" = ["subject.outputs.drawings"]
+"bonsai-book/v1.3/29-sheets-and-titleblocks/place-the-drawings" = ["subject.outputs.drawings"]
+"bonsai-book/v1.3/30-schedules/export-the-door-and-window-schedule" = ["subject.data.properties", "subject.elements.openings"]
+"bonsai-book/v1.3/31-quantity-takeoff/export-quantities-by-type" = ["subject.elements.columns_beams"]
+"bonsai-book/v1.3/32-cost-schedules/import-a-schedule-from-csv" = ["subject.elements.columns_beams", "subject.elements.coverings", "subject.elements.openings"]
+"bonsai-book/v1.3/33-work-schedules-4d/add-the-tasks" = ["subject.elements.openings"]
+"bonsai-book/v1.3/36-facility-management/prepare-the-data" = ["subject.data.types", "subject.exchange.scripting"]
+"bonsai-book/v1.3/37-federation/work-with-the-link" = ["subject.project_frame.site_georef"]
+"bonsai-book/v1.3/38-merging-and-patching/check-your-own-model-first" = ["subject.data.validation"]
+"bonsai-book/v1.3/38-merging-and-patching/merge-the-services-model" = ["subject.data.validation"]
+"bonsai-book/v1.3/38-merging-and-patching/optimise" = ["subject.data.validation"]
+"bonsai-book/v1.3/39-clash-detection/set-up-the-clash-sets" = ["subject.data.validation", "subject.elements.columns_beams", "subject.elements.slabs"]
+"bonsai-book/v1.3/41-interoperability/receiving-a-model-from-another-tool" = ["subject.data.validation", "subject.exchange.clashes_bcf"]
+"bonsai-book/v1.3/43-ifcopenshell-python/a-report-outside-blender" = ["subject.data.properties", "subject.data.validation"]
+"bonsai-book/v1.3/43-ifcopenshell-python/changing-a-model-inside-bonsai" = ["subject.data.properties"]
+"bonsai-book/v1.3/43-ifcopenshell-python/common-problems" = ["subject.data.properties"]
+"bonsai-book/v1.3/43-ifcopenshell-python/reading-a-model" = ["subject.data.types", "subject.elements.openings"]
+"bonsai-book/v1.3/44-ifcpatch-recipes/running-recipes" = ["subject.data.validation"]
+"bonsai-book/v1.3/44-ifcpatch-recipes/write-your-own-recipe" = ["subject.data.validation"]
+"bonsai-book/v1.3/46-visualization-in-cycles/glass-and-frames-for-the-windows" = ["subject.data.types", "subject.exchange.scripting"]
+"bonsai-book/v1.3/46-visualization-in-cycles/render-styles" = ["subject.data.materials"]

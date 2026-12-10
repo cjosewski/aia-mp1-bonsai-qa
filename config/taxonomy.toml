@@ -219,6 +219,19 @@ excluded_pages = ["appendices/upstream-errata.md", "appendices/further-resources
 [source.difficulty_by_chapter] # overrides of the part default
 46 = "advanced"
 
+# Release 1.3 of the same edition (tag v1.3). Chapters keep their numbers; eleven of
+# them became folders with sub-chapters (`index.md` keeps the chapter's passage IDs).
+# It takes every map above; a sub-chapter takes its chapter's aspect unless
+# aspect_by_subchapter maps it ("35.1" = suffix). The new "Studio in full" part is not
+# read: it is panel-by-panel reference outside the chapters, like the generated Reference.
+[[source]]
+extends = "bonsai-book"
+id = "bonsai-book"
+edition = "v1.3"
+commit = "7d3c832"
+
+[source.aspect_by_subchapter]  # empty until Chad reviews the sub-chapters
+
 # v2 (not yet a source): Book 1 (Core) keeps the v1 defaults above, Book 2 defaults to
 # intermediate and Book 3 to advanced.
 
