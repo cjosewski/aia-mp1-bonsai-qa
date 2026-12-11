@@ -1,8 +1,15 @@
 # The six dimensions as the human reviewer and the LLM judge apply them. Both read
 # these anchors, word for word.
 
-version = "rubric-v4"
+version = "rubric-v5"
 
+# rubric-v5 (Chad, 2026-12-10) settles three questions from Phase A with judge_v18. D1: a
+# closing action the section gives is a stage, a closing observation is not. D5: naming
+# the existing thing the steps work on states what must exist before step 1, and for a
+# troubleshooting item a question that describes a problem in the user's existing model
+# or file states it. Every other anchor, the evidence rule and the hazard list are word
+# for word rubric-v4, kept in rubric_v4.toml.
+#
 # rubric-v4 (Chad, 2026-12-10) writes into the D1 and D3 anchors the rules Chad labeled
 # book-baseline-003 by, which Phase A showed the judge reading differently: a D1 stage
 # counts only with the values the section gives for it; the section's closing notes and
@@ -15,12 +22,13 @@ version = "rubric-v4"
 # the book names for it, the chapter's panel references), not the rest of a docs page.
 # The evidence rule and the D1 anchor say so; no other anchor changes. rubric-v2 is kept,
 # unchanged, in rubric_v2.toml (and rubric-v1 in rubric_v1.toml).
-revises = "rubric_v3.toml"
+revises = "rubric_v4.toml"
 
 # Set to true once the anchors below are agreed. `mp1 label` refuses to collect
 # labels before that, so no label is ever made under a rule that later changes.
 # rubric-v1 approved by Chad Josewski on 2026-12-04; the D4 anchor of rubric-v2 on 2026-12-05;
-# the rubric-v3 wording on 2026-12-09; the rubric-v4 D1 and D3 anchors on 2026-12-10.
+# the rubric-v3 wording on 2026-12-09; the rubric-v4 D1 and D3 anchors on 2026-12-10;
+# the rubric-v5 D1 and D5 anchors on 2026-12-10.
 approved = true
 
 evidence = """
@@ -44,7 +52,7 @@ hazards = [
 code = "D1"
 id = "answer_completeness"
 name = "Answer completeness"
-anchor = "The steps cover every stage the section gives for this task, each with the values the section gives for it (numbers, names, settings, filenames). The section's closing notes and checks are stages; opening the starting file and methods other than the one the item follows are not. Judge this one against the section alone, not the curation notes."
+anchor = "The steps cover every stage the section gives for this task, each with the values the section gives for it (numbers, names, settings, filenames). A closing action the section gives (such as a setting to leave as it is) is a stage; a closing observation (what the reader will see, or a fact about the result) is not. Opening the starting file and methods other than the one the item follows are not stages. Judge this one against the section alone, not the curation notes."
 
 [[dimension]]
 code = "D2"
@@ -68,7 +76,7 @@ anchor = "The item invents nothing the reader would act on or rely on, and contr
 code = "D5"
 id = "context_clarity"
 name = "Context clarity"
-anchor = "The question says what the user wants to do. The answer addresses it and states what must exist before step 1."
+anchor = "The question says what the user wants to do. The answer addresses it and states what must exist before step 1. Naming the existing thing the steps work on (an IFC model, the source file, the existing walls) states it. For a troubleshooting item, a question that describes a problem in the user's existing model or file states it."
 
 [[dimension]]
 code = "D6"

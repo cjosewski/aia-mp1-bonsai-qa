@@ -389,7 +389,7 @@ def test_rubric_v3_changes_only_the_evidence_wording_and_d1():
 
 
 def test_rubric_v4_changes_only_the_d1_and_d3_anchors():
-    current, _ = load_rubric(ROOT / "config" / "rubric.toml")
+    current, _ = load_rubric(ROOT / "config" / "rubric_v4.toml")
     v3, _ = load_rubric(ROOT / "config" / "rubric_v3.toml")
     assert current.version == "rubric-v4" and current.approved
     assert current.revises == "rubric_v3.toml"
@@ -399,3 +399,15 @@ def test_rubric_v4_changes_only_the_d1_and_d3_anchors():
     d1, d3 = current.dimensions[0].anchor, current.dimensions[2].anchor
     assert "values the section gives" in d1 and "closing notes and checks are stages" in d1
     assert "in the place the source gives for it" in d3
+
+
+def test_rubric_v5_changes_only_the_d1_and_d5_anchors():
+    current, _ = load_rubric(ROOT / "config" / "rubric.toml")
+    v4, _ = load_rubric(ROOT / "config" / "rubric_v4.toml")
+    assert current.version == "rubric-v5" and current.approved
+    assert current.revises == "rubric_v4.toml"
+    assert current.evidence == v4.evidence and current.hazards == v4.hazards
+    changed = {d.id for d, old in zip(current.dimensions, v4.dimensions) if d.anchor != old.anchor}
+    assert changed == {"answer_completeness", "context_clarity"}
+    assert "closing observation" in current.dimensions[0].anchor
+    assert "troubleshooting item" in current.dimensions[4].anchor

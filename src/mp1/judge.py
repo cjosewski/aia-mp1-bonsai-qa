@@ -115,6 +115,11 @@ class DimensionPrompt(BaseModel):
     # counts as covered when its own words stand in one step, four fifths of them
     # or more, so a stage copied almost word for word cannot be missed by the judge.
     stage_lookup: bool = False
+    # For quotes = "steps" (judge_v19): a stage counts as covered only when every value it
+    # names, its numbers and the names it gives in code or quotation marks, stands in the
+    # step the finding points to. A step that names the action without its values does
+    # not cover the stage (rubric-v4 D1).
+    stage_values: bool = False
     # A first call (judge_v7) that writes down what the check needs before the
     # judge sees the parts of the item that could sway it: for D1, the stages of the
     # task asked about, listed from the source with only the question in view. Its
@@ -290,6 +295,34 @@ def skipped(finding: str, skip_subjects: list[str]) -> bool:
     """Whether a finding's subject, the words before "=>", matches a skip pattern in full."""
     subject = _plain(finding.partition("=>")[0])
     return any(re.fullmatch(pattern, subject, re.IGNORECASE) for pattern in skip_subjects)
+
+
+_STEP_REF = re.compile(r"=>\s*step\s+(\d+)\s*:", re.IGNORECASE)
+_NUMBER = re.compile(r"(?<![\w.])\d+(?:[.,]\d+)?(?![\w])")
+_NAMED = re.compile(r"`([^`]+)`|[\"\u201c]([^\"\u201c\u201d]+)[\"\u201d]|\*([^*\s][^*]*?)\*")
+
+
+def stage_values(stage: str) -> list[str]:
+    """The values a stage names: its numbers, and names in code, quotes or italics."""
+    found = _NUMBER.findall(stage)
+    for match in _NAMED.finditer(stage):
+        found.append(next(group for group in match.groups() if group))
+    return [value for value in found if _plain(value)]
+
+
+def findings_missing_values(findings: list[str], steps: list[str]) -> list[str]:
+    """Findings "<stage> => step N: ..." whose stage names a value that step N lacks."""
+    failed = []
+    for finding in findings:
+        reference = _STEP_REF.search(finding)
+        if not reference:
+            continue
+        number = int(reference.group(1))
+        step = _plain(steps[number - 1]) if 0 < number <= len(steps) else ""
+        stage = finding[: finding.index("=>")]
+        if any(_plain(value) not in step for value in stage_values(stage)):
+            failed.append(finding)
+    return failed
 
 
 def unconfirmed_findings(
@@ -504,6 +537,8 @@ def _confirm_quotes(
         part.skip_subjects,
         part.stage_lookup,
     )
+    if part.stage_values and units:
+        failed += [f for f in findings_missing_values(check.findings, units) if f not in failed]
     if not failed:
         if part.verdict_from_findings and not check.passed and check.findings:
             note = "Every finding is confirmed, so the check's rule passes it."

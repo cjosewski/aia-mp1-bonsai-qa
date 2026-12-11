@@ -644,3 +644,16 @@ def test_a_claim_whose_source_words_carry_a_dropped_condition_fails(pack):
     assert result.passed is False and "changed" in result.reason
     unsupported = DimensionCheck(findings=["Tips: a claim => none"], reason="r", passed=True)
     assert _confirm_quotes(unsupported, part, section, {}).passed is False
+
+
+def test_stage_values_must_stand_in_the_step_that_covers_the_stage():
+    from mp1.judge import findings_missing_values, stage_values
+
+    assert stage_values("Set Height to 3.2 m and name it `RC 300x300`") == ["3.2", "RC 300x300"]
+    assert stage_values("Sort *Name* Ascending") == ["Name"]
+    steps = ["Select the walls and copy them to Level 1.", "Set the height to 3.2 m."]
+    covered = "Copy the walls to Level 1 => step 1: copy them to Level 1"
+    dropped = "Set the height to 3.2 m => step 1: copy them to Level 1"
+    right_step = "Set the height to 3.2 m => step 2: Set the height to 3.2 m"
+    missing = "Set the height to 3.2 m => no Step"
+    assert findings_missing_values([covered, dropped, right_step, missing], steps) == [dropped]
