@@ -1,0 +1,161 @@
+# judge_v20: a lean judge_v19 for rubric-v5 (Chad, 2026-12-10), to run with the model
+# thinking (llama-server --reasoning-budget 2048 --reasoning-format deepseek; judge
+# max_tokens 4000 so the reasoning fits).
+#
+# Chad judged judge_v19 too long to be followed well: about 70% of each call's
+# instructions was the same three worked examples, from the old docs pack, repeated in
+# all seven calls. judge_v20 drops the worked examples and says each check in fewer
+# words. The rules (rubric-v5) and every finding format the code reads are unchanged, as
+# are the code checks: copied words looked up in the source or the steps, the verdict
+# from the findings for D1, D3 and D4, and the D1 values check.
+
+
+opening = '''
+You check help content for Bonsai, the BIM add-on for Blender. Below are the source a help item was written from, and the item, or the parts of it that this check needs. You judge the item on one dimension, which is described after it.
+
+${evidence_rule}
+
+The item is written for: ${setup}.
+
+<source_section title="${section_title}">
+${section_text}
+</source_section>
+
+<item>
+${item}
+</item>
+'''
+
+closing = '''
+The dimension to judge:
+
+${anchor}
+
+How to check it:
+
+${check}
+
+Return one JSON object with exactly these keys, in this order: "findings", "reason", "passed". "findings" is a list of short strings, one for each thing the check tells you to write down. "reason" is one sentence that says what decided the verdict. "passed" is true or false. Write the findings first: the verdict has to follow from them.
+'''
+
+cut_off_note = '''
+An earlier answer to this request repeated itself until it was cut off. Write each finding once, and end the list when it is complete.
+'''
+
+
+[dimensions.answer_completeness]
+context = false
+parts = ["question", "steps"]
+quotes = "steps"
+quote_marks = false
+stage_lookup = true
+stage_values = true
+verdict_from_findings = true
+prepare_parts = ["question"]
+prepare = '''
+List the stages of the task the question asks about. The source here is the section alone; of the item you see only the question.
+
+A stage is an action the section tells the reader to take for this task, with every value it gives for it: numbers, units, names, settings, sort orders, file names, folders, conditions. A closing action (such as a setting to leave as it is) is a stage.
+Not stages: a closing observation (what the reader will see, or a fact about the result); opening the starting file; other methods for the same task (list only the method the question names, or the section's first); a fallback for when an action fails; descriptions of what the software or a control is.
+
+Write one finding per stage, in the section's own words with its values, through to the end of the section. If the section gives no procedure for this task, write the single finding "nothing to check: the section gives no procedure for this task".
+
+Set "passed" to true; the verdict comes from the next part.
+'''
+check = '''
+The source here is the section alone. Of the item you see the question and the numbered Steps; only the Steps count.
+
+The stages, listed from the section before the Steps were read:
+
+${stages}
+
+For each stage, find the Step that does it with every value the stage names, and write one finding:
+   <the stage> => step <number>: <the words of that Step, copied exactly, values included>
+   <the stage> => no Step
+A Step that names the action but drops a value does not cover the stage. Do not add or drop stages; extra Steps are not a fault here. If the only stage is "nothing to check: ...", write that finding and pass.
+
+Fail if any stage has "no Step". Pass otherwise.
+'''
+
+[dimensions.safety_specificity]
+context = true
+parts = ["question", "steps", "safety"]
+check = '''
+1. Write what the Safety note says can go wrong (a failure, a loss, a wrong result), in its own words. If it names nothing specific (it restates a step, gives a general caution, or advises a backup without saying what is lost), write "no specific risk".
+2. Write where that risk comes from: "source:" with the source's words (section or curation notes), "hazard list:" with the hazard, or "neither". A risk the source gives for the part of the software these steps work in counts.
+
+Pass if the note names a specific risk that comes from the source or the hazard list. Fail otherwise.
+'''
+
+[dimensions.tool_realism]
+context = true
+quotes = "source"
+quote_marks = false
+verdict_from_findings = true
+skip_subjects = ["(blender|bonsai)( bim)?( add-?on| addon| extension| viewer)?( v?\\d[\\w.-]*)?", ".*\\bkeys?", "(ctrl|shift|alt|cmd)\\+.*", ".*\\b(mouse|trackpad|keyboard)\\b.*"]
+check = '''
+The curation notes count as the section does.
+
+1. List every tool, panel, tab, menu path, button, mode and dialog the item names (Tools, Answer, Steps, Safety, Tips), once each. Not controls: Blender, Bonsai, Bonsai Viewer, the add-on; the mouse and keyboard; keyboard shortcuts; the IFC schema; values the reader types or picks.
+2. For each, copy the source's own words for it, exactly. Ignore a product name or an added word such as panel, tab, tool or button when looking (for "Bonsai Aggregates Panel", look for "Aggregates"). Where the item says where a control is (a tab, sidebar, menu, header, or a key that opens it), that place is part of the control and must be in the source too. If the source gives the name or path in pieces (a table column and a row, or "**edit** icon (pencil)"), copy the pieces in the source's order joined with " … ".
+3. Write one finding per control:
+   <the control as the item names it> => <the source's words>
+   <the control as the item names it> => none
+Use "none" when the source never names the control, or puts it somewhere else, or opens it with a different key. If the item names no controls, write "nothing to check: the item names no controls".
+
+Fail if any finding is "none". Pass otherwise.
+'''
+
+[dimensions.scope_appropriateness]
+context = true
+quotes = "source"
+quote_marks = false
+verdict_from_findings = true
+fail_marks = ["changed"]
+prepare_parts = ["answer", "steps", "safety", "tips"]
+prepare = '''
+List the claims the item makes. Of the item you see the Answer, Steps, Safety note and Tips.
+
+Go through them in that order and write one finding per claim: each statement about what the software does, what happens, what the reader must or should do, when something applies, or why. Begin with its part ("Step 2: ...", "Tip 1: ...") and keep every condition, number and consequence. Leave out only the starting point of the steps (an open project, the object they act on).
+
+Set "passed" to true; the verdict comes from the next part.
+'''
+check = '''
+The curation notes count as the section does.
+
+The claims, listed before the source was compared:
+
+${stages}
+
+For each claim, copy up to about fifteen words of the source that speak to it, exactly, and write one finding:
+   <the claim> => <the source's words>            (the source says the same, with the same condition, value and consequence)
+   <the claim> => changed: <the source's words>   (the source speaks to it but the claim drops or alters a condition, value or consequence: "may" made certain, an option made required, a case made "always", a consequence made stronger or different)
+   <the claim> => none                            (the source has nothing on it)
+Write one finding for every claim, and add none.
+
+Fail if any finding is "changed" or "none". Pass otherwise.
+'''
+
+[dimensions.context_clarity]
+context = false
+parts = ["question", "problem", "answer", "steps"]
+check = '''
+1. Write what the question says the user wants to do, or "goal not stated".
+2. Write "answer addresses it" or "answer does not address it".
+3. What must exist before step 1? In a model: the open IFC project or model and the objects the steps start from. Outside one: the program installed, the files to open, an earlier result. Find words in the Problem or the Answer that name that existing thing ("from an IFC model", "your source file", "the existing walls"); naming it is enough. For a troubleshooting item, a question describing the problem in the user's existing model or file names it. Write those words in quotation marks. Words in the Steps and the source's own starting file do not count. If nothing names it, write "starting state not stated". Only a first installation starts from nothing: then write "nothing needs to exist first".
+
+Pass if the goal is stated, the answer addresses it, and the third finding is not "starting state not stated". Fail otherwise.
+'''
+
+[dimensions.tip_usefulness]
+context = true
+parts = ["question", "steps", "tips"]
+check = '''
+For each Tip write one finding: its first words, then one of:
+- "repeats a Step": it says again what a numbered Step says.
+- "not about this task": general advice that fits any task.
+- "not supported": the source (section or curation notes) does not say it.
+- "counts": about this task, adds to the Steps, and supported by the source.
+
+Pass if at least one tip counts. Fail otherwise.
+'''

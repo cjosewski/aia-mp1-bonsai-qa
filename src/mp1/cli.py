@@ -13,7 +13,7 @@ from .analyze import TARGETS, analyze
 from .config import load_config
 from .gate import load_gate_config, run_gate
 from .generate import Refiner, run_generation
-from .judge import judge_dir, run_judge
+from .judge import judge_dir, rescore_judge, run_judge
 from .label import label_plan, label_status, run_labeling
 from .llm import StructuredLLM
 from .refine import load_critic
@@ -192,6 +192,14 @@ def _cmd_judge(args: argparse.Namespace) -> int:
     rubric, rubric_sha = load_rubric(args.rubric or config.run.rubric_path)
     if not rubric.approved:  # checked again by run_judge; here so a refusal leaves no folder
         raise SystemExit(f"cannot judge: rubric {rubric.version} is not approved yet")
+    if args.rescore:
+        try:
+            summary = rescore_judge(config, read_packs(config.run.sections_paths), rubric,
+                                    args.prompt, args.run_id)
+        except ValueError as error:
+            raise SystemExit(f"cannot rescore: {error}") from error
+        print(json.dumps(summary, indent=2))
+        return 0
     out_dir = judge_dir(config.run.runs_dir / args.run_id, args.prompt.stem)
     out_dir.mkdir(parents=True, exist_ok=True)
     logging.basicConfig(
@@ -405,6 +413,8 @@ def build_parser() -> argparse.ArgumentParser:
         "--only-labeled", action="store_true", help="only the items the human has labeled"
     )
     judge.add_argument("--limit", type=int, help="only the first N items (for a trial)")
+    judge.add_argument("--rescore", action="store_true",
+                       help="apply the current code checks again to a finished run, from its log")
     judge.set_defaults(handler=_cmd_judge)
 
     analysis = commands.add_parser("analyze", help="Step 5: metrics, traces and charts")

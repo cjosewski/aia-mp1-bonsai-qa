@@ -14,6 +14,7 @@ the judge lists what the check found before it gives the verdict.
 from __future__ import annotations
 
 import hashlib
+import json
 import logging
 import re
 import statistics
@@ -278,13 +279,21 @@ def _plain(text: str) -> str:
     text = text.lower().replace("\u00a0", " ").replace("\u2013", "-").replace("\u2014", "-")
     text = re.sub(r"[\"'`\u2018\u2019\u201c\u201d*]", "", text)
     text = re.sub(r"\s*\+\s*", "+", text)  # Shift + A and Shift+A are the same shortcut
-    text = re.sub(r"\s*(\|>\||-->|\u2192|>)\s*", " > ", text)  # one way to write a menu path
+    text = re.sub(r"\s*(\|>\||-->|\u2192|\u203a|>)\s*", " > ", text)  # one way to write a menu path
     return re.sub(r"\s+", " ", text).strip(" .,;:")
 
 
 _STEP_LABEL = re.compile(
     r"(?:^|;|,|\band\b)?\s*steps?\s*\d+(?:\s*[-\u2013,&]\s*\d+)*\s*:", re.IGNORECASE
 )
+
+
+_LIST_NUMBER = re.compile(r"(?:^|(?<=\s))\d{1,2}[.)]\s")
+
+
+def _unlisted(plain: str) -> str:
+    """Plain text without the numbers of a numbered list ("4. "), for copies across them."""
+    return re.sub(r"\s+", " ", _LIST_NUMBER.sub("", plain)).strip()
 
 
 def _words(text: str) -> list[str]:
@@ -298,6 +307,8 @@ def skipped(finding: str, skip_subjects: list[str]) -> bool:
 
 
 _STEP_REF = re.compile(r"=>\s*step\s+(\d+)\s*:", re.IGNORECASE)
+_ANY_STEP_REF = re.compile(r"\bsteps?\s+(\d+)\s*:", re.IGNORECASE)
+_PATH_SEPARATOR = re.compile(r"\s*(?:\u203a|>|\u2192)\s*")
 _NUMBER = re.compile(r"(?<![\w.])\d+(?:[.,]\d+)?(?![\w])")
 _NAMED = re.compile(r"`([^`]+)`|[\"\u201c]([^\"\u201c\u201d]+)[\"\u201d]|\*([^*\s][^*]*?)\*")
 
@@ -311,16 +322,22 @@ def stage_values(stage: str) -> list[str]:
 
 
 def findings_missing_values(findings: list[str], steps: list[str]) -> list[str]:
-    """Findings "<stage> => step N: ..." whose stage names a value that step N lacks."""
+    """Findings "<stage> => step N: ..." whose stage names a value the cited steps lack.
+
+    Every step the finding cites counts together, since one stage can be covered over
+    two steps. A menu path is checked part by part (checks-2, 2026-12-11): an item that
+    names "the Schedule tools section" and "the Generate Gantt button" covers the
+    stage's "Schedule tools \u203a Generate Gantt" as well as one that writes the path.
+    """
     failed = []
     for finding in findings:
-        reference = _STEP_REF.search(finding)
-        if not reference:
+        if not _STEP_REF.search(finding):
             continue
-        number = int(reference.group(1))
-        step = _plain(steps[number - 1]) if 0 < number <= len(steps) else ""
-        stage = finding[: finding.index("=>")]
-        if any(_plain(value) not in step for value in stage_values(stage)):
+        stage, _, evidence = finding.partition("=>")
+        numbers = {int(n) for n in _ANY_STEP_REF.findall(evidence)}
+        cited = _plain(" ".join(steps[n - 1] for n in sorted(numbers) if 0 < n <= len(steps)))
+        parts = [part for value in stage_values(stage) for part in _PATH_SEPARATOR.split(value)]
+        if any(_plain(part) and _plain(part) not in cited for part in parts):
             failed.append(finding)
     return failed
 
@@ -352,10 +369,15 @@ def unconfirmed_findings(
     still counts while words from nowhere do not.
     """
     plain_origin = _plain(origin)
+    unlisted_origin = _unlisted(plain_origin)
     unit_words = [set(_words(unit)) for unit in units or []]
 
     def stands_in_origin(piece: str) -> bool:
         if _plain(piece) in plain_origin:
+            return True
+        # checks-2 (2026-12-11): a copy that runs across a numbered step of the source
+        # ("... `IfcWindow`. 4. Highlight ...") is the source's words without the number.
+        if _unlisted(_plain(piece)) in unlisted_origin:
             return True
         words = _words(piece)
         if len(words) < 4:
@@ -549,6 +571,52 @@ def _confirm_quotes(
     return check.model_copy(update={"passed": False, "reason": f"{reason} {note}"})
 
 
+CHECKS_VERSION = "checks-2"  # the code checks applied to the judge's findings
+
+
+def rescore_judge(
+    config: Config, sections: list[Section], rubric: Rubric, prompt_path: Path, run_id: str
+) -> dict[str, object]:
+    """Apply the current code checks again to a finished judge run, from its log.
+
+    The model's answers are not asked for again: each dimension's last valid answer to
+    its check call is read from log.jsonl and the quote and value checks are run on it.
+    The labels before are kept as labels.<old checks version>.jsonl.
+    """
+    split = SplitPrompt(**tomllib.loads(prompt_path.read_text(encoding="utf-8")))
+    run_dir = config.run.runs_dir / run_id
+    out_dir = judge_dir(run_dir, prompt_path.stem)
+    retained = {r["trace_id"]: r for r in read_jsonl(run_dir / "retained.jsonl")}
+    section_of = {s.id: s for s in sections}
+    manifest_path = out_dir / "run.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    before = manifest.get("checks_version", "checks-1")
+    if before == CHECKS_VERSION:
+        raise ValueError(f"{out_dir} was already scored with {CHECKS_VERSION}")
+    labels_path = out_dir / "labels.jsonl"
+    labels_path.replace(out_dir / f"labels.{before}.jsonl")
+    rows = []
+    for record in read_jsonl(out_dir / "log.jsonl"):
+        if record.get("label") is None:
+            continue
+        row = retained[record["trace_id"]]
+        section = section_of[row["section_id"]]
+        checks = {}
+        for name in DIMENSIONS:
+            answers = [a for a in record["attempts"] if a.get("dimension") == name and a.get("valid")]
+            check = DimensionCheck.model_validate_json(answers[-1]["raw_response"])
+            checks[name] = _confirm_quotes(check, split.dimensions[name], section, row["item"])
+        label = checks_to_label(record["trace_id"], checks, record["rubric_version"],
+                                record["judge_prompt_version"])
+        rows.append(label.model_dump_json())
+    labels_path.write_text("".join(f"{line}\n" for line in rows), encoding="utf-8")
+    manifest["checks_version"] = CHECKS_VERSION
+    manifest.setdefault("rescored", []).append({"from": before, "to": CHECKS_VERSION,
+                                                "at": utc_now()})
+    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    return {"rescored": len(rows), "from": before, "to": CHECKS_VERSION}
+
+
 def run_judge(
     config: Config,
     sections: list[Section],
@@ -619,7 +687,8 @@ def run_judge(
         started = previous.get("started", started)
     write_json(
         manifest_path,
-        {**identity, "generator_temperature": config.generator.temperature, "started": started},
+        {**identity, "generator_temperature": config.generator.temperature, "started": started,
+         "checks_version": CHECKS_VERSION},
     )
 
     labels_path = out_dir / "labels.jsonl"

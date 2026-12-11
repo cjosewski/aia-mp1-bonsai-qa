@@ -657,3 +657,17 @@ def test_stage_values_must_stand_in_the_step_that_covers_the_stage():
     right_step = "Set the height to 3.2 m => step 2: Set the height to 3.2 m"
     missing = "Set the height to 3.2 m => no Step"
     assert findings_missing_values([covered, dropped, right_step, missing], steps) == [dropped]
+
+
+def test_checks2_path_values_span_cited_steps_and_copies_cross_list_numbers():
+    from mp1.judge import findings_missing_values, unconfirmed_findings
+
+    steps = ["Locate the Schedule tools section in the row.", "Click the Generate Gantt button."]
+    split = "Click *Schedule tools \u203a Generate Gantt* => step 1: Schedule tools step 2: Generate Gantt"
+    one_step = "Click *Schedule tools \u203a Generate Gantt* => step 1: Locate the Schedule tools section"
+    assert findings_missing_values([split, one_step], steps) == [one_step]
+
+    source = "3. Select all the windows, for example with a search for `IfcWindow`.\n4. Highlight *Windows* and click **Assign Group**."
+    across = "Step 4: assign the windows => Select all the windows, for example with a search for `IfcWindow`. Highlight *Windows* and click **Assign Group**."
+    invented = "Step 5: save => Save the group to a file."
+    assert unconfirmed_findings([across, invented], source, quote_marks=False) == [invented]
