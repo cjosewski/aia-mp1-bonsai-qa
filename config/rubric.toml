@@ -1,19 +1,26 @@
 # The six dimensions as the human reviewer and the LLM judge apply them. Both read
 # these anchors, word for word.
 
-version = "rubric-v3"
+version = "rubric-v4"
 
+# rubric-v4 (Chad, 2026-12-10) writes into the D1 and D3 anchors the rules Chad labeled
+# book-baseline-003 by, which Phase A showed the judge reading differently: a D1 stage
+# counts only with the values the section gives for it; the section's closing notes and
+# checks are stages, while opening the starting file and other methods are not; and a D3
+# tool must be in the place the source gives for it. Every other anchor, the evidence
+# rule and the hazard list are word for word rubric-v3, kept in rubric_v3.toml.
+#
 # rubric-v3 changes wording only, for the redo on the curated Bonsai book (D-PLAN.76):
 # the context shown with a section is now its curation notes (starting state, the risks
 # the book names for it, the chapter's panel references), not the rest of a docs page.
 # The evidence rule and the D1 anchor say so; no other anchor changes. rubric-v2 is kept,
 # unchanged, in rubric_v2.toml (and rubric-v1 in rubric_v1.toml).
-revises = "rubric_v2.toml"
+revises = "rubric_v3.toml"
 
 # Set to true once the anchors below are agreed. `mp1 label` refuses to collect
 # labels before that, so no label is ever made under a rule that later changes.
 # rubric-v1 approved by Chad Josewski on 2026-12-04; the D4 anchor of rubric-v2 on 2026-12-05;
-# the rubric-v3 wording on 2026-12-09.
+# the rubric-v3 wording on 2026-12-09; the rubric-v4 D1 and D3 anchors on 2026-12-10.
 approved = true
 
 evidence = """
@@ -37,7 +44,7 @@ hazards = [
 code = "D1"
 id = "answer_completeness"
 name = "Answer completeness"
-anchor = "The steps cover every stage the section gives for this task. Judge this one against the section alone, not the curation notes."
+anchor = "The steps cover every stage the section gives for this task, each with the values the section gives for it (numbers, names, settings, filenames). The section's closing notes and checks are stages; opening the starting file and methods other than the one the item follows are not. Judge this one against the section alone, not the curation notes."
 
 [[dimension]]
 code = "D2"
@@ -49,7 +56,7 @@ anchor = "The safety note names a specific risk of these steps. The risk comes f
 code = "D3"
 id = "tool_realism"
 name = "Tool realism"
-anchor = "Every tool, panel, menu path and keyboard shortcut the item names appears in the source."
+anchor = "Every tool, panel, menu path and keyboard shortcut the item names appears in the source, in the place the source gives for it. A real tool placed where the source does not put it fails."
 
 [[dimension]]
 code = "D4"

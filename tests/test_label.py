@@ -379,10 +379,23 @@ def test_asking_one_dimension_needs_an_earlier_label_for_every_item(pack, tmp_pa
 
 
 def test_rubric_v3_changes_only_the_evidence_wording_and_d1():
-    current, _ = load_rubric(ROOT / "config" / "rubric.toml")
+    current, _ = load_rubric(ROOT / "config" / "rubric_v3.toml")
     assert current.version == "rubric-v3" and current.approved
     assert current.revises == "rubric_v2.toml"
     assert "curation notes" in current.evidence and "page context" not in current.evidence
     changed = {d.id for d, old in zip(current.dimensions, DRAFT.dimensions) if d.anchor != old.anchor}
     assert changed == {"answer_completeness"}
     assert current.hazards == DRAFT.hazards
+
+
+def test_rubric_v4_changes_only_the_d1_and_d3_anchors():
+    current, _ = load_rubric(ROOT / "config" / "rubric.toml")
+    v3, _ = load_rubric(ROOT / "config" / "rubric_v3.toml")
+    assert current.version == "rubric-v4" and current.approved
+    assert current.revises == "rubric_v3.toml"
+    assert current.evidence == v3.evidence and current.hazards == v3.hazards
+    changed = {d.id for d, old in zip(current.dimensions, v3.dimensions) if d.anchor != old.anchor}
+    assert changed == {"answer_completeness", "tool_realism"}
+    d1, d3 = current.dimensions[0].anchor, current.dimensions[2].anchor
+    assert "values the section gives" in d1 and "closing notes and checks are stages" in d1
+    assert "in the place the source gives for it" in d3
